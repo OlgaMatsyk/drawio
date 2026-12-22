@@ -1,15 +1,9 @@
-Status: findings
-Step: Analyze
+Status: planned
+Step: Plan
 Pass: 1
-Findings in spec.md: 0
-Findings in plan: 1
-
-A1 (plan): quickstart.md T3 (AC-3) - AC-3 requires every editing path of FR-005 and FR-006 to be tried, but T3 lists only part of them (no duplicate, templates, double-click on background, drop from the desktop, order and layouts, layer rename, reorder, show or hide and lock, cell-level lock action, and page settings guides, page scale and shadow) - fix: extend T3 to name each path of FR-005 and FR-006 with its disabled control and before/after check, or state that each listed group is run as one case.
-
-Notes:
-- The analyze skill stopped on a missing tasks.md and .specify/ folder; its checks were run by hand on spec.md, plan.md and quickstart.md.
-- AC-12 of the feature file forbids sync files; DiffSync.js and the test/ folders are allowed by the defaults of Q10 and Q11, which are not treated as findings.
-- spec.md says "Pass: 1" while FR-017 and Q11 say "spec pass 2"; wording only.
+Defaults taken: 11
+Analyze finding A1 closed in plan: quickstart T3 now names each refused path by group (insert, edit, arrange, layers, cell lock, replace, page settings).
+Reviewer plan finding (A1, S3/T10 default theme) is in plan.md since 441f9f3.
 
 ## Questions
 Q1: The feature file names the code folder drawio-clean/src/main/webapp/js (also in AC-12), but the repository has src/main/webapp/js at its root and no drawio-clean folder. Which is meant?

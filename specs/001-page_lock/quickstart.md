@@ -5,7 +5,14 @@ Run the web app from source: serve src/main/webapp (static server) and open `ind
 ## Checks
 - T1: open the three-page fixture, right-click the tab of page 2, choose "Lock page"; the tab shows the lock icon, its tooltip and accessible name read "Locked", the file shows as modified, and no prompt appears - evidence: screenshot - covers: AC-1
 - T2: right-click the locked tab, choose "Unlock page"; the prompt "Unlock this page?" appears; Cancel keeps the page locked and the icon shown; repeat and confirm, the icon is gone - evidence: screenshot - covers: AC-2
-- T3: on a locked page, try each refused action of FR-005 (add a shape from the menu, drag from a library, paste, move, resize, delete, cut, edit text, change style, Edit Data, Edit Link, Edit Tooltip, align, group, layer add and delete, Find and Replace replace); each control is disabled and the model is unchanged; page settings (background, grid, page view, page size) are disabled; page 1 stays editable - evidence: test output - covers: AC-3
+- T3: on a locked page (page 2 of the three-page fixture), try each refused path, one case per group; in each case the control is disabled or the gesture shows the hint, and the model XML is unchanged; page 1 stays editable - evidence: test output - covers: AC-3
+  - insert: Insert menu shape, shape library click and drag, drag from the desktop, paste, Duplicate of a cell, template insert, double-click on the background
+  - edit: move, resize, delete, cut, edit text and label, change style, Edit Data, Edit Link, Edit Tooltip
+  - arrange: align, distribute, group, ungroup, order (front, back), layouts
+  - layers: add, delete, rename, reorder, show or hide, lock
+  - cell lock: the cell-level lock action on a shape
+  - replace: Find and Replace, replace action
+  - page settings: background colour, background image, grid, guides, page view, page size, page scale, shadow
 - T4: on a locked page, select all, rubber band, copy, Copy as Image, Copy as SVG, every export format, print, zoom, pan, follow a link, show a tooltip, switch page and Find without replace all work; the exported SVG and the exported XML contain the rectangle of the locked page - evidence: test output - covers: AC-4
 - T5: on a locked page, the tab menu has Rename and Remove disabled and Move enabled; Duplicate creates a copy that is unlocked while the original stays locked - evidence: test output - covers: AC-5
 - T6: make an edit on page 1, lock page 2; undo on page 2 does nothing and shows the hint; undo on page 1 undoes the edit; lock and unlock do not appear in the undo history - evidence: test output - covers: AC-6
