@@ -1,9 +1,15 @@
-Status: planned
-Step: Plan
-Defaults taken: 0
+Status: findings
+Step: Analyze
 Pass: 2
+Findings in spec.md: 0
+Findings in plan: 1
 
-Pass 2 (analyze findings A2 to A5 fixed in plan.md, quickstart.md and data-model.md; spec.md FR-019 reference from pass 2 already in place). No new decisions in this pass: Q1 to Q10 stand as listed below.
+- A1 (plan.md, ## Changes and Project Structure): the test set-up adds files under `tests/` (tests/unit/, tests/integration/, tests/package.json, tests/integration/serve.js), but no change S1 to S11 names those paths, and "Project Structure" says only existing files change. Fix: add a change (S12) naming `tests/` paths and covering the unit and integration checks, and correct "Project Structure"; if a person reads FR-029 ("limited to the draw.io web app and to the code this feature needs") as excluding `tests/`, the spec must say so (decision at Spec Review, default: allowed).
+
+Notes:
+- plan.md header says "5 defaults in status.md Q1 to Q5"; status.md holds Q1 to Q10. Wording only.
+- The speckit-analyze skill stopped because tasks.md does not exist; the checks were run by hand against spec.md, plan.md and quickstart.md, with "## Changes" in place of tasks.md.
+- All 17 acceptance criteria are in spec.md Traceability and covered by S ids and T checks; A1 to A5 of pass 1 are fixed in the files.
 
 ## Questions
 
