@@ -34441,6 +34441,17 @@ if (typeof mxVertexHandler !== 'undefined')
 			return false;
 		};
 
+		Graph.prototype.showLockedPageHint = function()
+		{
+			var ui = this.editor && this.editor.ui;
+
+			if (ui && !ui.lockedPageHintShown)
+			{
+				ui.lockedPageHintShown = true;
+				ui.setStatusText(mxResources.get('lockedPageHint'));
+			}
+		};
+
 		var graphIsCellEditableOnPage = Graph.prototype.isCellEditable;
 		Graph.prototype.isCellEditable = function(cell)
 		{
@@ -34464,10 +34475,25 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			if (this.isPageLockedForEdit())
 			{
+				this.showLockedPageHint();
+
 				return [];
 			}
 
 			return graphAddCellsOnPage.apply(this, arguments);
+		};
+
+		var graphStartEditingAtCellOnPage = Graph.prototype.startEditingAtCell;
+		Graph.prototype.startEditingAtCell = function(cell)
+		{
+			if (this.isPageLockedForEdit())
+			{
+				this.showLockedPageHint();
+
+				return;
+			}
+
+			return graphStartEditingAtCellOnPage.apply(this, arguments);
 		};
 
 		/**

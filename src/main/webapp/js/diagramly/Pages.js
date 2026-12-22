@@ -2264,12 +2264,13 @@ EditorUi.prototype.selectPage = function(page, quiet, viewState)
 		if (page != this.currentPage)
 		{
 			var graph = this.editor.graph;
+			this.lockedPageHintShown = false;
 
 			if (graph.isEditing())
 			{
 				graph.stopEditing(false);
 			}
-			
+
 			quiet = (quiet != null) ? quiet : false;
 			graph.isMouseDown = false;
 			graph.reset();
