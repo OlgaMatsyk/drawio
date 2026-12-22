@@ -1,8 +1,14 @@
-Status: planned
-Step: Plan
+Status: ready
+Step: Analyze
+Pass: 3
+Findings in spec.md: 0
+Findings in plan: 0
 Defaults taken: 11
 
-Plan pass 3 (rework): quickstart.md T3 now states that each refused AC-3 path is also run on unlocked page 1 as a control and changes its XML there (analyze A1, pass 2). plan.md unchanged in this pass: S3 names createTabForPage and T10 covers the default theme (reviewer A1). Node 20.18.1 is in the image for node:test (checked).
+Notes
+- FR-001 hides the menu items in viewer, lightbox and embed modes; quickstart T10 checks only the read-only file. Wording, not a finding.
+- FR-011 (autosave) has no S or T id of its own; T7 covers save and reopen. Wording, not a finding.
+- The analyst AC-12 lists no test/ paths; FR-017 allows them under defaults Q4, Q6, Q7 and Q10, Q11. Kept as documented defaults, not a finding.
 
 ## Questions
 Q1: The feature file names the code folder drawio-clean/src/main/webapp/js (also in AC-12), but the repository has src/main/webapp/js at its root and no drawio-clean folder. Which is meant?
