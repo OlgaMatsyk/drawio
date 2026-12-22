@@ -1,0 +1,23 @@
+# Quickstart: Page Lock
+
+Run the web app from source: serve src/main/webapp (static server) and open `index.html?dev=1`. No build is needed.
+
+## Checks
+- T1: open the three-page fixture, right-click the tab of page 2, choose "Lock page"; the tab shows the lock icon and no prompt appears - evidence: screenshot - covers: AC-1
+- T2: right-click the locked tab, choose "Unlock page"; the prompt "Unlock this page?" appears; Cancel keeps the page locked and the icon shown; repeat and confirm, the icon is gone - evidence: screenshot - covers: AC-2
+- T3: on a locked page, try each refused action of FR-005 (add a shape from the menu, drag from a library, paste, move, resize, delete, cut, edit text, change style, Edit Data, Edit Link, Edit Tooltip, align, group, layer add and delete, Find and Replace replace); each control is disabled and the model is unchanged; page settings (background, grid, page view, page size) are disabled; page 1 stays editable - evidence: test output - covers: AC-3
+- T4: on a locked page, select all, rubber band, copy, Copy as Image, Copy as SVG, every export format, print, zoom, pan, follow a link, show a tooltip, switch page and Find without replace all work - evidence: test output - covers: AC-4
+- T5: on a locked page, the tab menu has Rename and Remove disabled and Move enabled; Duplicate creates a copy that is unlocked while the original stays locked - evidence: test output - covers: AC-5
+- T6: make an edit on page 1, lock page 2; undo on page 2 does nothing and shows the hint; undo on page 1 undoes the edit; lock and unlock do not appear in the undo history - evidence: test output - covers: AC-6
+- T7: lock page 2, save, reopen the file; the `diagram` element of page 2 carries `locked="1"` and page 1 has no `locked` attribute - evidence: api - covers: AC-7
+- T8: open a file with no `locked` attribute on any `diagram`, save without edits; the XML matches the input apart from the save header - evidence: api - covers: AC-8
+- T9: lock page 2 while a shape on it has the cell-level `locked` style; unlock the page; the shape is still locked; the whole-file lock is unchanged - evidence: test output - covers: AC-9
+- T10: in the simple and the sketch themes, a locked tab shows the icon and the tab menu shows Lock page or Unlock page - evidence: screenshot - covers: AC-10
+- T11: double-click a shape on a locked page; the hint appears; a second refused gesture on the same page shows no second hint; after switching page and back the hint may show again - evidence: test output - covers: AC-11
+- T12: `git diff --stat origin/dev...HEAD` lists only the paths of S1 to S9; `git diff --check origin/dev...HEAD` is clean; `git diff origin/dev...HEAD` has no added line with "secure" or "permission" in the lock text - evidence: api - covers: AC-12
+
+## Test data
+- test/fixtures/three-pages.drawio: three `diagram` elements, each with one rectangle; no `locked` attribute. Created by Implement and committed with the tests.
+- test/fixtures/page-locked.drawio: the same file with `locked="1"` on the second `diagram` element; a cell with the `locked=1` style on page 2.
+- test/fixtures/page-locked-other-value.drawio: `locked="2"` on a `diagram`, read as unlocked and kept on save (AC-8 edge).
+- The Playwright tests load the fixtures through `index.html?dev=1#R{encoded}` or by the file open path of the app, then read the page state through `ui.pages` in `page.evaluate`.

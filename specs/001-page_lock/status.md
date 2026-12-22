@@ -1,10 +1,9 @@
-Status: clarified
-Step: Clarify
-Open questions: 0
-Defaults taken: 4
+Status: planned
+Step: Plan
+Pass: 1
+Defaults taken: 5
 
 ## Questions
-
 Q1: The feature file names the code folder drawio-clean/src/main/webapp/js (also in AC-12), but the repository has src/main/webapp/js at its root and no drawio-clean folder. Which is meant?
 - A) src/main/webapp/js (the repository's own folder)
 - B) another folder, to be named
@@ -23,4 +22,29 @@ Default taken: A
 Q4: Test harness (discovery Question 2): add a Playwright check set under test/, or accept manual checks?
 - A) add a Playwright harness under test/
 - B) manual checks recorded as evidence
+Default taken: A
+
+Q5: Editing guard: block edits on a locked page through the per-cell editability predicates (isCellEditable, isCellMovable, isCellResizable, isCellDeletable), or by extending the graph.isEnabled wrapper as the discovery suggests?
+- A) per-cell predicates for the current page; graph.isEnabled unchanged, so selection, copy and export keep working
+- B) extend graph.isEnabled, which also disables selection, copy and export
+Default taken: A
+
+Q6: Unit test runner: the built-in node:test runner (no install) or mocha (a new dependency)?
+- A) node:test under test/unit, run with `node --test`
+- B) mocha under test/unit, installed with npm
+Default taken: A
+
+Q7: Browser test harness: Playwright under test/e2e with its own package.json, or under etc/?
+- A) test/e2e with test/package.json, not part of the build
+- B) etc/ next to the build scripts
+Default taken: A
+
+Q8: Real-time collaboration: send the lock as a page attribute update in DiffSync.js, like viewBox, or resend the whole page node on each lock change?
+- A) page attribute update in DiffSync.js
+- B) resend the whole page node
+Default taken: A
+
+Q9: Undo on a locked page: when an undo or redo step would change a locked page, refuse that step and show the hint, or remove the page's edits from the undo history when it is locked?
+- A) refuse the undo or redo step and show the hint
+- B) remove the page's edits from the undo history at lock time
 Default taken: A
