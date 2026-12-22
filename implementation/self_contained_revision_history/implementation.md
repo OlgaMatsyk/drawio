@@ -1,4 +1,4 @@
-Pass: 2
+Pass: 3
 
 - S1: done - drawio - 15b9b76 (unit tests in the same commit; see Tests)
 - S2: done - drawio - 634228d (tests to follow), a2681e5
@@ -14,8 +14,14 @@ Pass: 2
 - S12: done - drawio - 5831cd7 (set-up), af68eda (remaining test: count of a file loaded with snapshots)
 
 ## Items of this pass
-Pass: 2, Task: 45831def-2d7b-47ba-bb52-4f4128289f94 (rework round 1, from implementation-review.md pass 1)
-- B1 done: whitespace-only line removed in Menus.js:875 (commit 4d68311). Unit 15 pass, integration 14 pass.
+Pass: 3, Task: 45831def-2d7b-47ba-bb52-4f4128289f94 (rework round 2, from implementation-review.md pass 2)
+- B1 done: "No test: S11" line added under "## Tests" (S11 changes only strings in src/main/webapp/resources/dia.txt; no logic, so no unit or integration test). No code change.
+- B2 not built here: the S7 restore screenshot is a self-check item (capture script); no code change needed.
+- B3 not built here: the S8 File menu item and confirmation screenshot is a self-check item; no code change needed.
+- B4 (pass 2): done, see "## Tests".
+- Removed the "Investigation" line that named stash@{0}: no stash exists; nothing to apply.
+- Notes not blocking, not built: the doc comment of `rename` in StorageFile.js (reviewer note) is left as is; the plan.md test command differs from the built one (see "Differences from the spec").
+- No new reviewer comment on merge request #3 asks for code; spec unchanged since the last notes commit (git diff empty).
 - B2 not built here: the S7 restore screenshot belongs to the self-check (capture script); no code change needed.
 - B3 not built here: the S8 menu and confirmation screenshot belongs to the self-check; no code change needed.
 - B4 done: "No test" lines added below for S2 and S3 (their save paths are covered by integration tests; the unit loader does not load them).
@@ -30,6 +36,7 @@ No reviewer comment on merge request #3 asks for code; the spec is unchanged sin
 - Unit (tests/unit/*.test.js, node:test, vm loader tests/unit/load.js): 15 pass (`cd tests && node --test unit/*.test.js`). S4 and S5 have no unit test: S4 is one condition in EditorUi.fileLoaded, S5 overrides methods of LocalFile and StorageFile, which the vm loader does not load; both are covered by integration tests. S9 has no unit test: its paths are the save paths of LocalFile and StorageFile, which the vm loader does not load. S10 has no unit test: its path is in EditorUi.getXmlFileData, which needs the editor.
 - Integration (tests/integration/*.spec.js): 14 pass (`cd tests && npx playwright test --reporter=line`). New in this pass: export-no-history.spec.js (S10): an export of a file with two snapshots has no `<revision`, the stored file still has it; revision-count.spec.js (S12): a file loaded with two snapshots counts 2 and shows "Revision History (2)" in the status bar after load.
 - No test: S2 (LocalFile.saveFile) has no unit test - its save path is not loaded by the vm loader; its integration tests are device-save.spec.js.
+- No test: S11 (strings in src/main/webapp/resources/dia.txt) has no unit or integration test - a change of text only; its visible result is covered by the self-check screenshots.
 - No test: S3 (StorageFile.writeFile) has no unit test - its save path is not loaded by the vm loader; its integration tests are storage-save.spec.js and save-failures.spec.js.
 - Quickstart checks T1-T18 are not run in this pass (the self-check runs them).
 
@@ -53,4 +60,3 @@ No reviewer comment on merge request #3 asks for code; the spec is unchanged sin
 - S9 refused write: the diagram is written again with no history, count 0, and the message is shown (FR-010); a retry is made once, and only for a write that carried history.
 
 ## Investigation
-- Leftover edits from an earlier attempt are in stash@{0} (not applied; do not build on them). Checked in this pass: `git stash list` in this clone is empty, so nothing was stashed or applied.
