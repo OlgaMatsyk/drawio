@@ -7,7 +7,7 @@ Pass: 1
 - S5: done - drawio - 75bfeb4 (tests to follow), 13b6203
 - S6: done - drawio - 1b7f8bf (code 68b95f7)
 - S7: done - drawio - 71dd85b (code 4d3d460, tests and the save-base fix 71dd85b)
-- S8: not started - drawio
+- S8: done - drawio - 446f169 (code cf69222)
 - S9: not started - drawio
 - S10: not started - drawio (the code does not write revision children into exports: see Differences)
 - S11: done - drawio - c01adbc (earlier pass)
@@ -22,7 +22,7 @@ Pass: 1, Task: 45831def-2d7b-47ba-bb52-4f4128289f94
 - S5 done: revision list for device and storage files (LocalFile.js, StorageFile.js getRevisions and isRevisionHistorySupported; EditorUi.js isRevisionHistoryEnabled). Integration tests/integration/revision-list.spec.js.
 - S6 done: revision count (DrawioFile.getRevisionCount, DrawioFile.js) in the status bar link and the dialog title (Dialogs.js RevisionDialog). Unit tests tests/unit/revisions.test.js; integration tests tests/integration/revision-count.spec.js.
 - S7 done: restore (DrawioFile.restoreRevisionData, passed as the second argument of getRevisions in LocalFile.js and StorageFile.js). Integration tests/integration/restore.spec.js (2); unit test in tests/unit/revisions.test.js (1).
-- S8 not started.
+- S8 done: remove revision history (Menus.js action and menu items, DrawioFile.js addRevisionSnapshot and finishRevisionHistoryRemoval, LocalFile.js and StorageFile.js success paths). Unit tests tests/unit/revisions.test.js (1); integration tests tests/integration/remove-history.spec.js (1).
 - S9 not started.
 - S10 not started.
 - S11 done in an earlier pass (c01adbc).
@@ -31,8 +31,8 @@ Pass: 1, Task: 45831def-2d7b-47ba-bb52-4f4128289f94
 ## Tests
 ### drawio
 - Set-up: Playwright Test with headless chromium (commit 5831cd7, tests/). Static server tests/integration/serve.js; js/main.js is routed to expose window.__ui.
-- Unit (tests/unit/*.test.js, node:test, vm loader tests/unit/load.js): 14 pass (`cd tests && npm run test:unit`). S4 and S5 have no unit test: S4 is one condition in EditorUi.fileLoaded, S5 overrides methods of LocalFile and StorageFile, which the vm loader does not load; both are covered by integration tests.
-- Integration (tests/integration/*.spec.js): 9 pass (`cd tests && npx playwright test --config playwright.config.js`). Files: device-save, storage-save, load-stored (S4), revision-list (S5), revision-count (S6), restore (S7: a device file and a browser-storage file; the device test also checks that a save after the restore keeps the earlier history and the version stored before the restore).
+- Unit (tests/unit/*.test.js, node:test, vm loader tests/unit/load.js): 15 pass (`cd tests && npm run test:unit`). S4 and S5 have no unit test: S4 is one condition in EditorUi.fileLoaded, S5 overrides methods of LocalFile and StorageFile, which the vm loader does not load; both are covered by integration tests.
+- Integration (tests/integration/*.spec.js): 10 pass; remove-history (S8) is the new file (`cd tests && npx playwright test --config playwright.config.js`). Files: device-save, storage-save, load-stored (S4), revision-list (S5), revision-count (S6), restore (S7: a device file and a browser-storage file; the device test also checks that a save after the restore keeps the earlier history and the version stored before the restore).
 - Quickstart checks T1-T18 are not run yet (later passes).
 
 ## Differences from the spec
@@ -46,6 +46,7 @@ Pass: 1, Task: 45831def-2d7b-47ba-bb52-4f4128289f94
 - S5: the list-building code is written in LocalFile and StorageFile separately (about 20 lines each), not shared, to keep to the S5 paths.
 
 ## Defaults taken
+- S8 removal: the menu item asks with the confirmation text (FR-025); the request sets revisionHistoryRemoved and marks the file modified; the next successful save writes it without snapshots and clears the request. A failed save keeps the request.
 - Q1-Q11: defaults as written in the spec's Clarifications; no question was answered by a person in this pass.
 - storedVersion flag (not DrawioFile.prototype.opened) decides whether a first save adds a snapshot, because opened is set for every current file.
 - S7 restore: the restored content is loaded with replaceFileData and the file is marked modified; no save and no autosave (FR-016).
