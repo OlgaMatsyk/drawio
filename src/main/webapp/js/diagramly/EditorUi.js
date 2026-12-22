@@ -22167,6 +22167,7 @@
 	{
 		if (this.isCurrentPageLocked())
 		{
+			this.editor.graph.showLockedPageHint();
 			return;
 		}
 
@@ -22187,6 +22188,7 @@
 	{
 		if (this.isCurrentPageLocked())
 		{
+			this.editor.graph.showLockedPageHint();
 			return;
 		}
 
