@@ -85,3 +85,25 @@ test('trimming drops the oldest snapshots until the size limit holds', () => {
 
 	assert.deepStrictEqual(entries.map((e) => e.modified), ['mid', 'new']);
 });
+
+test('no snapshot is added while the stored version of the file is not known', () => {
+	const unknown = Object.create(proto);
+
+	assert.strictEqual(proto.addRevisionSnapshot.call(unknown, PAGES, PAGES), PAGES);
+	assert.strictEqual(unknown.revisionCount, undefined);
+});
+
+test('a save adds the replaced version as the newest snapshot and counts it', () => {
+	const stored = Object.create(proto);
+	stored.storedVersion = true;
+	const older = proto.createRevisionElement.call(file, PAGES.replace('abc', 'old'), '2026-12-22T10:00:00.000Z');
+	const previous = withRevisions(PAGES, [older]);
+
+	const data = proto.addRevisionSnapshot.call(stored, PAGES.replace('abc', 'new'), previous);
+
+	const entries = proto.getRevisionEntries.call(file, data);
+	assert.strictEqual(entries.length, 2);
+	assert.strictEqual(entries[0].xml, PAGES.replace('abc', 'old'));
+	assert.strictEqual(entries[1].xml, PAGES);
+	assert.strictEqual(stored.revisionCount, 2);
+});
