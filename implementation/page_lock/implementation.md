@@ -1,4 +1,4 @@
-Pass: 3
+Pass: 4
 
 - S1: done - drawio - unit 066e53c, integration T1 and T2 (c998913), T7, T8, T9 (ea37c74)
 - S2: done - drawio - code 9f9c5b5, unit 46e39d6, integration T1 and T2 (c998913)
@@ -12,13 +12,9 @@ Pass: 3
 - S10: done - drawio - 11370b8 (harness under test/)
 
 ## Items of this pass
-Pass: 3, Task: ea61d938-b8b9-455d-af8b-3922189bebd5
-- B1: done (818174c)
-- B2: done (1ab877f)
-- B3 (T4 extension): not done - drawio - a54e3ec; copy, copy as SVG, copy as image and XML export checked; print, follow link, tooltip and Find not checked (no action of this run for them yet)
-- B4 (T13 second client tab icon): done - drawio - 014100e
-- B5 (sketch theme Lock page / Unlock page, decision): done - default A kept (Q13), no code change
-- B1, B2 (self-check screenshots): not for Implement; no change
+Pass: 4, Task: ea61d938-b8b9-455d-af8b-3922189bebd5
+- B1 (turn action Rotate / Reverse, Ctrl+R enabled on a locked page): done - drawio - 37da48b; 'turn' added to the refused-action list in Actions.js; T3 probes it
+- B2 (decision: grapheditor/EditorUi.js outside S4 paths): done with default A - drawio - kept in the code; plan.md is not edited in this step (see Defaults taken)
 
 ## Tests
 ### drawio
@@ -26,6 +22,10 @@ Pass: 3, Task: ea61d938-b8b9-455d-af8b-3922189bebd5
 - Unit tests: unchanged from pass 1 - install: none - command: `node --test test/unit/` - result: passed (20 passed, 0 failed)
 - Integration tests: test/e2e/lock-reaches-other-client.spec.js (T13, now also checks the locked tab icon in a second browser page), test/e2e/locked-page-allowed.spec.js (T4, now also copy, copy as SVG, copy as image, XML export) - install: `cd test && npm install && npx playwright install --with-deps chromium` - command: `cd test && npx playwright test` - result: passed (15 passed, 0 failed) in this run
 - No test: none new; T4 print, follow link, tooltip and Find are not covered yet (B3 open)
+
+## Differences (pass 4)
+- B2 default A: the updateActionStates change in src/main/webapp/js/grapheditor/EditorUi.js (line 8813, `!graph.isPageLockedForEdit()` in `unlocked`) is outside the S4 paths in plan.md. plan.md is not edited by this step; the reviewer must add the path at Implementation Review, or option B moves the guard into diagramly/EditorUi.js.
+- S4 turn action: the Ctrl+R and menu action 'turn' now report disabled on a locked page; the screenshot S4-01 predates this and must be retaken by Self-check.
 
 ## Differences (pass 3)
 - B1 (Actions.js rotation and autosize, EditorUi.js layout and insert menus): rotation and autosize are refused on a locked page in Actions.js (818174c); the Layout and Insert menus use the page lock in EditorUi.js updateActionStates. T3 covers both.
@@ -79,5 +79,7 @@ Pass: 3, Task: ea61d938-b8b9-455d-af8b-3922189bebd5
 - Q11: test paths under FR-017 - default taken: A
 - Q12: hint once per page switch - options: A) once per page switch, flag reset in selectPage, B) once per session - default taken: A - from: S8 description in plan.md
 - Q13: sketch theme tab menu - options: A) lock icon in the sketch footer page list only; Lock page / Unlock page stay on the tab menu (not reachable in sketch), B) add a per-page menu to the sketch footer list - default taken: A - from: decision; A1 names the tab menu for every theme that shows page tabs, and sketch shows no tabs
+
+- Q14: B2 (grapheditor/EditorUi.js outside S4 paths) - options: A) keep the change and add the path to plan.md S4, B) move the guard into diagramly/EditorUi.js - default taken: A - from: decision finding B2 of implementation-review.md pass 3
 
 ## Investigation
