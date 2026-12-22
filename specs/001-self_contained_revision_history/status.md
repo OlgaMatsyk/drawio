@@ -1,12 +1,21 @@
-Status: planned
-Step: Plan
+Status: ready
+Step: Analyze
 Pass: 3
-Open questions: 0
-Defaults taken: 1
+Findings in spec.md: 0
+Findings in plan: 0
 
-## Analyze pass 2 finding addressed
+## Notes
 
-- A1 (plan.md): fixed in pass 3. S12 names the tests/ paths and covers AC-1 to AC-17; "Project Structure" now says the only new files are the tests under tests/, not shipped. Whether FR-029 allows tests/ is decision Q11 (default: allowed).
+- N1 (plan.md): NFR-001 (save and list speed) and NFR-003 (restored snapshot equals the stored content) have no change or check named by id. T17 covers the NFR-003 round trip in practice; a timing check for NFR-001 is not in quickstart.md.
+- N2 (plan.md): the header says "5 defaults (Q1 to Q5)"; status.md lists Q1 to Q11.
+- N3 (plan.md, S7): the Restore change does not state that autosave is suppressed while the restored content is loaded; T5 is the check that would show it.
+
+## Checks run
+
+- spec.md: all 17 acceptance criteria of the BA task appear in "## Traceability" with requirements; no [NEEDS CLARIFICATION] marker; FR-019 points to FR-025.
+- plan.md: every AC is covered by an S id and a T id; "## Tests" gives runner and command for drawio unit and integration tests; every change names paths; no shared path across repositories; the cited files and symbols exist (LocalFile.saveFile at line 157, StorageFile.save at 161, RevisionDialog at Dialogs.js 8501).
+- quickstart.md: "## Checks" has T1 to T18, each with evidence and covers.
+- speckit-analyze: its HIGH item (FR-029 against tests/, S12) is the default of Q11 and so part of the spec, not a finding; its MEDIUM and LOW items are the notes above.
 
 ## Questions
 
