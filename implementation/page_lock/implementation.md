@@ -1,6 +1,6 @@
 Pass: 1
 
-- S1: done - drawio - code 9f9c5b5-era DiagramPage change, unit 066e53c, integration T7, T8, T9 (ea37c74)
+- S1: done - drawio - unit 066e53c, integration T1 and T2 (c998913), T7, T8, T9 (ea37c74)
 - S2: done - drawio - code 9f9c5b5, unit 46e39d6, integration T1 and T2 (c998913)
 - S3: done - drawio - code 7827f1c, 6017f60, 3271dda; unit 46e39d6; integration T10 for default, simple and sketch (21b9410) and read-only (3f6fc19)
 - S4: done - drawio - code 3307eaa, unit 874121a, enable states 5fcedba, integration T3 5c14452; integration T4 partial (1dd69c5): selection, zoom, SVG export; copy, print and links not covered
