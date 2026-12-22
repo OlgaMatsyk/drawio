@@ -160,6 +160,8 @@ StorageFile.prototype.getDescriptorEtag = function(desc)
  */
 StorageFile.prototype.save = function(revision, success, error)
 {
+	this.revisionBase = this.getData();
+
 	DrawioFile.prototype.save.apply(this, [false, mxUtils.bind(this, function()
 	{
 		// The bytes were just updated: an edit made while the stored copy
@@ -414,8 +416,15 @@ StorageFile.prototype.writeFile = function(title, success, error)
 		var desc = this.getDescriptor();
 		var data = this.getData();
 
+		if (this.revisionBase != null)
+		{
+			data = this.addRevisionSnapshot(data, this.revisionBase);
+		}
+
 		var saveDone = mxUtils.bind(this, function()
 		{
+			this.revisionBase = null;
+			this.storedVersion = true;
 			this.setModified(this.getShadowModified());
 			this.setDescriptor(this.getEtag(data));
 			this.contentChanged();
