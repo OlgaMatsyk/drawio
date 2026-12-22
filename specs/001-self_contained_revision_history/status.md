@@ -1,5 +1,7 @@
-Status: specified
-Step: Specify
+Status: clarified
+Step: Clarify
+Open questions: 0
+Defaults taken: 0
 Pass: 2
 
 ## Questions
