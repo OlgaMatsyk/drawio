@@ -744,6 +744,18 @@ Actions.prototype.init = function()
 			}
 		}
 	});
+	var actions = this;
+	var isEditableGraphEnabled = function()
+	{
+		return isGraphEnabled.apply(this, arguments) && !graph.isPageLockedForEdit();
+	};
+	['toFront', 'toBack', 'bringForward', 'sendBackward', 'alignCellsLeft', 'alignCellsCenter',
+		'alignCellsRight', 'alignCellsTop', 'alignCellsMiddle', 'alignCellsBottom',
+		'distributeHorizontal', 'distributeVertical', 'group', 'ungroup', 'removeFromGroup',
+		'insertImage', 'insertLink'].forEach(function(name)
+	{
+		actions.get(name).isEnabled = isEditableGraphEnabled;
+	});
 	// Adds action
 	this.addAction('edit', function()
 	{
