@@ -1,43 +1,12 @@
-# Unit tests
+# Unit tests: self_contained_revision_history
 
-Command: cd tests && node --test unit/*.test.js (drawio clone, branch self_contained_revision_history at 4d68311)
+Command: `cd tests && node --test unit/*.test.js`
 
 Result: 15 passed, 0 failed
 
-Failing tests: none
-
-## Last 40 lines of output
 ```
-  ...
-# Subtest: a save adds the replaced version as the newest snapshot and counts it
-ok 10 - a save adds the replaced version as the newest snapshot and counts it
   ---
-  duration_ms: 3.432109
-  ...
-# Subtest: the snapshot count is the number of readable snapshots of the stored data
-ok 11 - the snapshot count is the number of readable snapshots of the stored data
-  ---
-  duration_ms: 1.663044
-  ...
-# Subtest: a file without revision history shows no count
-ok 12 - a file without revision history shows no count
-  ---
-  duration_ms: 0.275388
-  ...
-# Subtest: a restore keeps the stored bytes as the base of the next snapshot and cancels the autosave
-ok 13 - a restore keeps the stored bytes as the base of the next snapshot and cancels the autosave
-  ---
-  duration_ms: 0.453821
-  ...
-# Subtest: a save after a removal writes the file without snapshots and no snapshot is added
-ok 14 - a save after a removal writes the file without snapshots and no snapshot is added
-  ---
-  duration_ms: 0.708091
-  ...
-# Subtest: DrawioFile loads in the sandbox
-ok 15 - DrawioFile loads in the sandbox
-  ---
-  duration_ms: 8.480263
+  duration_ms: 7.835088
   ...
 1..15
 # tests 15
@@ -47,5 +16,5 @@ ok 15 - DrawioFile loads in the sandbox
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 186.173745
+# duration_ms 183.415163
 ```

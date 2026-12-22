@@ -55,6 +55,7 @@ test('S7: restore from the revision dialog', async ({ page }) => {
 		const file = new LocalFile(ui, null, 'restore.drawio', false, handle, { lastModified: 1 }, true);
 		const save = () => new Promise((resolve, reject) => file.save(false, resolve, (e) => reject(new Error(String(e && e.error ? e.error.message : e)))));
 		ui.fileLoaded(file);
+		ui.setFileData('<mxfile><diagram id="d1" name="Page-1"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/></root></mxGraphModel></diagram></mxfile>');
 		graph.insertVertex(graph.getDefaultParent(), null, 'first', 0, 0, 80, 30);
 		await save();
 		graph.insertVertex(graph.getDefaultParent(), null, 'second', 0, 120, 80, 30);
@@ -86,6 +87,7 @@ test('S8: remove revision history from the File menu', async ({ page }) => {
 		const file = new LocalFile(ui, null, 'remove.drawio', false, handle, { lastModified: 1 }, true);
 		const save = () => new Promise((resolve, reject) => file.save(false, resolve, (e) => reject(new Error(String(e && e.error ? e.error.message : e)))));
 		ui.fileLoaded(file);
+		ui.setFileData('<mxfile><diagram id="d1" name="Page-1"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/></root></mxGraphModel></diagram></mxfile>');
 		graph.insertVertex(graph.getDefaultParent(), null, 'first', 0, 0, 80, 30);
 		await save();
 		graph.insertVertex(graph.getDefaultParent(), null, 'second', 0, 120, 80, 30);
