@@ -1,8 +1,9 @@
-Status: clarified
-Step: Clarify
-Open questions: 0
+Status: planned
+Step: Plan
 Defaults taken: 0
 Pass: 2
+
+Pass 2 (analyze findings A2 to A5 fixed in plan.md, quickstart.md and data-model.md; spec.md FR-019 reference from pass 2 already in place). No new decisions in this pass: Q1 to Q10 stand as listed below.
 
 ## Questions
 

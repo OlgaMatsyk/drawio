@@ -13,7 +13,7 @@
 
 ## Revision list item (dialog item, in memory)
 - Built by `getRevisions` for local and storage files: `modifiedDate`, `title`, `getXml(success, error)` (decompresses the snapshot or returns the current content), `getUrl(page)` (not provided for local files).
-- Order: oldest first, the current content last; the dialog shows "Current" first and the rest newest first (FR-014).
+- Order: oldest first, the current content last; the dialog shows "Current" first and the rest newest first (FR-014). The "Current" row is added only when at least one readable snapshot exists.
 
 ## DrawioFile in-memory state (additions)
 - `revisionCount`: number of readable snapshots, cached on load and save (NFR-002).
