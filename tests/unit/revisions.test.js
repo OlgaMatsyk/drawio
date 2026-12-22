@@ -1,0 +1,87 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const { loadDiagramly, graph } = require('./load');
+
+const ctx = loadDiagramly(['DrawioFile.js']);
+const proto = ctx.DrawioFile.prototype;
+const file = Object.create(proto);
+
+const PAGES = '<mxfile host="test">\n  <diagram id="p1" name="Page-1">abc</diagram>\n</mxfile>';
+
+function withRevisions(data, elements) {
+	return proto.setRevisionElements.call(file, data, elements);
+}
+
+test('limits are defined once', () => {
+	assert.strictEqual(ctx.DrawioFile.MAX_REVISIONS, 10);
+	assert.strictEqual(ctx.DrawioFile.MAX_REVISION_CHARS, 2097152);
+});
+
+test('readable snapshots are listed oldest first and unreadable ones are skipped', () => {
+	const first = proto.createRevisionElement.call(file, PAGES, '2026-12-22T10:00:00.000Z');
+	const broken = '<revision modified="2026-12-22T10:30:00.000Z">%%%not-valid%%%</revision>';
+	const second = proto.createRevisionElement.call(file, PAGES.replace('abc', 'def'), '2026-12-22T11:00:00.000Z');
+	const data = withRevisions(PAGES, [first, broken, second]);
+
+	const entries = proto.getRevisionEntries.call(file, data);
+
+	assert.strictEqual(entries.length, 2);
+	assert.strictEqual(entries[0].modified, '2026-12-22T10:00:00.000Z');
+	assert.strictEqual(entries[1].modified, '2026-12-22T11:00:00.000Z');
+	assert.strictEqual(entries[1].xml, PAGES.replace('abc', 'def'));
+});
+
+test('a snapshot holds the whole previous file without its own snapshots', () => {
+	const older = proto.createRevisionElement.call(file, PAGES, '2026-12-22T10:00:00.000Z');
+	const previous = withRevisions(PAGES.replace('abc', 'xyz'), [older]);
+
+	const element = proto.createRevisionElement.call(file, previous, '2026-12-22T12:00:00.000Z');
+	const stored = element.match(/>([^<]*)<\/revision>$/)[1];
+
+	assert.strictEqual(graph.decompress(stored), PAGES.replace('abc', 'xyz'));
+	assert.ok(element.startsWith('<revision modified="2026-12-22T12:00:00.000Z">'));
+});
+
+test('snapshots are placed after the pages and the pages stay unchanged', () => {
+	const element = proto.createRevisionElement.call(file, PAGES, '2026-12-22T10:00:00.000Z');
+	const data = withRevisions(PAGES, [element]);
+
+	assert.strictEqual(data, PAGES.replace('\n</mxfile>', '\n' + element + '\n</mxfile>'));
+	assert.ok(data.indexOf('<revision') > data.indexOf('</diagram>'));
+});
+
+test('without snapshots the file data keeps its bytes', () => {
+	assert.strictEqual(withRevisions(PAGES, []), PAGES);
+});
+
+test('removing all snapshots restores the file without them', () => {
+	const element = proto.createRevisionElement.call(file, PAGES, '2026-12-22T10:00:00.000Z');
+	const data = withRevisions(PAGES, [element]);
+
+	assert.strictEqual(withRevisions(data, []), PAGES);
+});
+
+test('trimming keeps at most the newest ten snapshots', () => {
+	const entries = [];
+	for (let i = 0; i < 12; i++) {
+		entries.push({ modified: String(i), element: 'x'.repeat(10) });
+	}
+
+	proto.trimRevisionEntries.call(file, entries);
+
+	assert.strictEqual(entries.length, 10);
+	assert.strictEqual(entries[0].modified, '2');
+	assert.strictEqual(entries[9].modified, '11');
+});
+
+test('trimming drops the oldest snapshots until the size limit holds', () => {
+	const entries = [
+		{ modified: 'old', element: 'x'.repeat(1000000) },
+		{ modified: 'mid', element: 'x'.repeat(1000000) },
+		{ modified: 'new', element: 'x'.repeat(1000000) }
+	];
+
+	proto.trimRevisionEntries.call(file, entries);
+
+	assert.deepStrictEqual(entries.map((e) => e.modified), ['mid', 'new']);
+});
