@@ -1,9 +1,9 @@
-Pass: 2
+Pass: 3
 
 - S1: done - drawio - unit 066e53c, integration T1 and T2 (c998913), T7, T8, T9 (ea37c74)
 - S2: done - drawio - code 9f9c5b5, unit 46e39d6, integration T1 and T2 (c998913)
 - S3: done - drawio - code 7827f1c, 6017f60, 3271dda; unit 46e39d6; integration T10 for default, simple and sketch (21b9410) and read-only (3f6fc19)
-- S4: done - drawio - code 3307eaa, unit 874121a, enable states 5fcedba, integration T3 5c14452; integration T4 partial (1dd69c5): selection, zoom, SVG export; copy, print and links not covered
+- S4: done - drawio - code 3307eaa, unit 874121a, enable states 5fcedba, integration T3 5c14452; integration T4 (1dd69c5, extended in pass 3 by 1ab877f): selection, zoom, copy, copy as SVG/image, XML export, print (action enabled and runs), follow link, tooltip, Find without replace
 - S5: done - drawio - code and unit 902be05; integration T5 59f71a5 (test/e2e/locked-page-tab-menu.spec.js)
 - S6: done - drawio - code 1d1535e, integration T6 7393f7c
 - S7: done - drawio - code e61d75b, integration T13 d0f32cc
@@ -12,7 +12,9 @@ Pass: 2
 - S10: done - drawio - 11370b8 (harness under test/)
 
 ## Items of this pass
-Pass: 2, Task: ea61d938-b8b9-455d-af8b-3922189bebd5
+Pass: 3, Task: ea61d938-b8b9-455d-af8b-3922189bebd5
+- B1: done (818174c)
+- B2: done (1ab877f)
 - B3 (T4 extension): not done - drawio - a54e3ec; copy, copy as SVG, copy as image and XML export checked; print, follow link, tooltip and Find not checked (no action of this run for them yet)
 - B4 (T13 second client tab icon): done - drawio - 014100e
 - B5 (sketch theme Lock page / Unlock page, decision): done - default A kept (Q13), no code change
@@ -20,9 +22,14 @@ Pass: 2, Task: ea61d938-b8b9-455d-af8b-3922189bebd5
 
 ## Tests
 ### drawio
+- Pass 3 e2e: npx playwright test -> 16 passed. Unit: node --test test/unit/ -> 20 passed.
 - Unit tests: unchanged from pass 1 - install: none - command: `node --test test/unit/` - result: passed (20 passed, 0 failed)
 - Integration tests: test/e2e/lock-reaches-other-client.spec.js (T13, now also checks the locked tab icon in a second browser page), test/e2e/locked-page-allowed.spec.js (T4, now also copy, copy as SVG, copy as image, XML export) - install: `cd test && npm install && npx playwright install --with-deps chromium` - command: `cd test && npx playwright test` - result: passed (15 passed, 0 failed) in this run
 - No test: none new; T4 print, follow link, tooltip and Find are not covered yet (B3 open)
+
+## Differences (pass 3)
+- B1 (Actions.js rotation and autosize, EditorUi.js layout and insert menus): rotation and autosize are refused on a locked page in Actions.js (818174c); the Layout and Insert menus use the page lock in EditorUi.js updateActionStates. T3 covers both.
+- B2 (T4): print is checked as enabled and as running without error, not as a printed page. Follow link uses the new fixture test/fixtures/page-locked-link.drawio (a linked cell on the locked page); tooltip and Find without replace (showSearchWindow(false), window visible) are checked.
 
 ## Differences (pass 1, batch 11)
 - S8 defect fixed: the hint helper read this.editor.ui, which is never set, so no hint was ever shown (the unit test had encoded that). It now reads graph.editorUi, set in EditorUi.js next to isPageLockedForEdit. Unit test page-lock-hint.test.js updated to match.
