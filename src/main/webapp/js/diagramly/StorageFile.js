@@ -414,12 +414,15 @@ StorageFile.prototype.writeFile = function(title, success, error)
 	try
 	{
 		var desc = this.getDescriptor();
-		var data = this.getData();
+		var plain = this.getData();
+		var data = plain;
 
 		if (this.revisionBase != null)
 		{
-			data = this.addRevisionSnapshot(data, this.revisionBase);
+			data = this.addRevisionSnapshot(plain, this.revisionBase);
 		}
+
+		var hasHistory = data != plain;
 
 		var saveDone = mxUtils.bind(this, function()
 		{
@@ -429,6 +432,7 @@ StorageFile.prototype.writeFile = function(title, success, error)
 			this.setModified(this.getShadowModified());
 			this.setDescriptor(this.getEtag(data));
 			this.contentChanged();
+			this.showRevisionNotSaved();
 
 			// Notifies other tabs to refresh the scratchpad
 			if (this.type == 'L' && this.title == '.scratchpad' &&
@@ -456,6 +460,22 @@ StorageFile.prototype.writeFile = function(title, success, error)
 			data: data
 		}], saveDone, mxUtils.bind(this, function(e)
 		{
+			var fail = mxUtils.bind(this, function(err)
+			{
+				if (hasHistory)
+				{
+					// Stores the diagram again without its history: a save never fails because of history
+					this.revisionBase = null;
+					this.revisionCount = 0;
+					this.revisionNotSaved = true;
+					this.writeFile(title, success, error);
+				}
+				else if (error != null)
+				{
+					error(err);
+				}
+			});
+
 			if (this.ui.database == null) //fallback to localstorage
 			{
 				try
@@ -464,19 +484,16 @@ StorageFile.prototype.writeFile = function(title, success, error)
 				}
 				catch (e)
 				{
-					if (error != null)
-					{
-						error(e);
-					}
+					fail(e);
 				}
 			}
-			else if (error != null)
+			else
 			{
 				// Passes on the error so that the failed write is reported
 				// to the user. Transaction errors are events with no message
 				// and a null error is ignored by App.createFile
 				// [jgraph/drawio-dev#672]
-				error((e != null && e.message != null) ? e :
+				fail((e != null && e.message != null) ? e :
 					{message: mxResources.get('errorSavingFile')});
 			}
 		}), ['filesInfo', 'files']);

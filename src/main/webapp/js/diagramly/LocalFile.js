@@ -225,6 +225,7 @@ LocalFile.prototype.saveFile = function(title, revision, success, error, useCurr
 		this.finishRevisionHistoryRemoval();
 		this.setModified(this.getShadowModified());
 		this.contentChanged();
+		this.showRevisionNotSaved();
 
 		if (success != null)
 		{

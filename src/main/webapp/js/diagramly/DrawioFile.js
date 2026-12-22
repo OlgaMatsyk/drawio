@@ -2816,6 +2816,8 @@ DrawioFile.prototype.addRevisionSnapshot = function(data, previousData)
 		return this.stripRevisionElements(data);
 	}
 
+	this.revisionNotSaved = false;
+
 	if (!this.storedVersion || previousData == null)
 	{
 		return data;
@@ -2830,6 +2832,10 @@ DrawioFile.prototype.addRevisionSnapshot = function(data, previousData)
 		{
 			entries.push({element: element});
 		}
+		else
+		{
+			this.revisionNotSaved = true;
+		}
 
 		this.trimRevisionEntries(entries);
 		this.revisionCount = entries.length;
@@ -2842,6 +2848,18 @@ DrawioFile.prototype.addRevisionSnapshot = function(data, previousData)
 	catch (e)
 	{
 		return data;
+	}
+};
+
+/**
+ * Tells the user that the save kept the diagram without a new snapshot.
+ */
+DrawioFile.prototype.showRevisionNotSaved = function()
+{
+	if (this.revisionNotSaved)
+	{
+		this.revisionNotSaved = false;
+		this.ui.editor.setStatus(mxUtils.htmlEntities(mxResources.get('revisionHistoryNotSaved')));
 	}
 };
 
