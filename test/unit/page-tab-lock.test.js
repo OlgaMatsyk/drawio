@@ -99,7 +99,7 @@ test('setPageLock(page, false) on decline leaves the page locked', () => {
 });
 
 function tabUi(currentPage) {
-	const ui = loadEditorUi(['createTabForPage'], {
+	const ui = loadEditorUi(['createTabForPage', 'appendPageLockIcon'], {
 		mxUtils: stubUtils,
 		mxResources: stubResources,
 		document: { createElement: (tag) => element(tag) },
@@ -110,6 +110,7 @@ function tabUi(currentPage) {
 		createTab: () => element('div'),
 		addTabListeners: () => {},
 		createTabForPage: ui.createTabForPage,
+		appendPageLockIcon: ui.appendPageLockIcon,
 	};
 }
 
@@ -136,4 +137,13 @@ test('an unlocked page shows no lock icon', () => {
 	const ui = tabUi(page(false, 'A'));
 	const tab = ui.createTabForPage(p, 2);
 	assert.equal(tab.children.some((c) => c.tag === 'img'), false);
+});
+
+test('appendPageLockIcon adds the lock image to the given element', () => {
+	const ui = tabUi(page(false, 'A'));
+	const label = element('td');
+	ui.appendPageLockIcon(label);
+	assert.equal(label.children.length, 1);
+	assert.equal(label.children[0].getAttribute('src'), 'data:lock');
+	assert.equal(label.children[0].getAttribute('alt'), 'locked');
 });

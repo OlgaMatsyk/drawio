@@ -6263,6 +6263,12 @@
 							' (' + (index + 1) + '/' + editorUi.pages.length + ')' +
 							((id != null) ? ' [' + id + ']' : ''));
 						
+						if (editorUi.pages[index].isPageLocked() && editorUi.pages[index] != page && item != null)
+						{
+							var cells = item.getElementsByTagName('td');
+							editorUi.appendPageLockIcon(cells[cells.length - 2]);
+						}
+
 						// Adds checkmark to current page and its group
 						if (editorUi.pages[index] == page)
 						{
