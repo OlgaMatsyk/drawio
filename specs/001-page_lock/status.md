@@ -1,9 +1,15 @@
-Status: planned
-Step: Plan
+Status: findings
+Step: Analyze
 Pass: 4
-Defaults taken: 5
+Findings in spec.md: 0
+Findings in plan: 1
 
-Plan pass 4: analyze A1 (pass 3) is closed. S4 now also refuses insertions on a locked page (cell insert path in Graph.js, add-layer action in Dialogs.js and Actions.js), so T3 can pass as designed. Q5 to Q9 are the plan's defaults; Q1 to Q4 and Q10 to Q11 are the spec's defaults and stay as recorded.
+- A1 (plan.md, criterion AC-10 / FR-004): FR-004 requires the lock icon on every interface theme that shows page tabs, but T10 checks only the simple and sketch themes and S3 names only Simple.js. Fix: S3 names createTabForPage (diagramly/Pages.js, the tab code all themes share) as the place that draws the icon, and T10 checks the icon and the tab menu in the default theme as well as in simple and sketch.
+
+Notes
+- The checklist (checklists/requirements.md) says "Open contradictions are recorded as questions in status.md (Q1, Q2)"; status.md now holds Q1 to Q11. Wording only.
+- EC-7 of the BA task (a text editor open on a shape when the page is locked) has no check in quickstart.md. It is not an acceptance criterion, so it is not a finding.
+- The discovery names diagramly/PageOverview.js as a menu override; that file does not exist in the repository, and plan.md does not need it.
 
 ## Questions
 Q1: The feature file names the code folder drawio-clean/src/main/webapp/js (also in AC-12), but the repository has src/main/webapp/js at its root and no drawio-clean folder. Which is meant?
