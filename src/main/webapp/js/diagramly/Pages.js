@@ -2472,6 +2472,25 @@ EditorUi.prototype.removePage = function(page)
 /**
  * Duplicates the given page.
  */
+EditorUi.prototype.setPageLock = function(page, locked)
+{
+	var apply = mxUtils.bind(this, function()
+	{
+		page.setPageLocked(locked);
+		this.editor.setModified(true);
+		this.updateTabContainer();
+	});
+
+	if (locked)
+	{
+		apply();
+	}
+	else
+	{
+		this.confirm(mxResources.get('unlockThisPage'), apply);
+	}
+};
+
 EditorUi.prototype.duplicatePage = function(page, name)
 {
 	var newPage = null;
@@ -4493,6 +4512,21 @@ EditorUi.prototype.createPageMenu = function(page, label)
 
 		if (this.editor.graph.isEnabled())
 		{
+			if (page.isPageLocked())
+			{
+				menu.addItem(mxResources.get('unlockPage'), null, mxUtils.bind(this, function()
+				{
+					this.setPageLock(page, false);
+				}), parent);
+			}
+			else
+			{
+				menu.addItem(mxResources.get('lockPage'), null, mxUtils.bind(this, function()
+				{
+					this.setPageLock(page, true);
+				}), parent);
+			}
+
 			this.menus.addMenuItems(menu, ['duplicatePage', '-'], parent);
 
 			if (this.currentPage == page && this.pages.length > 1)
