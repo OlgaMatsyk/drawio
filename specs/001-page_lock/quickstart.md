@@ -5,7 +5,7 @@ Run the web app from source: serve src/main/webapp (static server) and open `ind
 ## Checks
 - T1: open the three-page fixture, right-click the tab of page 2, choose "Lock page"; the tab shows the lock icon, its tooltip and accessible name read "Locked", the file shows as modified, and no prompt appears - evidence: screenshot - covers: AC-1
 - T2: right-click the locked tab, choose "Unlock page"; the prompt "Unlock this page?" appears; Cancel keeps the page locked and the icon shown; repeat and confirm, the icon is gone - evidence: screenshot - covers: AC-2
-- T3: on a locked page (page 2 of the three-page fixture), try each refused path, one case per group; in each case the control is disabled or the gesture shows the hint, and the model XML is unchanged; page 1 stays editable - evidence: test output - covers: AC-3
+- T3: on a locked page (page 2 of the three-page fixture), try each refused path, one case per group; in each case the control is disabled or the gesture shows the hint, and the model XML of page 2 is unchanged. The same path is then run on page 1 (unlocked) as the control, and its XML changes there, so a refusal is not mistaken for a broken path - evidence: test output - covers: AC-3
   - insert: Insert menu shape, shape library click and drag, drag from the desktop, paste, Duplicate of a cell, template insert, double-click on the background
   - edit: move, resize, delete, cut, edit text and label, change style, Edit Data, Edit Link, Edit Tooltip
   - arrange: align, distribute, group, ungroup, order (front, back), layouts

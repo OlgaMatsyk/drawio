@@ -1,16 +1,8 @@
-Status: findings
-Step: Analyze
-Pass: 2
-Findings in spec.md: 0
-Findings in plan: 1
+Status: planned
+Step: Plan
 Defaults taken: 11
 
-A1 (plan: quickstart.md, T3, AC-3): AC-3 requires that the same editing path on an unlocked page changes that page, but T3 only says "page 1 stays editable", so the control run is not checked per path. Fix: T3 states that each refused path is also run on page 1 (unlocked) and that its XML changes there.
-
-Notes:
-- Analyze pass 1 finding A1 (T3 does not cover every FR-005/FR-006 editing path) is closed: T3 names each path by group.
-- Reviewer finding of plan pass 1 (A1: S3 default theme, T10) is closed: S3 names createTabForPage, T10 covers the default theme.
-- plan.md states Node 20 is in the execution image for node:test; this step did not check that.
+Plan pass 3 (rework): quickstart.md T3 now states that each refused AC-3 path is also run on unlocked page 1 as a control and changes its XML there (analyze A1, pass 2). plan.md unchanged in this pass: S3 names createTabForPage and T10 covers the default theme (reviewer A1). Node 20.18.1 is in the image for node:test (checked).
 
 ## Questions
 Q1: The feature file names the code folder drawio-clean/src/main/webapp/js (also in AC-12), but the repository has src/main/webapp/js at its root and no drawio-clean folder. Which is meant?
