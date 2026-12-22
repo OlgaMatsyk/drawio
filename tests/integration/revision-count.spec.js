@@ -46,3 +46,39 @@ test('a device file shows its snapshot count in the status bar and the dialog ti
 	expect(result.status).toContain('Revision History (1)');
 	expect(result.title).toBe('Revision History (1 saved)');
 });
+
+test('a device file loaded with snapshots shows their count after load', async ({ page }) => {
+	const result = await page.evaluate(async () => {
+		const ui = window.__ui;
+		const graph = ui.editor.graph;
+		const writes = [];
+		const handle = {
+			createWritable: async () => ({
+				write: async (data) => { writes.push(data); },
+				close: async () => {},
+				abort: async () => {}
+			}),
+			getFile: async () => ({ lastModified: 1, name: 'loaded.drawio' })
+		};
+		const save = (file) => new Promise((resolve, reject) =>
+			file.save(false, resolve, (e) => reject(new Error(String(e && e.error ? e.error.message : e)))));
+		const first = new LocalFile(ui, ui.getFileData(), 'loaded.drawio', false, handle, { lastModified: 1 }, true);
+		ui.fileLoaded(first);
+		graph.insertVertex(graph.getDefaultParent(), null, 'one', 0, 0, 80, 30);
+		await save(first);
+		graph.insertVertex(graph.getDefaultParent(), null, 'two', 0, 120, 80, 30);
+		await save(first);
+
+		const loaded = new LocalFile(ui, writes[writes.length - 1], 'loaded.drawio', false, handle, { lastModified: 1 }, true);
+		ui.fileLoaded(loaded);
+		loaded.addAllSavedStatus();
+
+		return {
+			count: loaded.getRevisionCount(),
+			status: ui.statusContainer.textContent
+		};
+	});
+
+	expect(result.count).toBe(2);
+	expect(result.status).toContain('Revision History (2)');
+});
