@@ -664,6 +664,11 @@ EditorUi.prototype.patchPages = function(pages, diff, markPages, resolver, updat
 					}
 				}
 
+				if (pageDiff.locked != null)
+				{
+					page.setPageLocked(pageDiff.locked == '1');
+				}
+
 				// Page group — empty string removes it.
 				if (typeof pageDiff.group === 'string')
 				{
@@ -798,6 +803,11 @@ EditorUi.prototype.patchPages = function(pages, diff, markPages, resolver, updat
 						{
 							page.node.setAttribute('viewBox', pageDiff.viewBox);
 						}
+					}
+
+					if (pageDiff.locked != null)
+					{
+						page.setPageLocked(pageDiff.locked == '1');
 					}
 
 					if (typeof pageDiff.group === 'string')
@@ -2028,6 +2038,12 @@ EditorUi.prototype.diffPages = function(oldPages, newPages, skipCells, changedCe
 				if (newViewBox != oldViewBox)
 				{
 					pageDiff.viewBox = (newViewBox != null) ? newViewBox : '';
+				}
+
+				// Page lock is diffed like the view box: '1' locks, empty string unlocks
+				if (newPage.page.isPageLocked() != oldPages[i].isPageLocked())
+				{
+					pageDiff.locked = newPage.page.isPageLocked() ? '1' : '';
 				}
 
 				// Page group is diffed like the view box (see
