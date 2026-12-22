@@ -8811,7 +8811,8 @@ EditorUi.prototype.updateActionStates = function()
 {
 	var graph = this.editor.graph;
 	var ss = this.getSelectionState();
-    var unlocked = graph.isEnabled() && !graph.isCellLocked(graph.getDefaultParent());
+    var unlocked = graph.isEnabled() && !graph.isCellLocked(graph.getDefaultParent()) &&
+		!graph.isPageLockedForEdit();
 	var editable = !this.editor.chromeless || this.editor.editable;
 
 	// Updates action states

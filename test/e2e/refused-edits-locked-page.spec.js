@@ -16,7 +16,10 @@ const probes = {
 	},
 	toFrontEnabled: () => window.__ui.actions.get('toFront').isEnabled(),
 	groupEnabled: () => window.__ui.actions.get('group').isEnabled(),
-	insertImageEnabled: () => window.__ui.actions.get('insertImage').isEnabled()
+	insertImageEnabled: () => window.__ui.actions.get('insertImage').isEnabled(),
+	rotationEnabled: () => window.__ui.actions.get('rotation').isEnabled(),
+	autosizeEnabled: () => window.__ui.actions.get('autosize').isEnabled(),
+	layoutMenuEnabled: () => window.__ui.menus.get('layout').enabled
 };
 
 const xml = () => new XMLSerializer().serializeToString(window.__ui.editor.getGraphXml());
@@ -37,6 +40,10 @@ test('T3: refused edits on a locked page; the same paths on the unlocked page 1 
 	expect(await page.evaluate(probes.toFrontEnabled)).toBe(false);
 	expect(await page.evaluate(probes.groupEnabled)).toBe(false);
 	expect(await page.evaluate(probes.insertImageEnabled)).toBe(false);
+	expect(await page.evaluate(probes.rotationEnabled)).toBe(false);
+	expect(await page.evaluate(probes.autosizeEnabled)).toBe(false);
+	await page.evaluate(() => window.__ui.updateActionStates());
+	expect(await page.evaluate(probes.layoutMenuEnabled)).toBe(false);
 
 	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[0]));
 	expect(await page.evaluate(() => window.__ui.isCurrentPageLocked())).toBe(false);
@@ -49,4 +56,8 @@ test('T3: refused edits on a locked page; the same paths on the unlocked page 1 
 	expect(await page.evaluate(probes.editable)).toBe(true);
 	expect(await page.evaluate(probes.toFrontEnabled)).toBe(true);
 	expect(await page.evaluate(probes.insertImageEnabled)).toBe(true);
+	expect(await page.evaluate(probes.rotationEnabled)).toBe(true);
+	expect(await page.evaluate(probes.autosizeEnabled)).toBe(true);
+	await page.evaluate(() => window.__ui.updateActionStates());
+	expect(await page.evaluate(probes.layoutMenuEnabled)).toBe(true);
 });
