@@ -1,7 +1,7 @@
 # Feature Specification: Page Lock
 
 Status: written
-Pass: 3
+Pass: 1
 
 Feature file: features/Feature Page Lock.md
 Discovery: discovery/page_lock-discovery.md

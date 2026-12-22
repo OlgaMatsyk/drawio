@@ -1,5 +1,6 @@
-Status: in progress
+Status: specified
 Step: Specify
+Pass: 1
 
 ## Questions
 Q1: The feature file names the code folder drawio-clean/src/main/webapp/js (also in AC-12), but the repository has src/main/webapp/js at its root and no drawio-clean folder. Which is meant?
