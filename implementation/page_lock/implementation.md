@@ -1,20 +1,20 @@
 Pass: 1
 
 - S1: done - drawio - 066e53c (code 5f7f2a6, unit tests 066e53c)
-- S2: not done - drawio - 9f9c5b5 (code pushed; its tests are not written yet, so it is not done)
-- S3: not done - drawio - 6017f60 (tab icon code pushed; tests not written yet; the simple and sketch footer page menu part of S3 is not built yet)
+- S2: done (unit) - drawio - 46e39d6 (code 9f9c5b5; unit tests 46e39d6; the integration test waits for the S10 harness)
+- S3: not done - drawio - 46e39d6 (createTabForPage icon code and unit tests done; the footer page menu part for the simple and sketch themes (Simple.js 108-112, FR-004 finding A1) is not built yet)
 - S4: not started - drawio
 - S5: not started - drawio
 - S6: not started - drawio
 - S7: not started - drawio
 - S8: not started - drawio
-- S9: not done - drawio - strings lockPage, unlockPage, unlockThisPage added to dia.txt in the S2 commit; "locked" reused for S3; the hint string of S8 not yet added
+- S9: not done - drawio - strings lockPage, unlockPage, unlockThisPage in the S2 commit; "locked" reused for S3; the S8 hint string not yet added
 - S10: not started - drawio
 
 ## Items of this pass
 Pass: 1, Task: ea61d938-b8b9-455d-af8b-3922189bebd5
 - S1: done
-- S2: not done
+- S2: done
 - S3: not done
 - S4: not started
 - S5: not started
@@ -26,13 +26,12 @@ Pass: 1, Task: ea61d938-b8b9-455d-af8b-3922189bebd5
 
 ## Tests
 ### drawio
-- Test set-up added: Node built-in runner `node:test`, folder test/unit/, install: none, run: `node --test test/unit/` - no separate set-up commit (the runner is built in; the test file is the first test of the kind)
-- Unit tests: test/unit/page-lock.test.js (S1: 5 tests) - install: none - command: `node --test test/unit/` - result: passed (5 passed, 0 failed)
-- Integration tests: not written yet (Playwright set-up in test/e2e/ is not added in this pass)
+- Unit tests: test/unit/page-lock.test.js (S1: 5 tests) and test/unit/page-tab-lock.test.js (S2: 3 tests, S3: 3 tests) - install: none - command: `node --test test/unit/` - result: passed (11 passed, 0 failed) on Node 20.18.1
+- Integration tests: not written yet. The Playwright harness (S10: test/e2e/, test/package.json, test/fixtures/) is not set up in this pass; S1 to S3 integration tests follow once it exists.
 - No test: none yet
 - Outside the Factory: none
 
-Differences from the spec: the unit test loads only the DiagramPage part of Pages.js (sliced from the source) in a vm context, because the rest of Pages.js needs the full mxGraph runtime at load time.
+Differences from the spec: the unit tests load the functions from Pages.js in a vm context with stubbed mxUtils, mxResources and document (not the full mxGraph runtime). setPageLock was moved above the duplicatePage doc comment, which it had split from it.
 
 ## Defaults taken
 - Q1: code folder - options: A) src/main/webapp/js, B) another folder - default taken: A - from: spec open question
