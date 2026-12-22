@@ -5067,6 +5067,12 @@
 				// Order is significant, current file needed for correct
 				// file format for initial save after starting realtime
 				this.openingFile = true;
+
+				if ((file instanceof LocalFile || file instanceof StorageFile) && file.getMode() != null)
+				{
+					file.storedVersion = true;
+				}
+
 				this.setCurrentFile(file);
 				file.addListener('descriptorChanged', this.descriptorChangedListener);
 				file.addListener('contentChanged', this.descriptorChangedListener);
