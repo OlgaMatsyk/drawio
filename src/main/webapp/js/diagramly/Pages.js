@@ -2418,7 +2418,7 @@ EditorUi.prototype.removePage = function(page)
 		var graph = this.editor.graph;
 		var tmp = mxUtils.indexOf(this.pages, page);
 		
-		if (graph.isEnabled() && tmp >= 0)
+		if (graph.isEnabled() && tmp >= 0 && !page.isPageLocked())
 		{
 			if (this.editor.graph.isEditing())
 			{
@@ -2509,6 +2509,7 @@ EditorUi.prototype.duplicatePage = function(page, name)
 			// Clones the current page and takes a snapshot of the graph model and view state
 			var node = page.node.cloneNode(false);
 			node.removeAttribute('id');
+			node.removeAttribute('locked');
 
 			var cloneMap = new Object();
 			var lookup = graph.createCellLookup([graph.model.root]);
@@ -2681,7 +2682,7 @@ EditorUi.prototype.renamePage = function(page)
 {
 	var graph = this.editor.graph;
 
-	if (graph.isEnabled())
+	if (graph.isEnabled() && !page.isPageLocked())
 	{
 		var dlg = new FilenameDialog(this, page.getName(), mxResources.get('rename'),
 			mxUtils.bind(this, function(name)
@@ -4556,7 +4557,16 @@ EditorUi.prototype.createPageMenu = function(page, label)
 				this.menus.addSubmenu('pageGroup', menu, parent, mxResources.get('group'));
 			}
 
-			this.menus.addMenuItems(menu, ['removePage', 'renamePage'], parent);
+			if (page.isPageLocked())
+			{
+				var pageAction = mxResources.get('page');
+				menu.addItem(mxResources.get('removeIt', [pageAction]), null, null, parent, null, false);
+				menu.addItem(mxResources.get('renameIt', [pageAction]) + '...', null, null, parent, null, false);
+			}
+			else
+			{
+				this.menus.addMenuItems(menu, ['removePage', 'renamePage'], parent);
+			}
 		}
 	});
 };
