@@ -8506,7 +8506,9 @@ var RevisionDialog = function(editorUi, revs, restoreFn)
 	// positioned, so the title must keep this margin to stay aligned with them
 	var title = document.createElement('h3');
 	title.style.marginTop = '3px';
-	mxUtils.write(title, mxResources.get('revisionHistory'));
+	var count = (editorUi.getCurrentFile() != null) ? editorUi.getCurrentFile().getRevisionCount() : null;
+	mxUtils.write(title, (count != null) ? mxResources.get('revisionHistorySaved', [count]) :
+		mxResources.get('revisionHistory'));
 	div.appendChild(title);
 	
 	var list = document.createElement('div');

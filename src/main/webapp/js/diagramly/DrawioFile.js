@@ -2870,6 +2870,25 @@ DrawioFile.prototype.isRevisionHistorySupported = function()
 };
 
 /**
+ * Returns the number of snapshots kept in the file, or null when the file does not show a count.
+ */
+DrawioFile.prototype.getRevisionCount = function()
+{
+	if (!this.isRevisionHistorySupported() || (typeof DriveFile != 'undefined' && this instanceof DriveFile))
+	{
+		return null;
+	}
+
+	if (this.revisionCount == null)
+	{
+		this.revisionCount = this.getRevisionEntries((this.storedData != null) ?
+			this.storedData : this.getData()).length;
+	}
+
+	return this.revisionCount;
+};
+
+/**
  * Hook for subclassers.
  */
 DrawioFile.prototype.getRevisions = function(success, error)
@@ -3258,10 +3277,13 @@ DrawioFile.prototype.addAllSavedStatus = function(status)
 {
 	if (this.ui.statusContainer != null && this.ui.getCurrentFile() == this)
 	{
+		var count = (status == null) ? this.getRevisionCount() : null;
 		status = (status != null) ? status : mxUtils.htmlEntities(mxResources.get(this.allChangesSavedKey));
 		var rev = (this.isRevisionHistorySupported() && status != mxUtils.htmlEntities(
 			mxResources.get(this.savingStatusKey)) + '...') ? 'data-action="revisionHistory" ' : '';
-		this.ui.editor.setStatus('<div ' + rev + 'title="'+ status + '">' + status +
+		var link = (count != null) ? '\u00A0\u00B7\u00A0' + mxUtils.htmlEntities(
+			mxResources.get('revisionHistoryCount', [count])) : '';
+		this.ui.editor.setStatus('<div ' + rev + 'title="'+ status + '">' + status + link +
 			(this.isLocked() ? ' <img class="geToolbarButton geAdaptiveAsset" data-action="properties" ' +
 			'style="margin-left:4px;flex-shrink:0;" src="' + Editor.lockedImage + '"/>' : '') + '</div>');
 	}
