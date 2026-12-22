@@ -1,4 +1,4 @@
-Pass: 1
+Pass: 2
 
 - S1: done - drawio - 15b9b76 (unit tests in the same commit; see Tests)
 - S2: done - drawio - 634228d (tests to follow), a2681e5
@@ -14,9 +14,13 @@ Pass: 1
 - S12: done - drawio - 5831cd7 (set-up), af68eda (remaining test: count of a file loaded with snapshots)
 
 ## Items of this pass
-Pass: 1, Task: 45831def-2d7b-47ba-bb52-4f4128289f94
-- S10 done: exports exclude history. Integration test tests/integration/export-no-history.spec.js (1). No code change needed.
-- S12 done: remaining test (count after load, the open point of S6) in tests/integration/revision-count.spec.js (1 added).
+Pass: 2, Task: 45831def-2d7b-47ba-bb52-4f4128289f94 (rework round 1, from implementation-review.md pass 1)
+- B1 done: whitespace-only line removed in Menus.js:875 (commit 4d68311). Unit 15 pass, integration 14 pass.
+- B2 not built here: the S7 restore screenshot belongs to the self-check (capture script); no code change needed.
+- B3 not built here: the S8 menu and confirmation screenshot belongs to the self-check; no code change needed.
+- B4 done: "No test" lines added below for S2 and S3 (their save paths are covered by integration tests; the unit loader does not load them).
+- Notes not blocking, not built: the doc comment of `rename` in StorageFile.js (reviewer note) is left as is.
+- Spec unchanged since 1907db8 (git diff empty); no reviewer comment on merge request #3 asks for code.
 
 No reviewer comment on merge request #3 asks for code; the spec is unchanged since the notes commit 139eb63 (git diff empty). Merge request #3 stays draft.
 
@@ -25,6 +29,8 @@ No reviewer comment on merge request #3 asks for code; the spec is unchanged sin
 - Set-up: Playwright Test with headless chromium (commit 5831cd7, tests/). Static server tests/integration/serve.js; js/main.js is routed to expose window.__ui.
 - Unit (tests/unit/*.test.js, node:test, vm loader tests/unit/load.js): 15 pass (`cd tests && node --test unit/*.test.js`). S4 and S5 have no unit test: S4 is one condition in EditorUi.fileLoaded, S5 overrides methods of LocalFile and StorageFile, which the vm loader does not load; both are covered by integration tests. S9 has no unit test: its paths are the save paths of LocalFile and StorageFile, which the vm loader does not load. S10 has no unit test: its path is in EditorUi.getXmlFileData, which needs the editor.
 - Integration (tests/integration/*.spec.js): 14 pass (`cd tests && npx playwright test --reporter=line`). New in this pass: export-no-history.spec.js (S10): an export of a file with two snapshots has no `<revision`, the stored file still has it; revision-count.spec.js (S12): a file loaded with two snapshots counts 2 and shows "Revision History (2)" in the status bar after load.
+- No test: S2 (LocalFile.saveFile) has no unit test - its save path is not loaded by the vm loader; its integration tests are device-save.spec.js.
+- No test: S3 (StorageFile.writeFile) has no unit test - its save path is not loaded by the vm loader; its integration tests are storage-save.spec.js and save-failures.spec.js.
 - Quickstart checks T1-T18 are not run in this pass (the self-check runs them).
 
 ## Differences from the spec
