@@ -2469,9 +2469,6 @@ EditorUi.prototype.removePage = function(page)
 	return page;
 };
 
-/**
- * Duplicates the given page.
- */
 EditorUi.prototype.setPageLock = function(page, locked)
 {
 	var apply = mxUtils.bind(this, function()
@@ -2491,6 +2488,9 @@ EditorUi.prototype.setPageLock = function(page, locked)
 	}
 };
 
+/**
+ * Duplicates the given page.
+ */
 EditorUi.prototype.duplicatePage = function(page, name)
 {
 	var newPage = null;
