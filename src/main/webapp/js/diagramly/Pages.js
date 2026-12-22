@@ -111,6 +111,30 @@ DiagramPage.prototype.setGroup = function(value)
 };
 
 /**
+ * Returns true if the page is locked, which is stored as locked="1" on the
+ * diagram node. Any other value is read as unlocked and left in place.
+ */
+DiagramPage.prototype.isPageLocked = function()
+{
+	return this.node.getAttribute('locked') == '1';
+};
+
+/**
+ * Locks the page, or unlocks it by removing the locked attribute.
+ */
+DiagramPage.prototype.setPageLocked = function(locked)
+{
+	if (locked)
+	{
+		this.node.setAttribute('locked', '1');
+	}
+	else
+	{
+		this.node.removeAttribute('locked');
+	}
+};
+
+/**
  * Returns the stored initial view as {x, y, width, height, scale} or null.
  * The view is persisted as a space-separated "x y width height [scale]"
  * attribute on the diagram node (see Graph.getCurrentViewBox /
