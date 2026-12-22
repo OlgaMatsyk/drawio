@@ -1,4 +1,4 @@
-Pass: 1
+Pass: 2
 
 - S1: done - drawio - unit 066e53c, integration T1 and T2 (c998913), T7, T8, T9 (ea37c74)
 - S2: done - drawio - code 9f9c5b5, unit 46e39d6, integration T1 and T2 (c998913)
@@ -12,28 +12,17 @@ Pass: 1
 - S10: done - drawio - 11370b8 (harness under test/)
 
 ## Items of this pass
-Pass: 1, Task: ea61d938-b8b9-455d-af8b-3922189bebd5
-- S1: done
-- S2: done
-- S3: done
-- S4: done (T4 partial, see Differences)
-- S5: done (T5)
-- S6: done
-- S7: done
-- S8: done (T11, Delete key hook)
-- S9: done
-- S10: done
+Pass: 2, Task: ea61d938-b8b9-455d-af8b-3922189bebd5
+- B3 (T4 extension): not done - drawio - a54e3ec; copy, copy as SVG, copy as image and XML export checked; print, follow link, tooltip and Find not checked (no action of this run for them yet)
+- B4 (T13 second client tab icon): done - drawio - 014100e
+- B5 (sketch theme Lock page / Unlock page, decision): done - default A kept (Q13), no code change
+- B1, B2 (self-check screenshots): not for Implement; no change
 
 ## Tests
 ### drawio
-- Unit tests: test/unit/page-lock.test.js (S1), test/unit/page-tab-lock.test.js (S2, S3), test/unit/page-lock-edit.test.js (S4), test/unit/page-lock-pages.test.js (S5), test/unit/page-lock-hint.test.js (S8) - install: none - command: `node --test test/unit/` - result: passed (20 passed, 0 failed) on Node 20.18.1
-- Integration tests: test/e2e/ with Playwright - install: `cd test && npm install && npx playwright install --with-deps chromium` - command: `cd test && npx playwright test` - result: passed (15 passed, 0 failed) in this run. T5 in test/e2e/locked-page-tab-menu.spec.js, T11 in test/e2e/locked-page-delete-hint.spec.js. Specs: T1 and T2 (lock-page-from-tab.spec.js), T3 (refused-edits-locked-page.spec.js), T4 partial (locked-page-allowed.spec.js, new in this run), T6 (undo-locked-page.spec.js), T7, T8, T9 (lock-persisted.spec.js, new in this run), T10 default, simple, sketch and read-only (locked-tab-themes.spec.js; read-only case new in this run), T13 (lock-reaches-other-client.spec.js)
-- Test set-up: test/ (Playwright config, package.json, fixtures, support) from S10, commit 11370b8.
-- No test: S4 has no unit test for the Graph predicates (Graph.js is not loadable without the full mxGraph runtime); its refusal is covered by T3.
-- No test: S6 and S7 have no unit test (the guard sits in the undo/redo closure of EditorUi.js; DiffSync methods need the sync runtime). Their integration tests are T6 and T13.
-- Not yet run: none. T12 run in batch 10 (see Differences).
-- Fails on target too: none so far.
-- Outside the Factory: none
+- Unit tests: unchanged from pass 1 - install: none - command: `node --test test/unit/` - result: passed (20 passed, 0 failed)
+- Integration tests: test/e2e/lock-reaches-other-client.spec.js (T13, now also checks the locked tab icon in a second browser page), test/e2e/locked-page-allowed.spec.js (T4, now also copy, copy as SVG, copy as image, XML export) - install: `cd test && npm install && npx playwright install --with-deps chromium` - command: `cd test && npx playwright test` - result: passed (15 passed, 0 failed) in this run
+- No test: none new; T4 print, follow link, tooltip and Find are not covered yet (B3 open)
 
 ## Differences (pass 1, batch 11)
 - S8 defect fixed: the hint helper read this.editor.ui, which is never set, so no hint was ever shown (the unit test had encoded that). It now reads graph.editorUi, set in EditorUi.js next to isPageLockedForEdit. Unit test page-lock-hint.test.js updated to match.
