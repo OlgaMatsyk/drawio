@@ -1,4 +1,4 @@
-Pass: 5
+Pass: 6
 
 - S1: done - drawio - 15b9b76 (unit tests in the same commit; see Tests)
 - S2: done - drawio - 634228d (tests to follow), a2681e5
@@ -14,9 +14,10 @@ Pass: 5
 - S12: done - drawio - 5831cd7 (set-up), af68eda (remaining test: count of a file loaded with snapshots)
 
 ## Items of this pass
-Pass: 5, Task: 45831def-2d7b-47ba-bb52-4f4128289f94 (rework round 1, from implementation-review.md pass 4)
-- Every change S1 to S12 has its code and tests on the story branch: none open.
-- B1 and B2 of implementation-review.md pass 4 are screenshot retakes (self-check items); no code change needed.
+Pass: 6, Task: 45831def-2d7b-47ba-bb52-4f4128289f94 (rework round 1, from implementation-review.md pass 5)
+- Every change S1 to S12 has its code and tests on the story branch: none open. The spec folder has no change since the notes commit 51d3483.
+- B1 and B2 of implementation-review.md pass 5 are screenshot retakes (self-check items: the S7 restore picture and the S8 File menu picture show an "Error loading file" popup); no code change needed.
+- No reviewer comment on merge request #3 after the last notes commit asks for code; the merge request is still draft.
 - Note not built: the misplaced JSDoc of `rename` in StorageFile.js (not blocking).
 - No reviewer comment on merge request #3 after the last notes commit asks for code.
 
