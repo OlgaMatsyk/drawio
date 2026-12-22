@@ -1,9 +1,9 @@
 Pass: 1
 
-- S1: not started - drawio - unit tests done (066e53c); integration tests T7, T8, T9 not written yet
+- S1: done - drawio - code 9f9c5b5-era DiagramPage change, unit 066e53c, integration T7, T8, T9 (ea37c74)
 - S2: done - drawio - code 9f9c5b5, unit 46e39d6, integration T1 and T2 (c998913)
-- S3: not started - drawio - code 7827f1c, 6017f60, 3271dda; unit 46e39d6; integration T10 for default, simple and sketch done (21b9410); the read-only case of T10 not written yet
-- S4: not started - drawio - code 3307eaa, unit 874121a, enable states 5fcedba, integration T3 5c14452; integration T4 (non-editing paths keep working) not written yet
+- S3: done - drawio - code 7827f1c, 6017f60, 3271dda; unit 46e39d6; integration T10 for default, simple and sketch (21b9410) and read-only (3f6fc19)
+- S4: done - drawio - code 3307eaa, unit 874121a, enable states 5fcedba, integration T3 5c14452; integration T4 partial (1dd69c5): selection, zoom, SVG export; copy, print and links not covered
 - S5: not started - drawio - code and unit 902be05; integration T5 not written yet
 - S6: done - drawio - code 1d1535e, integration T6 7393f7c
 - S7: done - drawio - code e61d75b, integration T13 d0f32cc
@@ -13,10 +13,10 @@ Pass: 1
 
 ## Items of this pass
 Pass: 1, Task: ea61d938-b8b9-455d-af8b-3922189bebd5
-- S1: not started (integration tests T7, T8, T9)
+- S1: done
 - S2: done
-- S3: not started (T10 read-only case)
-- S4: not started (T4)
+- S3: done
+- S4: done (T4 partial, see Differences)
 - S5: not started (T5)
 - S6: done
 - S7: done
@@ -27,13 +27,18 @@ Pass: 1, Task: ea61d938-b8b9-455d-af8b-3922189bebd5
 ## Tests
 ### drawio
 - Unit tests: test/unit/page-lock.test.js (S1), test/unit/page-tab-lock.test.js (S2, S3), test/unit/page-lock-edit.test.js (S4), test/unit/page-lock-pages.test.js (S5), test/unit/page-lock-hint.test.js (S8) - install: none - command: `node --test test/unit/` - result: passed (20 passed, 0 failed) on Node 20.18.1
-- Integration tests: test/e2e/ with Playwright - install: `cd test && npm install && npx playwright install --with-deps chromium` - command: `cd test && npx playwright test` - result: passed (8 passed, 0 failed) in this run, specs: T1 and T2 (lock-page-from-tab.spec.js, new in this run), T3 (refused-edits-locked-page.spec.js), T6 (undo-locked-page.spec.js), T10 default, simple and sketch (locked-tab-themes.spec.js, new in this run), T13 (lock-reaches-other-client.spec.js)
-- Test set-up: test/ (Playwright config, package.json, fixtures, support) from S10, commit 11370b8. support.js gained an optional theme argument (`openFile(page, name, theme)`) in this run.
+- Integration tests: test/e2e/ with Playwright - install: `cd test && npm install && npx playwright install --with-deps chromium` - command: `cd test && npx playwright test` - result: passed (13 passed, 0 failed) in this run. Specs: T1 and T2 (lock-page-from-tab.spec.js), T3 (refused-edits-locked-page.spec.js), T4 partial (locked-page-allowed.spec.js, new in this run), T6 (undo-locked-page.spec.js), T7, T8, T9 (lock-persisted.spec.js, new in this run), T10 default, simple, sketch and read-only (locked-tab-themes.spec.js; read-only case new in this run), T13 (lock-reaches-other-client.spec.js)
+- Test set-up: test/ (Playwright config, package.json, fixtures, support) from S10, commit 11370b8.
 - No test: S4 has no unit test for the Graph predicates (Graph.js is not loadable without the full mxGraph runtime); its refusal is covered by T3.
 - No test: S6 and S7 have no unit test (the guard sits in the undo/redo closure of EditorUi.js; DiffSync methods need the sync runtime). Their integration tests are T6 and T13.
-- Not yet run: T4, T5, T7, T8, T9, T11, the read-only case of T10, and T12 (diff check of the paths).
+- Not yet run: T5, T11, and T12 (diff check of the paths).
 - Fails on target too: none so far.
 - Outside the Factory: none
+
+## Differences (pass 1, batch 10)
+- T4: covers select all, zoom and SVG export of the locked page (the exported SVG contains "Page-2"). Copy, Copy as Image, the other export formats, print, pan, link following, tooltip and Find are not checked in this run.
+- T7: the saved file is read with the page's getXmlFileData (uncompressed); reopening passes that XML in the URL hash.
+- T9: the unlock goes through the tab menu and its OK prompt, as T2 does.
 
 ## Differences (pass 1, batch 9)
 - T10 sketch: in the sketch theme the page tabs are not shown; pages are listed in the footer page menu (button named after the current page). The lock icon is checked there. The tab menu with Lock page / Unlock page is not reachable in the sketch theme: the footer list has no per-page menu. See Defaults taken Q13.
