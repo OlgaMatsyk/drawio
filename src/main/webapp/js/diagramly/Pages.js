@@ -4151,6 +4151,18 @@ EditorUi.prototype.createTabForPage = function(page, pageNumber)
 	label.style.overflow = 'hidden';
 	mxUtils.write(label, name);
 	tab.appendChild(label);
+
+	if (page.isPageLocked() && this.currentPage != page)
+	{
+		var lockIcon = document.createElement('img');
+		lockIcon.setAttribute('src', Editor.lockedImage);
+		lockIcon.setAttribute('alt', mxResources.get('locked'));
+		lockIcon.setAttribute('title', mxResources.get('locked'));
+		lockIcon.style.marginLeft = '4px';
+		lockIcon.style.flexShrink = '0';
+		tab.appendChild(lockIcon);
+	}
+
 	this.addTabListeners(page, tab);
 
 	return tab;
