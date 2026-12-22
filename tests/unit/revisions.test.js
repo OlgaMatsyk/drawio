@@ -107,3 +107,20 @@ test('a save adds the replaced version as the newest snapshot and counts it', ()
 	assert.strictEqual(entries[1].xml, PAGES);
 	assert.strictEqual(stored.revisionCount, 2);
 });
+
+test('the snapshot count is the number of readable snapshots of the stored data', () => {
+	const first = proto.createRevisionElement.call(file, PAGES, '2026-12-22T10:00:00.000Z');
+	const second = proto.createRevisionElement.call(file, PAGES.replace('abc', 'def'), '2026-12-22T11:00:00.000Z');
+	const counted = Object.create(proto);
+	counted.isRevisionHistorySupported = () => true;
+	counted.storedData = withRevisions(PAGES, [first, second]);
+
+	assert.strictEqual(counted.getRevisionCount(), 2);
+});
+
+test('a file without revision history shows no count', () => {
+	const plain = Object.create(proto);
+	plain.isRevisionHistorySupported = () => false;
+
+	assert.strictEqual(plain.getRevisionCount(), null);
+});
