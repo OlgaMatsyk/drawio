@@ -2714,6 +2714,112 @@ DrawioFile.prototype.isOptimisticSync = function()
 };
 
 /**
+ * Maximum number of snapshots kept in a diagram file.
+ */
+DrawioFile.MAX_REVISIONS = 10;
+
+/**
+ * Maximum number of characters of compressed snapshots kept in a diagram file.
+ */
+DrawioFile.MAX_REVISION_CHARS = 2097152;
+
+/**
+ * Removes the snapshot elements from the given file data.
+ */
+DrawioFile.prototype.stripRevisionElements = function(data)
+{
+	return data.replace(/\s*<revision\b[^>]*>[^<]*<\/revision>/g, '');
+};
+
+/**
+ * Returns the readable snapshots of the given file data, oldest first, as
+ * {modified, element, xml}. A snapshot that cannot be decompressed or parsed
+ * is skipped.
+ */
+DrawioFile.prototype.getRevisionEntries = function(data)
+{
+	var entries = [];
+	var re = /<revision\b([^>]*)>([^<]*)<\/revision>/g;
+	var match = null;
+
+	while ((match = re.exec(data)) != null)
+	{
+		try
+		{
+			var xml = Graph.decompress(match[2]);
+			var doc = mxUtils.parseXml(xml);
+			var modified = /modified="([^"]*)"/.exec(match[1]);
+
+			if (doc.documentElement != null && doc.documentElement.nodeName == 'mxfile')
+			{
+				entries.push({modified: (modified != null) ? modified[1] : '',
+					element: match[0], xml: xml});
+			}
+		}
+		catch (e)
+		{
+			// Unreadable snapshot, skipped
+		}
+	}
+
+	return entries;
+};
+
+/**
+ * Returns a snapshot element that keeps the given previous file data, stamped
+ * with the given time. Snapshots carried by the previous data are not kept
+ * inside it.
+ */
+DrawioFile.prototype.createRevisionElement = function(previousData, modified)
+{
+	return '<revision modified="' + modified + '">' +
+		Graph.compress(this.stripRevisionElements(previousData)) + '</revision>';
+};
+
+/**
+ * Returns the given file data with the given snapshot elements in place of
+ * the stored ones, after the diagram pages. The pages are not changed.
+ */
+DrawioFile.prototype.setRevisionElements = function(data, elements)
+{
+	var xml = this.stripRevisionElements(data);
+
+	if (elements.length == 0)
+	{
+		return xml;
+	}
+
+	var end = xml.lastIndexOf('</mxfile>');
+	var head = xml.substring(0, end).replace(/\s+$/, '');
+
+	return head + elements.map(function(element)
+	{
+		return '\n' + element;
+	}).join('') + '\n' + xml.substring(end);
+};
+
+/**
+ * Drops the oldest snapshots, in place, until the count and size limits hold.
+ */
+DrawioFile.prototype.trimRevisionEntries = function(entries)
+{
+	var chars = 0;
+
+	for (var i = 0; i < entries.length; i++)
+	{
+		chars += entries[i].element.length;
+	}
+
+	while (entries.length > 0 && (entries.length > DrawioFile.MAX_REVISIONS ||
+		chars > DrawioFile.MAX_REVISION_CHARS))
+	{
+		chars -= entries.shift().element.length;
+	}
+
+	return entries;
+};
+
+/**
  * Hook for subclassers.
  */
 DrawioFile.prototype.isRevisionHistorySupported = function()
