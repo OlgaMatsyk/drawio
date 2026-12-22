@@ -139,3 +139,19 @@ test('a restore keeps the stored bytes as the base of the next snapshot and canc
 	assert.strictEqual(self.storedData, PAGES);
 	assert.deepStrictEqual(calls, [['clear'], ['replace', 'RESTORED'], ['clear'], ['modified', true], ['unsaved']]);
 });
+
+test('a save after a removal writes the file without snapshots and no snapshot is added', () => {
+	const removed = Object.create(proto);
+	removed.storedVersion = true;
+	removed.revisionHistoryRemoved = true;
+	const older = proto.createRevisionElement.call(file, PAGES.replace('abc', 'old'), '2026-12-22T10:00:00.000Z');
+	const previous = withRevisions(PAGES, [older]);
+
+	const data = proto.addRevisionSnapshot.call(removed, PAGES.replace('abc', 'new'), previous);
+
+	assert.strictEqual(data.indexOf('<revision'), -1);
+	assert.strictEqual(data, PAGES.replace('abc', 'new'));
+	removed.finishRevisionHistoryRemoval();
+	assert.strictEqual(removed.revisionHistoryRemoved, false);
+	assert.strictEqual(removed.revisionCount, 0);
+});
