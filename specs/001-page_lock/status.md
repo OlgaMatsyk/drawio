@@ -1,25 +1,9 @@
-Status: findings
-Step: Analyze
-Pass: 1
-Findings in spec.md: 1
-Findings in plan: 5
-
-A1 (spec.md, FR-017 and AC-12, also EC-8): FR-017 limits the change to page, editing, file-format and strings code, and AC-12 requires that no "sync" file is among the changed files, but S7 changes src/main/webapp/js/diagramly/DiffSync.js to carry the lock in real time (EC-8, Q2 default). Fix: a person decides whether the collaboration sync file is allowed; FR-017 and the AC-12 wording are then amended to name it (default: allowed, as S7 plans), or Q2 is answered B and S7 is dropped.
-
-A2 (quickstart.md T1, AC-1): T1 checks the icon and the absence of a prompt, but not the tooltip "Locked" or that the file is marked as changed (FR-011). Fix: add both to T1 as evidence (tooltip text read from the DOM, modified flag read from the app state).
-
-A3 (quickstart.md T7, AC-7): T7 checks the XML of the saved file, but not that the page opens locked after reopen, which AC-7 requires. Fix: add to T7 a reopen of the saved file and a read of the page lock state of page 2 through ui.pages.
-
-A4 (quickstart.md T10, AC-10): T10 covers the editable diagram only; the read-only case, where neither "Lock page" nor "Unlock page" is shown while locked tabs keep their icon, is not checked. Fix: add a read-only diagram step to T10 with screenshot evidence.
-
-A5 (quickstart.md T11, AC-11): T11 covers a double-click only; AC-11 also names pressing Delete on a locked page, with the hint shown once. Fix: add a Delete key press to T11 and assert the model is unchanged.
-
-A6 (quickstart.md T4, AC-4): T4 says the output works, but not that the exported and printed output contains the locked page's shapes, which AC-4 requires. Fix: add to T4 an assertion on the content of each export output (shape count or labels of page 2).
-
-Notes
-- speckit-analyze could not run: no .specify/ folder and no constitution in this checkout; the checks above were done by hand against spec.md, plan.md and quickstart.md, with the BA task as reference.
-- T3 checks "model unchanged" while AC-3 says the XML is unchanged; the XML is the stronger check and should be named.
-- T12 uses git diff --check, which does not find whitespace-only added lines; a check of added lines for blank-only content would prove AC-12.
+Status: specified
+Step: Specify
+Pass: 2
+Findings in spec.md: 0 open (A1 taken: DiffSync.js allowed for the lock attribute, see FR-017 and Q10)
+Open questions: 1
+Defaults taken: 10
 
 ## Questions
 Q1: The feature file names the code folder drawio-clean/src/main/webapp/js (also in AC-12), but the repository has src/main/webapp/js at its root and no drawio-clean folder. Which is meant?
@@ -65,4 +49,9 @@ Default taken: A
 Q9: Undo on a locked page: when an undo or redo step would change a locked page, refuse that step and show the hint, or remove the page's edits from the undo history when it is locked?
 - A) refuse the undo or redo step and show the hint
 - B) remove the page's edits from the undo history at lock time
+Default taken: A
+
+Q10: Analyze finding A1: AC-12 (from the BA task) allows no sync file, but the real-time lock propagation of EC-8 needs DiffSync.js. Is DiffSync.js allowed to change, only for the lock attribute?
+- A) yes: DiffSync.js may change only to carry the page lock (FR-017 as amended)
+- B) no: drop real-time propagation (Q2 becomes B) and keep AC-12 as written
 Default taken: A

@@ -1,7 +1,7 @@
 # Feature Specification: Page Lock
 
 Status: written
-Pass: 1
+Pass: 2
 
 Feature file: features/Feature Page Lock.md
 Discovery: discovery/page_lock-discovery.md
@@ -95,7 +95,7 @@ Covers: AC-1, AC-2, AC-11
 
 ### FR-017 Scope of the change
 
-The change touches only the page, editing, file-format and strings code of the web app, and the strings resource. It contains no unrelated line and no whitespace-only line. The desktop application and the cloud storage integrations are not changed.
+The change touches only the page, editing, file-format and strings code of the web app, and the strings resource. The one exception is the collaboration sync code, `src/main/webapp/js/diagramly/DiffSync.js`, which may change only to carry the page lock as a page attribute update (EC-8). It contains no unrelated line and no whitespace-only line. The desktop application and the cloud storage integrations are not changed. AC-12 as the analyst wrote it lists no sync file; this exception is the documented default for Q10 and is kept only until a person answers it.
 Covers: AC-12
 
 ### FR-018 Security wording
