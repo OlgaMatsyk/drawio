@@ -367,6 +367,41 @@ LocalFile.prototype.saveFile = function(title, revision, success, error, useCurr
 };
 
 /**
+ * Revision history of a device file is kept in the file itself, not on a server.
+ */
+LocalFile.prototype.isRevisionHistorySupported = function()
+{
+	return !EditorUi.isElectronApp && this.isEditable();
+};
+
+/**
+ * Lists the snapshots oldest first, followed by the current content when there is at least one snapshot.
+ */
+LocalFile.prototype.getRevisions = function(success, error)
+{
+	var data = this.getData();
+	var revs = this.getRevisionEntries(data).map(function(entry)
+	{
+		return {modifiedDate: entry.modified, getXml: function(itemSuccess)
+		{
+			itemSuccess(entry.xml);
+		}};
+	});
+
+	if (revs.length > 0)
+	{
+		var current = this.stripRevisionElements(data);
+
+		revs.push({modifiedDate: this.getLastModifiedDate(), getXml: function(itemSuccess)
+		{
+			itemSuccess(current);
+		}});
+	}
+
+	success(revs);
+};
+
+/**
  * Sets the title of the file and fires a descriptorChanged event.
  */
 LocalFile.prototype.rename = function(title, success, error)

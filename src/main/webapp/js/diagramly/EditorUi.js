@@ -41236,8 +41236,9 @@
 	{
 		var file = this.getCurrentFile();
 		
-		return file != null && file.constructor == DriveFile &&
-				file.isEditable();
+		return file != null && ((file.constructor == DriveFile && file.isEditable()) ||
+				((file.constructor == LocalFile || file.constructor == StorageFile) &&
+				file.isRevisionHistorySupported()));
 	};
 	
 	//===========Adding methods to find the service running draw.io and allowing calling draw.io remote services
