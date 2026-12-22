@@ -1,10 +1,10 @@
-Status: clarified
-Step: Clarify
+Status: planned
+Step: Plan
 Open questions: 0
-Defaults taken: 11
+Defaults taken: 5
 Pass: 3
 
-Clarify pass 3: spec.md has no "[NEEDS CLARIFICATION" marker. Q11 (test harness under AC-12) is recorded in spec.md Clarifications. Q2 is recorded with the note that the discovery default was the opposite. Nobody needs to answer to continue; a reply on PR #5 (e.g. "Q2: B") changes a default.
+Plan pass 3: plan.md revised for spec pass 3 (FR-017 allows the test/ harness paths). Analyze pass 2 A2 closed: S10 is the test harness change (paths test/unit/, test/e2e/, test/fixtures/, test/package.json). quickstart T12 now lists S1 to S10 with the test folders; T13 added for the real-time lock check of S7. Decisions Q5 to Q9 unchanged (plan pass 1 defaults). Q10 and Q11 are spec defaults the plan follows.
 
 ## Questions
 Q1: The feature file names the code folder drawio-clean/src/main/webapp/js (also in AC-12), but the repository has src/main/webapp/js at its root and no drawio-clean folder. Which is meant?
@@ -57,10 +57,7 @@ Q10: Analyze finding A1: AC-12 (from the BA task) allows no sync file, but the r
 - B) no: drop real-time propagation (Q2 becomes B) and keep AC-12 as written
 Default taken: A
 
-Plan pass 2 lists no new decision: Q5 to Q9 stand as plan pass 1 listed them, and Q10 is the spec default the plan follows (S7, FR-017).
-
 Q11: Analyze finding A1 (pass 2): FR-017 and AC-12 listed no test/ paths, but the plan adds a test harness (test/unit, test/e2e, test/fixtures, test/package.json). Is the test harness allowed under AC-12?
 - A) yes: FR-017 allows exactly those test/ paths for the harness (Q4, Q6, Q7)
 - B) no: the analyst amends AC-12; the harness is dropped and checks are manual
 Default taken: A
-

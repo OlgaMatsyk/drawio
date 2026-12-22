@@ -14,7 +14,8 @@ Run the web app from source: serve src/main/webapp (static server) and open `ind
 - T9: lock page 2 while a shape on it has the cell-level `locked` style; unlock the page; the shape is still locked; the whole-file lock is unchanged - evidence: test output - covers: AC-9
 - T10: in the simple and the sketch themes, a locked tab shows the icon and the tab menu shows Lock page or Unlock page; on a read-only diagram (opened without edit rights) the tab menu of a locked tab shows neither Lock page nor Unlock page, and the lock icon still shows - evidence: screenshot - covers: AC-10
 - T11: double-click a shape on a locked page, and press Delete with it selected; the hint appears; a second refused gesture on the same page shows no second hint; after switching page and back the hint may show again - evidence: test output - covers: AC-11
-- T12: `git diff --stat origin/dev...HEAD` lists only the paths of S1 to S9; `git diff --check origin/dev...HEAD` is clean; `git diff origin/dev...HEAD` has no added line with "secure" or "permission" in the lock text - evidence: api - covers: AC-12
+- T12: `git diff --stat origin/dev...HEAD` lists only the paths of S1 to S10 (the test folders test/unit/, test/e2e/, test/fixtures/ and test/package.json included, per FR-017); `git diff --check origin/dev...HEAD` is clean; `git diff origin/dev...HEAD` has no added line with "secure" or "permission" in the lock text - evidence: api - covers: AC-12
+- T13: a lock change made by one client is sent as a page attribute update in the DiffSync output (`locked` attribute with value "1"), and applying that update in a second client shows the page locked and its tab with the icon; no other attribute of the page changes - evidence: test output - covers: AC-1, AC-7
 
 ## Test data
 - test/fixtures/three-pages.drawio: three `diagram` elements, each with one rectangle; no `locked` attribute. Created by Implement and committed with the tests.
