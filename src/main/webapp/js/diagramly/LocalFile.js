@@ -222,6 +222,7 @@ LocalFile.prototype.saveFile = function(title, revision, success, error, useCurr
 	var done = mxUtils.bind(this, function()
 	{
 		this.storedVersion = true;
+		this.finishRevisionHistoryRemoval();
 		this.setModified(this.getShadowModified());
 		this.contentChanged();
 

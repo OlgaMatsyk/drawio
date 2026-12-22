@@ -2811,6 +2811,11 @@ DrawioFile.prototype.setRevisionElements = function(data, elements)
  */
 DrawioFile.prototype.addRevisionSnapshot = function(data, previousData)
 {
+	if (this.revisionHistoryRemoved)
+	{
+		return this.stripRevisionElements(data);
+	}
+
 	if (!this.storedVersion || previousData == null)
 	{
 		return data;
@@ -2837,6 +2842,19 @@ DrawioFile.prototype.addRevisionSnapshot = function(data, previousData)
 	catch (e)
 	{
 		return data;
+	}
+};
+
+/**
+ * Clears the request to remove the revision history once a save has written
+ * the file without it.
+ */
+DrawioFile.prototype.finishRevisionHistoryRemoval = function()
+{
+	if (this.revisionHistoryRemoved)
+	{
+		this.revisionHistoryRemoved = false;
+		this.revisionCount = 0;
 	}
 };
 

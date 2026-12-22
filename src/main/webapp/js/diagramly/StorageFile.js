@@ -425,6 +425,7 @@ StorageFile.prototype.writeFile = function(title, success, error)
 		{
 			this.revisionBase = null;
 			this.storedVersion = true;
+			this.finishRevisionHistoryRemoval();
 			this.setModified(this.getShadowModified());
 			this.setDescriptor(this.getEtag(data));
 			this.contentChanged();
