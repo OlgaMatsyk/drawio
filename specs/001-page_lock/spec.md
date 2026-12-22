@@ -141,13 +141,15 @@ Out of scope: the desktop application; Google Drive, OneDrive, GitHub and other 
 
 Q: Which folder holds the web app code named as drawio-clean/src/main/webapp/js in the feature file (AC-12)? A: src/main/webapp/js of the drawio repository, which is the only such folder. Source: default, not answered yet.
 
-Q: Must a lock made by one user reach the other users of the file during the session (EC-8)? A: yes, the lock propagates during the session; checking on load only is not taken. Source: default, not answered yet.
+Q: Must a lock made by one user reach the other users of the file during the session (EC-8)? A: yes, the lock propagates during the session; checking on load only is not taken. Source: default, not answered yet (status.md Q2). The discovery's default was checking on load only; this takes the opposite, because EC-8 of the BA task expects the change to arrive.
 
 Q: When a page is locked, is undo blocked for the whole file or only for changes on that page? A: only for changes on the locked page (FR-009). Source: discovery default, not answered yet.
 
 Q: Does the story add a browser-driven test harness? A: yes, Playwright under test/ as the BA task expects. Source: discovery default, not answered yet.
 
 Q: May the collaboration sync file DiffSync.js change, which AC-12 does not list, so that the lock reaches other users (EC-8)? A: yes, only to carry the page lock as a page attribute update (FR-017). Source: default, not answered yet (status.md Q10).
+
+Q: Is the test harness (test/unit/, test/e2e/, test/fixtures/, test/package.json) allowed under AC-12, which lists no test/ paths? A: yes, FR-017 allows exactly those paths for the harness of Q4, Q6 and Q7. Source: default, not answered yet (status.md Q11).
 
 ## Key Entities
 

@@ -1,7 +1,10 @@
-Status: specified
-Step: Specify
+Status: clarified
+Step: Clarify
+Open questions: 0
+Defaults taken: 11
 Pass: 3
-Analyze findings closed by this pass: A1 (spec.md FR-017 now allows the test/ harness paths); A2 (plan.md) is for the plan step.
+
+Clarify pass 3: spec.md has no "[NEEDS CLARIFICATION" marker. Q11 (test harness under AC-12) is recorded in spec.md Clarifications. Q2 is recorded with the note that the discovery default was the opposite. Nobody needs to answer to continue; a reply on PR #5 (e.g. "Q2: B") changes a default.
 
 ## Questions
 Q1: The feature file names the code folder drawio-clean/src/main/webapp/js (also in AC-12), but the repository has src/main/webapp/js at its root and no drawio-clean folder. Which is meant?
