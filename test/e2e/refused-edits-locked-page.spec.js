@@ -18,6 +18,7 @@ const probes = {
 	groupEnabled: () => window.__ui.actions.get('group').isEnabled(),
 	insertImageEnabled: () => window.__ui.actions.get('insertImage').isEnabled(),
 	rotationEnabled: () => window.__ui.actions.get('rotation').isEnabled(),
+	turnEnabled: () => window.__ui.actions.get('turn').isEnabled(),
 	autosizeEnabled: () => window.__ui.actions.get('autosize').isEnabled(),
 	layoutMenuEnabled: () => window.__ui.menus.get('layout').enabled
 };
@@ -41,6 +42,7 @@ test('T3: refused edits on a locked page; the same paths on the unlocked page 1 
 	expect(await page.evaluate(probes.groupEnabled)).toBe(false);
 	expect(await page.evaluate(probes.insertImageEnabled)).toBe(false);
 	expect(await page.evaluate(probes.rotationEnabled)).toBe(false);
+	expect(await page.evaluate(probes.turnEnabled)).toBe(false);
 	expect(await page.evaluate(probes.autosizeEnabled)).toBe(false);
 	await page.evaluate(() => window.__ui.updateActionStates());
 	expect(await page.evaluate(probes.layoutMenuEnabled)).toBe(false);
@@ -57,6 +59,7 @@ test('T3: refused edits on a locked page; the same paths on the unlocked page 1 
 	expect(await page.evaluate(probes.toFrontEnabled)).toBe(true);
 	expect(await page.evaluate(probes.insertImageEnabled)).toBe(true);
 	expect(await page.evaluate(probes.rotationEnabled)).toBe(true);
+	expect(await page.evaluate(probes.turnEnabled)).toBe(true);
 	expect(await page.evaluate(probes.autosizeEnabled)).toBe(true);
 	await page.evaluate(() => window.__ui.updateActionStates());
 	expect(await page.evaluate(probes.layoutMenuEnabled)).toBe(true);

@@ -1218,7 +1218,7 @@ Actions.prototype.init = function()
 		ui.showDialog(dlg.container, 375, 80, true, true);
 		dlg.init();
 	});
-	['rotation', 'autosize'].forEach(function(name)
+	['rotation', 'autosize', 'turn'].forEach(function(name)
 	{
 		actions.get(name).isEnabled = isEditableGraphEnabled;
 	});
