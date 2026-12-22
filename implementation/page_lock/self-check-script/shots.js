@@ -77,9 +77,32 @@ const shot = (page, name) => page.screenshot({ path: path.join(shots, name) });
 		// S5-01: tab menu of a locked page (Rename and Remove disabled)
 		page = await open(browser, 'page-locked.drawio');
 		await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[0]));
-		await tabOf(page, 'Page-2').click({ button: 'right' });
+		await page.locator('.gePageTab', { hasText: 'Page-2' }).first().click({ button: 'right' });
 		await page.locator('.mxPopupMenu tr', { hasText: 'Rename' }).first().waitFor();
 		await shot(page, 'S5-01-locked-tab-menu.png');
+		await page.keyboard.press('Escape');
+		await page.close();
+
+		// S4-01: refused edit on a locked page, the cell menu with its items disabled
+		page = await open(browser, 'page-locked.drawio');
+		await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[1]));
+		const cellAt = await page.evaluate(() => {
+			const graph = window.__ui.editor.graph;
+			const cell = graph.getChildVertices(graph.getDefaultParent())[0];
+			graph.setSelectionCell(cell);
+			graph.scrollCellToVisible(cell);
+			const state = graph.view.getState(cell);
+			const rect = graph.container.getBoundingClientRect();
+			const c = graph.container;
+			return { x: rect.left + state.getCenterX() - c.scrollLeft, y: rect.top + state.getCenterY() - c.scrollTop };
+		});
+		await page.mouse.click(cellAt.x, cellAt.y, { button: 'right' });
+		await page.locator('.mxPopupMenu').first().waitFor();
+		await page.keyboard.press('Escape');
+		await page.getByText('Arrange', { exact: true }).first().click();
+		await page.locator('.mxPopupMenu tr', { hasText: 'Group' }).first().waitFor();
+		await page.waitForTimeout(300);
+		await shot(page, 'S4-01-locked-page-arrange-menu.png');
 		await page.keyboard.press('Escape');
 		await page.close();
 
