@@ -9,34 +9,34 @@ Pass: 1
 - S7: done - drawio - 71dd85b (code 4d3d460, tests and the save-base fix 71dd85b)
 - S8: done - drawio - 446f169 (code cf69222)
 - S9: done - drawio - 93ef0b4 (code 11ae73c, tests in 93ef0b4)
-- S10: not started - drawio (the code does not write revision children into exports: see Differences)
+- S10: done - drawio - 693b661 (no code: getXmlFileData copies the file node shallowly, so revision children are not exported; integration test added)
 - S11: done - drawio - c01adbc (earlier pass)
-- S12: not started - drawio (test set-up is in place, commit 5831cd7; its remaining tests are taken last)
+- S12: done - drawio - 5831cd7 (set-up), af68eda (remaining test: count of a file loaded with snapshots)
 
 ## Items of this pass
 Pass: 1, Task: 45831def-2d7b-47ba-bb52-4f4128289f94
-- S9 done: failure handling (DrawioFile.js addRevisionSnapshot, showRevisionNotSaved; LocalFile.js saveFile done; StorageFile.js writeFile). Integration tests tests/integration/save-failures.spec.js (2).
-- S10 not started.
-- S12 not started (test set-up in place; its remaining tests are taken last).
+- S10 done: exports exclude history. Integration test tests/integration/export-no-history.spec.js (1). No code change needed.
+- S12 done: remaining test (count after load, the open point of S6) in tests/integration/revision-count.spec.js (1 added).
+
+No reviewer comment on merge request #3 asks for code; the spec is unchanged since the notes commit 139eb63 (git diff empty). Merge request #3 stays draft.
 
 ## Tests
 ### drawio
 - Set-up: Playwright Test with headless chromium (commit 5831cd7, tests/). Static server tests/integration/serve.js; js/main.js is routed to expose window.__ui.
-- Unit (tests/unit/*.test.js, node:test, vm loader tests/unit/load.js): 15 pass (`cd tests && npm run test:unit`). S4 and S5 have no unit test: S4 is one condition in EditorUi.fileLoaded, S5 overrides methods of LocalFile and StorageFile, which the vm loader does not load; both are covered by integration tests. S9 has no unit test: its paths are the save paths of LocalFile and StorageFile, which the vm loader does not load.
-- Integration (tests/integration/*.spec.js): 12 pass (`cd tests && npx playwright test --config playwright.config.js`). New in this pass: save-failures.spec.js (S9): an oversize replaced version adds no snapshot, keeps the count at 0 and shows the message; a browser-storage file refused with history is stored again without it, count 0, message shown.
-- Quickstart checks T1-T18 are not run yet (later passes).
+- Unit (tests/unit/*.test.js, node:test, vm loader tests/unit/load.js): 15 pass (`cd tests && node --test unit/*.test.js`). S4 and S5 have no unit test: S4 is one condition in EditorUi.fileLoaded, S5 overrides methods of LocalFile and StorageFile, which the vm loader does not load; both are covered by integration tests. S9 has no unit test: its paths are the save paths of LocalFile and StorageFile, which the vm loader does not load. S10 has no unit test: its path is in EditorUi.getXmlFileData, which needs the editor.
+- Integration (tests/integration/*.spec.js): 14 pass (`cd tests && npx playwright test --reporter=line`). New in this pass: export-no-history.spec.js (S10): an export of a file with two snapshots has no `<revision`, the stored file still has it; revision-count.spec.js (S12): a file loaded with two snapshots counts 2 and shows "Revision History (2)" in the status bar after load.
+- Quickstart checks T1-T18 are not run in this pass (the self-check runs them).
 
 ## Differences from the spec
 - Unit tests need an XML DOM: `@xmldom/xmldom` is a devDependency of tests/ (the plan said no install for unit tests). The run command is `node --test unit/*.test.js` from tests/ (a directory argument is not accepted by Node 20).
-- S6: the count is read from storedData, or from getData() when nothing was saved yet, and cached in revisionCount. The integration test covers a file saved in the session; a file loaded with snapshots has no test yet (the status-bar count after load is not checked).
+- S6: the count is read from storedData, or from getData() when nothing was saved yet, and cached in revisionCount. The open point of the previous notes is closed: a file loaded with snapshots now has a test (revision-count.spec.js, loaded case).
 - S7 found a defect in S2/S3: the base of a snapshot was read with getData(), which is the data of the last updateFileData(). After a save it holds the content without its snapshots, and a restore changes it. A second save therefore dropped the earlier snapshots, and a save after a restore did not keep the version stored before the restore (FR-017). Fixed in S7: the base is storedData (the bytes last written) when set, in LocalFile.saveFile and StorageFile.save; restoreRevisionData sets storedData to getData() first when nothing was stored yet.
-- S10 is a no-op: getXmlFileData shallow-clones the file node, so revision children are never written out. No code added; its check is still to be made in a later pass.
+- S10 is a no-op in code: getXmlFileData shallow-clones the file node, so revision children are never written out. Checked by the integration test.
 - A re-save after a failed or conflicting attempt captures the attempted, unsaved content as the replaced version (capture uses getData() at save entry). Not fixed in this pass; the retry path has no test yet.
 - S4 sets `storedVersion` (not `opened`, which is set for every current file) as the flag the first-save rule reads; see Defaults taken.
 - S5: the list reads the bytes last written (`storedData`, set in LocalFile.saveFile and StorageFile.writeFile), because `getData()` holds the editor's model without the snapshots after a save. `storedData` is not in the plan; the change is in the S5 files.
 - S5: the list-building code is written in LocalFile and StorageFile separately (about 20 lines each), not shared, to keep to the S5 paths.
 - S9: the message is written with editor.setStatus after the save, so it replaces the "All changes saved" link until the next change; the status bar count is not shown in that state.
-- Stash: no stash is present in this clone (`git stash list` is empty); nothing was stashed in this pass.
 
 ## Defaults taken
 - S8 removal: the menu item asks with the confirmation text (FR-025); the request sets revisionHistoryRemoved and marks the file modified; the next successful save writes it without snapshots and clears the request. A failed save keeps the request.
@@ -47,4 +47,4 @@ Pass: 1, Task: 45831def-2d7b-47ba-bb52-4f4128289f94
 - S9 refused write: the diagram is written again with no history, count 0, and the message is shown (FR-010); a retry is made once, and only for a write that carried history.
 
 ## Investigation
-- Leftover edits from an earlier attempt are in stash@{0} (not applied; do not build on them).
+- Leftover edits from an earlier attempt are in stash@{0} (not applied; do not build on them). Checked in this pass: `git stash list` in this clone is empty, so nothing was stashed or applied.
