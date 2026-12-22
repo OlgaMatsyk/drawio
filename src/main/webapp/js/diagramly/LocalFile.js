@@ -156,7 +156,7 @@ LocalFile.prototype.getLatestVersion = function(success, error)
  */
 LocalFile.prototype.saveFile = function(title, revision, success, error, useCurrentData, unloading, overwrite)
 {
-	var previousData = this.getData();
+	var previousData = (this.storedData != null) ? this.storedData : this.getData();
 
 	if (title != this.title)
 	{

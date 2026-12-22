@@ -124,3 +124,18 @@ test('a file without revision history shows no count', () => {
 
 	assert.strictEqual(plain.getRevisionCount(), null);
 });
+
+test('a restore keeps the stored bytes as the base of the next snapshot and cancels the autosave', () => {
+	const calls = [];
+	const self = Object.create(proto);
+	self.data = PAGES;
+	self.ui = { replaceFileData: (xml) => calls.push(['replace', xml]) };
+	self.clearAutosave = () => calls.push(['clear']);
+	self.setModified = (value) => calls.push(['modified', value]);
+	self.addUnsavedStatus = () => calls.push(['unsaved']);
+
+	proto.restoreRevisionData.call(self, 'RESTORED');
+
+	assert.strictEqual(self.storedData, PAGES);
+	assert.deepStrictEqual(calls, [['clear'], ['replace', 'RESTORED'], ['clear'], ['modified', true], ['unsaved']]);
+});

@@ -2895,6 +2895,11 @@ DrawioFile.prototype.getRevisionCount = function()
  */
 DrawioFile.prototype.restoreRevisionData = function(xml)
 {
+	if (this.storedData == null)
+	{
+		this.storedData = this.getData();
+	}
+
 	this.clearAutosave();
 	this.ui.replaceFileData(xml);
 	this.clearAutosave();

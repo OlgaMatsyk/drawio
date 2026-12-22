@@ -160,7 +160,7 @@ StorageFile.prototype.getDescriptorEtag = function(desc)
  */
 StorageFile.prototype.save = function(revision, success, error)
 {
-	this.revisionBase = this.getData();
+	this.revisionBase = (this.storedData != null) ? this.storedData : this.getData();
 
 	DrawioFile.prototype.save.apply(this, [false, mxUtils.bind(this, function()
 	{
