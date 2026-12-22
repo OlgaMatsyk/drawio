@@ -2889,6 +2889,21 @@ DrawioFile.prototype.getRevisionCount = function()
 };
 
 /**
+ * Loads a revision into the editor without writing the file. A pending autosave
+ * is cancelled, also the one the load itself schedules, so the stored file stays
+ * as it is until the next save.
+ */
+DrawioFile.prototype.restoreRevisionData = function(xml)
+{
+	this.clearAutosave();
+	this.ui.replaceFileData(xml);
+	this.clearAutosave();
+	this.ageStart = null;
+	this.setModified(true);
+	this.addUnsavedStatus();
+};
+
+/**
  * Hook for subclassers.
  */
 DrawioFile.prototype.getRevisions = function(success, error)

@@ -399,7 +399,7 @@ LocalFile.prototype.getRevisions = function(success, error)
 		}});
 	}
 
-	success(revs);
+	success(revs, mxUtils.bind(this, this.restoreRevisionData));
 };
 
 /**
