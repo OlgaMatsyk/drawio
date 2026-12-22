@@ -1,7 +1,16 @@
-Status: planned
-Step: Plan
+Status: findings
+Step: Analyze
 Pass: 2
-Defaults taken: 5
+Findings in spec.md: 1
+Findings in plan: 1
+
+- A1 (spec.md, FR-017 and AC-12): FR-017 and the BA task's AC-12 allow changes only under src/main/webapp/js and the strings resource, but Assumptions and plan.md add a test harness under test/ (test/unit, test/e2e, test/fixtures, package.json). Fix: FR-017 and the Scope section must allow test/ paths for the test harness, or the person decides to amend AC-12 with the analyst.
+- A2 (plan.md, Changes and quickstart T12): the test/ paths added by "## Tests" belong to no S id, and T12 requires the diff to list only the paths of S1 to S9, so T12 fails as written. Fix: add S10 "test harness" with paths test/unit/, test/e2e/, test/fixtures/ and covers: AC-3, AC-4, AC-6, AC-7, AC-8, AC-9, AC-11, and change T12 to allow exactly those paths.
+
+## Notes
+- Q10 (DiffSync.js) is a default and is not a finding; it conflicts with AC-12's wording, so a person should look at it on PR #5.
+- S7 (real-time lock sync) has no check in quickstart.md; add a T check for two-user propagation if Q2 stays A.
+- speckit-analyze could not run (no .specify/ and no tasks.md); the checks were done by hand against the rules.
 
 ## Questions
 Q1: The feature file names the code folder drawio-clean/src/main/webapp/js (also in AC-12), but the repository has src/main/webapp/js at its root and no drawio-clean folder. Which is meant?
