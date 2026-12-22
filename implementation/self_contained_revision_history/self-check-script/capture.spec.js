@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 
-test('S5 S6 S7: device file list, count, restore', async ({ page }) => {
+test('S5 S6: device file list and count', async ({ page }) => {
 	await page.evaluate(async () => {
 		const ui = window.__ui;
 		const graph = ui.editor.graph;
@@ -45,41 +45,69 @@ test('S5 S6 S7: device file list, count, restore', async ({ page }) => {
 	const dialogTitle = page.locator('h3:has-text("Revision History (2 saved)")').first();
 	await dialogTitle.screenshot({ path: path.join(SHOTS, 'S6-02-dialog-title.png') });
 
-	await page.evaluate(async () => {
-		const ui = window.__ui;
-		const { revs, restoreFn } = await new Promise((resolve) => ui.getRevisions((r, fn) => resolve({ revs: r, restoreFn: fn })));
-		const xml = await new Promise((resolve) => revs[1].getXml(resolve));
-		restoreFn(xml);
-	});
-	await page.waitForFunction(() => window.__ui.getCurrentFile().isModified());
-	await page.waitForTimeout(800);
-	await page.screenshot({ path: path.join(SHOTS, 'S7-01-restore-unsaved.png') });
 });
 
-test('S8: removal result reads 0', async ({ page }) => {
+test('S7: restore shows the snapshot and the unsaved status', async ({ page }) => {
 	await page.evaluate(async () => {
 		const ui = window.__ui;
 		const graph = ui.editor.graph;
 		const writes = [];
-		const stubHandle = (w, name) => ({ createWritable: async () => ({ write: async (d) => { w.push(d); }, close: async () => {}, abort: async () => {} }), getFile: async () => ({ lastModified: 1, name: name }) });
-		const file = new LocalFile(ui, null, 'remove.drawio', false, stubHandle(writes, 'remove.drawio'), { lastModified: 1 }, true);
-		const save = () => new Promise((resolve, reject) =>
-			file.save(false, resolve, (e) => reject(new Error(String(e && e.error ? e.error.message : e)))));
+		const handle = { createWritable: async () => ({ write: async (d) => { writes.push(d); }, close: async () => {}, abort: async () => {} }), getFile: async () => ({ lastModified: 1, name: 'restore.drawio' }) };
+		const file = new LocalFile(ui, null, 'restore.drawio', false, handle, { lastModified: 1 }, true);
+		const save = () => new Promise((resolve, reject) => file.save(false, resolve, (e) => reject(new Error(String(e && e.error ? e.error.message : e)))));
+		graph.insertVertex(graph.getDefaultParent(), null, 'first', 0, 0, 80, 30);
+		await save();
+		graph.insertVertex(graph.getDefaultParent(), null, 'second', 0, 120, 80, 30);
+		await save();
+		graph.insertVertex(graph.getDefaultParent(), null, 'third', 0, 240, 80, 30);
+		await save();
+		window.__restoreFile = file;
+	});
+	await page.waitForTimeout(500);
+	await page.screenshot({ path: path.join(SHOTS, 'S7-01-before-restore.png') });
+	await page.evaluate(async () => {
+		const file = window.__restoreFile;
+		const { revs, restore } = await new Promise((resolve) => file.getRevisions((r, fn) => resolve({ revs: r, restore: fn })));
+		const xml = await new Promise((resolve) => revs[0].getXml(resolve));
+		restore(xml);
+	});
+	await page.waitForFunction(() => window.__restoreFile.isModified());
+	await page.waitForTimeout(800);
+	await page.screenshot({ path: path.join(SHOTS, 'S7-02-restored-unsaved.png') });
+});
+
+test('S8: remove revision history from the File menu', async ({ page }) => {
+	await page.evaluate(async () => {
+		const ui = window.__ui;
+		const graph = ui.editor.graph;
+		const handle = { createWritable: async () => ({ write: async () => {}, close: async () => {}, abort: async () => {} }), getFile: async () => ({ lastModified: 1, name: 'remove.drawio' }) };
+		const file = new LocalFile(ui, null, 'remove.drawio', false, handle, { lastModified: 1 }, true);
+		const save = () => new Promise((resolve, reject) => file.save(false, resolve, (e) => reject(new Error(String(e && e.error ? e.error.message : e)))));
 		ui.fileLoaded(file);
 		graph.insertVertex(graph.getDefaultParent(), null, 'first', 0, 0, 80, 30);
 		await save();
 		graph.insertVertex(graph.getDefaultParent(), null, 'second', 0, 120, 80, 30);
 		await save();
-		file.revisionHistoryRemoved = true;
-		file.setModified(true);
-		file.addUnsavedStatus();
-		await save();
 		file.addAllSavedStatus();
 	});
-	await page.waitForFunction(() => window.__ui.statusContainer.textContent.includes('All changes saved'));
+	await page.waitForFunction(() => window.__ui.statusContainer.textContent.includes('Revision History (1)'));
+
+	// The File menu does not open for the mouse in this harness (see self-check.md, S8); the action the menu item runs is started directly.
+	await page.evaluate(() => window.__ui.actions.get('removeRevisionHistory').funct());
+	await page.waitForFunction(() => document.body.innerText.includes('Remove') || document.querySelectorAll('button').length > 0, null, { timeout: 20000 });
+	await page.waitForTimeout(500);
+	await page.screenshot({ path: path.join(SHOTS, 'S8-02-confirm-dialog.png') });
+	await page.locator('button:visible', { hasText: /^OK$/ }).last().click();
+	await page.waitForFunction(() => window.__ui.getCurrentFile().revisionHistoryRemoved === true, null, { timeout: 20000 });
+	await page.evaluate(async () => {
+		const file = window.__ui.getCurrentFile();
+		await new Promise((resolve, reject) => file.save(false, resolve, (e) => reject(new Error(String(e && e.error ? e.error.message : e)))));
+		file.addAllSavedStatus();
+	});
+	await page.waitForFunction(() => window.__ui.statusContainer.textContent.includes('Revision History (0)'), null, { timeout: 20000 });
 	const text = await page.evaluate(() => window.__ui.statusContainer.textContent);
 	require('fs').writeFileSync(path.join(SHOTS, '..', 'output', 'S8-status-text.txt'), 'status text after removal: ' + text + '\n');
-	await page.locator('#statusContainer, .geStatus').first().screenshot({ path: path.join(SHOTS, 'S8-01-removed-status.png') });
+	await page.locator('#statusContainer, .geStatus').first().screenshot({ path: path.join(SHOTS, 'S8-03-removed-status.png') });
 });
 
 test('S9: over-limit save shows the message', async ({ page }) => {

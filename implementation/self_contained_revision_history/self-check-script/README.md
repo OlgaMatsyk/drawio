@@ -1,6 +1,6 @@
 # Self-check script: self_contained_revision_history
 
-Takes the screenshots of the visible changes (S5, S6, S8, S9) with the web app opened in headless Chromium.
+Takes the screenshots of the visible changes (S5, S6, S7, S8, S9) with the web app opened in headless Chromium.
 
 ## Install (once)
 - In the drawio clone: `cd tests && npm install && npx playwright install --with-deps chromium` (uses tests/node_modules; no other tool).
@@ -18,8 +18,8 @@ Use the `./node_modules/.bin/playwright` of tests/ (not `npx`, which fetches ano
 
 ## What it does
 - S5/S6: saves a device file three times through LocalFile with a stub file handle, then opens the revision dialog and takes the list and the title.
-- S7: the restore through the dialog's restore function failed in this pass (see self-check.md); no picture.
-- S8: marks the file for removal and saves; records the status text (`output/S8-status-text.txt`).
+- S7: saves a file three times, then runs the restore function of the revision dialog on the oldest snapshot; takes the picture before and after (no save follows).
+- S8: starts the remove action directly (the File menu does not open for the mouse in this harness), takes the confirmation, clicks OK, saves; records the status text (`output/S8-status-text.txt`).
 - S9: an over-limit replaced version; takes the message.
 
 The script holds no token, password or personal data.
