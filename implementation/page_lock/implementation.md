@@ -4,10 +4,10 @@ Pass: 1
 - S2: done - drawio - code 9f9c5b5, unit 46e39d6, integration T1 and T2 (c998913)
 - S3: done - drawio - code 7827f1c, 6017f60, 3271dda; unit 46e39d6; integration T10 for default, simple and sketch (21b9410) and read-only (3f6fc19)
 - S4: done - drawio - code 3307eaa, unit 874121a, enable states 5fcedba, integration T3 5c14452; integration T4 partial (1dd69c5): selection, zoom, SVG export; copy, print and links not covered
-- S5: not started - drawio - code and unit 902be05; integration T5 not written yet
+- S5: done - drawio - code and unit 902be05; integration T5 59f71a5 (test/e2e/locked-page-tab-menu.spec.js)
 - S6: done - drawio - code 1d1535e, integration T6 7393f7c
 - S7: done - drawio - code e61d75b, integration T13 d0f32cc
-- S8: not started - drawio - code 3594bc5, unit 68076f7; integration T11 (Delete key path, once-per-page hint) not written yet; the Delete key path is not hooked yet
+- S8: done - drawio - code 3594bc5, unit 68076f7, hint reference and dblclick/Delete hook f65d609; integration T11 (once-per-page hint on double-click and Delete)
 - S9: done - drawio - 05f2fd0 (strings in the S2 commit)
 - S10: done - drawio - 11370b8 (harness under test/)
 
@@ -17,23 +17,29 @@ Pass: 1, Task: ea61d938-b8b9-455d-af8b-3922189bebd5
 - S2: done
 - S3: done
 - S4: done (T4 partial, see Differences)
-- S5: not started (T5)
+- S5: done (T5)
 - S6: done
 - S7: done
-- S8: not started (T11, and the Delete key hook)
+- S8: done (T11, Delete key hook)
 - S9: done
 - S10: done
 
 ## Tests
 ### drawio
 - Unit tests: test/unit/page-lock.test.js (S1), test/unit/page-tab-lock.test.js (S2, S3), test/unit/page-lock-edit.test.js (S4), test/unit/page-lock-pages.test.js (S5), test/unit/page-lock-hint.test.js (S8) - install: none - command: `node --test test/unit/` - result: passed (20 passed, 0 failed) on Node 20.18.1
-- Integration tests: test/e2e/ with Playwright - install: `cd test && npm install && npx playwright install --with-deps chromium` - command: `cd test && npx playwright test` - result: passed (13 passed, 0 failed) in this run. Specs: T1 and T2 (lock-page-from-tab.spec.js), T3 (refused-edits-locked-page.spec.js), T4 partial (locked-page-allowed.spec.js, new in this run), T6 (undo-locked-page.spec.js), T7, T8, T9 (lock-persisted.spec.js, new in this run), T10 default, simple, sketch and read-only (locked-tab-themes.spec.js; read-only case new in this run), T13 (lock-reaches-other-client.spec.js)
+- Integration tests: test/e2e/ with Playwright - install: `cd test && npm install && npx playwright install --with-deps chromium` - command: `cd test && npx playwright test` - result: passed (15 passed, 0 failed) in this run. T5 in test/e2e/locked-page-tab-menu.spec.js, T11 in test/e2e/locked-page-delete-hint.spec.js. Specs: T1 and T2 (lock-page-from-tab.spec.js), T3 (refused-edits-locked-page.spec.js), T4 partial (locked-page-allowed.spec.js, new in this run), T6 (undo-locked-page.spec.js), T7, T8, T9 (lock-persisted.spec.js, new in this run), T10 default, simple, sketch and read-only (locked-tab-themes.spec.js; read-only case new in this run), T13 (lock-reaches-other-client.spec.js)
 - Test set-up: test/ (Playwright config, package.json, fixtures, support) from S10, commit 11370b8.
 - No test: S4 has no unit test for the Graph predicates (Graph.js is not loadable without the full mxGraph runtime); its refusal is covered by T3.
 - No test: S6 and S7 have no unit test (the guard sits in the undo/redo closure of EditorUi.js; DiffSync methods need the sync runtime). Their integration tests are T6 and T13.
-- Not yet run: T5, T11, and T12 (diff check of the paths).
+- Not yet run: none. T12 run in batch 10 (see Differences).
 - Fails on target too: none so far.
 - Outside the Factory: none
+
+## Differences (pass 1, batch 11)
+- S8 defect fixed: the hint helper read this.editor.ui, which is never set, so no hint was ever shown (the unit test had encoded that). It now reads graph.editorUi, set in EditorUi.js next to isPageLockedForEdit. Unit test page-lock-hint.test.js updated to match.
+- S8: double-click on a locked page now shows the hint (Graph.prototype.dblClick, Graph.js), and Delete with a selection on a locked page shows it (deleteCells in Actions.js). Without this the double-click did not reach startEditingAtCell on a locked cell, so no hint was shown.
+- T12 (diff check against origin/dev): `git diff --check` reports trailing whitespace only in features/Feature Page Lock.md, a story file from the BA step, not product code. The word "permission" appears only in the feature file and the spec, not in added product code or tests.
+- T4 remains partial (copy, print, links, Find not yet checked).
 
 ## Differences (pass 1, batch 10)
 - T4: covers select all, zoom and SVG export of the locked page (the exported SVG contains "Page-2"). Copy, Copy as Image, the other export formats, print, pan, link following, tooltip and Find are not checked in this run.
