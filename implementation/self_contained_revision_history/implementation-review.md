@@ -1,14 +1,13 @@
-Pass: 1
-Blocking: 4
+Pass: 2
+Blocking: 3
 Environment: 0
 Decision: 0
 
-- B1: drawio src/main/webapp/js/diagramly/Menus.js:875 - AC-8 (FR-029) - the added action block leaves a whitespace-only line (two tabs) between the `removeRevisionHistory` and `revisionHistory...` actions; FR-029 forbids whitespace-only lines - delete that line.
-- B2: drawio self-check.md row S7 (restore from the revision dialog) - AC-5, AC-10, AC-17 - not shown: the capture script's restore call failed with "TypeError: Cannot read properties of null (reading 'isDiagramModified')"; no picture of the restored diagram and the unsaved-changes status - fix the capture script so the restore is taken and screenshotted (the restore itself is covered by restore.spec.js).
-- B3: drawio self-check.md row S8 (Remove Revision History menu item and its confirmation) - AC-7 - not shown: only the status-bar text after the removal is pictured (S8-01-removed-status.png); the menu item and the confirmation text are not shown - add a screenshot of the File menu item and of the confirmation dialog.
-- B4: drawio implementation.md "## Tests" for S2 (LocalFile.saveFile) and S3 (StorageFile.writeFile) - no unit test and no "No test:" line - the save paths are not loaded by the unit loader, so the section must say so (as it does for S4, S5, S9, S10), or a unit test must be added.
+- B1: drawio implementation.md "## Tests" - S11 (new strings in src/main/webapp/resources/dia.txt) - no unit or integration test, and no "No test:" line - add the line "No test: S11 - strings only, shown in S8-02 and S9-01" (or add a test that asserts the strings).
+- B2: drawio screenshots, no file - S8 (AC-7, FR-018) - not shown: the File menu item "Remove Revision History..." directly after "Revision History..." is not pictured (self-check.md: the menu was not opened, the action was started directly) - take a picture of the open File menu with the item.
+- B3: drawio screenshots/S7-02-restored-unsaved.png - S7 (AC-5, FR-016) - not shown as the spec asks: the picture follows a direct call of the restore function, not the Restore button of the Revision History dialog - open the dialog, click Restore, and take the picture of the restored diagram with the unsaved-changes status.
 
 ## Notes
-- StorageFile.js: the doc comment of `rename` ("Renames the file by saving it...") now sits above the new `isRevisionHistorySupported` and `getRevisions` methods, so `rename` loses its comment; move the new methods above that comment.
-- Tests differ from plan.md: the unit run is `cd tests && node --test unit/*.test.js` (plan: `node --test tests/unit/`), and tests/package.json adds `@xmldom/xmldom` (plan: no install for unit tests). Both are documented in implementation.md "Differences from the spec" and sit in the S12 paths; a person may want plan.md updated at the next spec change.
-- Checked and fine: the 15 unit and 14 integration tests pass with no "Fails on target too" entries; the shown screenshots (S5, S6, S8, S9) match their rows; no console, debugger or TODO lines were added under src/; no file outside the spec's paths changed in src/.
+- implementation.md "Investigation" mentions stash@{0} with leftover edits; the stash is empty in the clone. Remove the line so the file does not point at a stash no one can see.
+- S6-01, S8-03 and S9-01 crops are dimmed (self-check.md says so); the text is readable in S6-01 and S9-01, so keep them but retake S8-03 with the menu change if B2 is retaken.
+- Test command differs from plan.md ("cd tests && node --test unit/*.test.js", tests/package.json adds @xmldom/xmldom). Documented under "Differences from the spec"; plan.md should be updated at the next spec change.
