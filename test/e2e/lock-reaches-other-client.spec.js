@@ -1,39 +1,45 @@
 const { test, expect } = require('@playwright/test');
 const { openFile } = require('./support');
 
-test('T13: a page lock change is sent as a locked attribute and applied by a second client', async ({ page }) => {
+test('T13: a page lock change is sent as a locked attribute and applied by a second client', async ({ page, context }) => {
 	await openFile(page, 'three-pages.drawio');
 
-	const result = await page.evaluate(() => {
+	const diff = await page.evaluate(() => {
 		const ui = window.__ui;
-		const copyOf = (p, locked) => {
+		const copyOf = (p) => {
 			const c = Object.create(p);
 			c.node = p.node.cloneNode(true);
-			if (locked != null) c.node.removeAttribute('locked');
 			return c;
 		};
 		const before = ui.pages.map((p) => copyOf(p));
-		const otherClient = ui.pages.map((p) => copyOf(p));
-		const target = ui.pages[1];
-
-		target.setPageLocked(true);
-		const diff = ui.diffPages(before, ui.pages, {}, {});
-		const pageDiff = diff[EditorUi.DIFF_UPDATE][target.getId()];
-
-		const patched = ui.patchPages(otherClient, diff, null, null, null, null, null);
-		const applied = patched.find((p) => p.getId() === target.getId());
-		const strip = (n) => { const c = n.cloneNode(true); c.removeAttribute('locked'); return c.outerHTML; };
-
-		return {
-			diffKeys: Object.keys(pageDiff || {}),
-			lockedValue: pageDiff && pageDiff.locked,
-			appliedLocked: applied ? applied.isPageLocked() : null,
-			otherAttributesUnchanged: applied ? strip(applied.node) === strip(ui.pages[1].node) : false
-		};
+		ui.pages[1].setPageLocked(true);
+		return JSON.parse(JSON.stringify(ui.diffPages(before, ui.pages, {}, {})));
 	});
+	const pageId = await page.evaluate(() => window.__ui.pages[1].getId());
+	const pageDiff = diff.u[pageId];
+	expect(Object.keys(pageDiff || {})).toEqual(['locked']);
+	expect(pageDiff.locked).toBe('1');
 
-	expect(result.diffKeys).toEqual(['locked']);
-	expect(result.lockedValue).toBe('1');
-	expect(result.appliedLocked).toBe(true);
-	expect(result.otherAttributesUnchanged).toBe(true);
+	const second = await context.newPage();
+	await openFile(second, 'three-pages.drawio');
+	const applied = await second.evaluate((d) => {
+		const ui = window.__ui;
+		const strip = (n) => {
+			const c = n.cloneNode(true);
+			c.removeAttribute('locked');
+			return c.outerHTML;
+		};
+		const beforeHtml = strip(ui.pages[1].node);
+		ui.pages = ui.patchPages(ui.pages, d, null, null, null, null, null);
+		ui.updateTabContainer();
+		return {
+			locked: ui.pages[1].isPageLocked(),
+			otherAttributesUnchanged: strip(ui.pages[1].node) === beforeHtml
+		};
+	}, diff);
+
+	expect(applied.locked).toBe(true);
+	expect(applied.otherAttributesUnchanged).toBe(true);
+	await expect(second.locator('.gePageTab img[alt="Locked"][title="Locked"]')).toHaveCount(1);
+	await second.close();
 });
