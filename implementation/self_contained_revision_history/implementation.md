@@ -1,4 +1,4 @@
-Pass: 4
+Pass: 5
 
 - S1: done - drawio - 15b9b76 (unit tests in the same commit; see Tests)
 - S2: done - drawio - 634228d (tests to follow), a2681e5
@@ -14,7 +14,13 @@ Pass: 4
 - S12: done - drawio - 5831cd7 (set-up), af68eda (remaining test: count of a file loaded with snapshots)
 
 ## Items of this pass
-Pass: 4, Task: 45831def-2d7b-47ba-bb52-4f4128289f94 (rework round 2, from implementation-review.md pass 3)
+Pass: 5, Task: 45831def-2d7b-47ba-bb52-4f4128289f94 (rework round 1, from implementation-review.md pass 4)
+- Every change S1 to S12 has its code and tests on the story branch: none open.
+- B1 and B2 of implementation-review.md pass 4 are screenshot retakes (self-check items); no code change needed.
+- Note not built: the misplaced JSDoc of `rename` in StorageFile.js (not blocking).
+- No reviewer comment on merge request #3 after the last notes commit asks for code.
+
+Earlier pass 4 items, kept for the record:
 - B1 done: the Restore button of the revision dialog loads the revision without an error. Trace: the capture script calls ui.fileLoaded(file) without loading any content, so ui.pages and ui.currentPage are null; the multi-page branch of EditorUi.replaceFileData then selects a page and SelectPage.execute reads null.currentPage (TypeError). With content loaded first (fileLoaded, then setFileData), the same restore runs clean. The product path is unchanged; the fault is the capture setup. Test: tests/integration/restore-dialog.spec.js, commit e1b4b6e, merge 1d4f5c7. Passes.
 - B2 not built here: the S8-01 File menu picture must be taken again by the self-check (capture script); no code change.
 - B1 of the S7 picture: the capture script needs ui.setFileData after ui.fileLoaded before the Restore click; that is a self-check script change, not made here.
