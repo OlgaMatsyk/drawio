@@ -1,9 +1,7 @@
-Status: clarified
-Step: Clarify
+Status: planned
+Step: Plan
 Pass: 2
-Findings in spec.md: 0 open (A1 taken: DiffSync.js allowed for the lock attribute, see FR-017 and Q10)
-Open questions: 0
-Defaults taken: 10
+Defaults taken: 5
 
 ## Questions
 Q1: The feature file names the code folder drawio-clean/src/main/webapp/js (also in AC-12), but the repository has src/main/webapp/js at its root and no drawio-clean folder. Which is meant?
@@ -55,3 +53,5 @@ Q10: Analyze finding A1: AC-12 (from the BA task) allows no sync file, but the r
 - A) yes: DiffSync.js may change only to carry the page lock (FR-017 as amended)
 - B) no: drop real-time propagation (Q2 becomes B) and keep AC-12 as written
 Default taken: A
+
+Plan pass 2 lists no new decision: Q5 to Q9 stand as plan pass 1 listed them, and Q10 is the spec default the plan follows (S7, FR-017).
