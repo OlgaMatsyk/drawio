@@ -1,8 +1,8 @@
-Status: specified
-Step: Specify
+Status: clarified
+Step: Clarify
 Pass: 2
 Findings in spec.md: 0 open (A1 taken: DiffSync.js allowed for the lock attribute, see FR-017 and Q10)
-Open questions: 1
+Open questions: 0
 Defaults taken: 10
 
 ## Questions

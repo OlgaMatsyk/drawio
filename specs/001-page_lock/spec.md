@@ -147,6 +147,8 @@ Q: When a page is locked, is undo blocked for the whole file or only for changes
 
 Q: Does the story add a browser-driven test harness? A: yes, Playwright under test/ as the BA task expects. Source: discovery default, not answered yet.
 
+Q: May the collaboration sync file DiffSync.js change, which AC-12 does not list, so that the lock reaches other users (EC-8)? A: yes, only to carry the page lock as a page attribute update (FR-017). Source: default, not answered yet (status.md Q10).
+
 ## Key Entities
 
 - **Page:** a `diagram` element of the file. Attributes: name, identifier and the lock state of FR-012. Content is unchanged by the lock.
