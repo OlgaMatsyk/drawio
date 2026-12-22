@@ -1,10 +1,14 @@
-Status: planned
-Step: Plan
-Open questions: 0
-Defaults taken: 5
+Status: findings
+Step: Analyze
 Pass: 3
+Findings in spec.md: 0
+Findings in plan: 1
 
-Plan pass 3: plan.md revised for spec pass 3 (FR-017 allows the test/ harness paths). Analyze pass 2 A2 closed: S10 is the test harness change (paths test/unit/, test/e2e/, test/fixtures/, test/package.json). quickstart T12 now lists S1 to S10 with the test folders; T13 added for the real-time lock check of S7. Decisions Q5 to Q9 unchanged (plan pass 1 defaults). Q10 and Q11 are spec defaults the plan follows.
+A1 (plan.md, S4 and AC-3, FR-005): S4 refuses edits only through per-cell predicates (isCellEditable, isCellMovable, ...), which do not stop new cells from being inserted. The refusal of adding shapes from menus, library drag and drop, paste, templates and insert of a layer (FR-005, layer add) has no change in the plan, so T3 cannot pass as designed. Fix: add to S4 the refusal of insertions on the locked page (for example a guard in the add-cells and import paths of Graph.js, and the layer-add action in Actions.js), with paths.
+
+Notes:
+- Q1 to Q11 are defaults taken and stay as they are; they are not findings.
+- The file-level checks (AC coverage by S and T ids, ## Tests, ## Changes paths, no NEEDS CLARIFICATION marker) pass by hand. speckit-analyze could not run: its check looked for tasks.md, which this flow does not write.
 
 ## Questions
 Q1: The feature file names the code folder drawio-clean/src/main/webapp/js (also in AC-12), but the repository has src/main/webapp/js at its root and no drawio-clean folder. Which is meant?
