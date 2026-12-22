@@ -26,9 +26,10 @@ const captureUiScript = () => {
 	});
 };
 
-async function openFile(page, name) {
+async function openFile(page, name, theme) {
 	await page.addInitScript(captureUiScript);
-	await page.goto('/index.html?dev=1#R' + encodeURIComponent(fixture(name)));
+	const ui = theme ? '&ui=' + theme : '';
+	await page.goto('/index.html?dev=1' + ui + '#R' + encodeURIComponent(fixture(name)));
 	await page.waitForFunction(() => window.__ui && window.__ui.pages && window.__ui.pages.length === 3);
 }
 

@@ -1,0 +1,38 @@
+const { test, expect } = require('@playwright/test');
+const { openFile } = require('./support');
+
+const tabOf = (page, name) => page.locator('div', { has: page.locator('span', { hasText: new RegExp('^' + name + '$') }) }).last();
+
+test('T1: Lock page from the tab menu shows the lock icon and marks the file modified without a prompt', async ({ page }) => {
+	await openFile(page, 'three-pages.drawio');
+	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[0]));
+
+	await tabOf(page, 'Page-2').click({ button: 'right' });
+	await page.getByText('Lock page', { exact: true }).click();
+
+	expect(await page.evaluate(() => window.__ui.pages[1].isPageLocked())).toBe(true);
+	expect(await page.evaluate(() => window.__ui.editor.modified)).toBe(true);
+	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[0]));
+	await expect(page.locator('.gePageTab img[alt="Locked"]')).toHaveCount(1);
+	await page.screenshot({ path: test.info().outputPath('T1-lock-page.png') });
+});
+
+test('T2: Unlock page asks first; Cancel keeps the lock, confirming removes the icon', async ({ page }) => {
+	await openFile(page, 'page-locked.drawio');
+	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[0]));
+
+	await tabOf(page, 'Page-2').click({ button: 'right' });
+	await page.getByText('Unlock page', { exact: true }).click();
+	await expect(page.getByText('Unlock this page?')).toBeVisible();
+	await page.getByRole('button', { name: 'Cancel' }).click();
+	expect(await page.evaluate(() => window.__ui.pages[1].isPageLocked())).toBe(true);
+	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[0]));
+	await expect(page.locator('.gePageTab img[alt="Locked"]')).toHaveCount(1);
+
+	await tabOf(page, 'Page-2').click({ button: 'right' });
+	await page.getByText('Unlock page', { exact: true }).click();
+	await page.getByRole('button', { name: 'OK' }).click();
+	expect(await page.evaluate(() => window.__ui.pages[1].isPageLocked())).toBe(false);
+	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[0]));
+	await expect(page.locator('.gePageTab img[alt="Locked"]')).toHaveCount(0);
+});
