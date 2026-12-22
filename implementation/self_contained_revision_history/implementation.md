@@ -1,4 +1,4 @@
-Pass: 3
+Pass: 4
 
 - S1: done - drawio - 15b9b76 (unit tests in the same commit; see Tests)
 - S2: done - drawio - 634228d (tests to follow), a2681e5
@@ -14,8 +14,13 @@ Pass: 3
 - S12: done - drawio - 5831cd7 (set-up), af68eda (remaining test: count of a file loaded with snapshots)
 
 ## Items of this pass
-Pass: 3, Task: 45831def-2d7b-47ba-bb52-4f4128289f94 (rework round 2, from implementation-review.md pass 2)
-- B1 done: "No test: S11" line added under "## Tests" (S11 changes only strings in src/main/webapp/resources/dia.txt; no logic, so no unit or integration test). No code change.
+Pass: 4, Task: 45831def-2d7b-47ba-bb52-4f4128289f94 (rework round 2, from implementation-review.md pass 3)
+- B1 done: the Restore button of the revision dialog loads the revision without an error. Trace: the capture script calls ui.fileLoaded(file) without loading any content, so ui.pages and ui.currentPage are null; the multi-page branch of EditorUi.replaceFileData then selects a page and SelectPage.execute reads null.currentPage (TypeError). With content loaded first (fileLoaded, then setFileData), the same restore runs clean. The product path is unchanged; the fault is the capture setup. Test: tests/integration/restore-dialog.spec.js, commit e1b4b6e, merge 1d4f5c7. Passes.
+- B2 not built here: the S8-01 File menu picture must be taken again by the self-check (capture script); no code change.
+- B1 of the S7 picture: the capture script needs ui.setFileData after ui.fileLoaded before the Restore click; that is a self-check script change, not made here.
+- Note not built: the misplaced JSDoc of `rename` in StorageFile.js (not blocking).
+
+## Tests" (S11 changes only strings in src/main/webapp/resources/dia.txt; no logic, so no unit or integration test). No code change.
 - B2 not built here: the S7 restore screenshot is a self-check item (capture script); no code change needed.
 - B3 not built here: the S8 File menu item and confirmation screenshot is a self-check item; no code change needed.
 - B4 (pass 2): done, see "## Tests".
@@ -38,6 +43,7 @@ No reviewer comment on merge request #3 asks for code; the spec is unchanged sin
 - No test: S2 (LocalFile.saveFile) has no unit test - its save path is not loaded by the vm loader; its integration tests are device-save.spec.js.
 - No test: S11 (strings in src/main/webapp/resources/dia.txt) has no unit or integration test - a change of text only; its visible result is covered by the self-check screenshots.
 - No test: S3 (StorageFile.writeFile) has no unit test - its save path is not loaded by the vm loader; its integration tests are storage-save.spec.js and save-failures.spec.js.
+- Integration (pass 4): restore-dialog.spec.js (B1): clicks the dialog Restore button and OK on a file with two saves; asserts no error, modified, and the restored page labels. 15 integration tests in total pass in this pass.
 - Quickstart checks T1-T18 are not run in this pass (the self-check runs them).
 
 ## Differences from the spec
@@ -60,3 +66,5 @@ No reviewer comment on merge request #3 asks for code; the spec is unchanged sin
 - S9 refused write: the diagram is written again with no history, count 0, and the message is shown (FR-010); a retry is made once, and only for a write that carried history.
 
 ## Investigation
+- Restore from the dialog gives "Unknown error: ... reading 'isDiagramModified'" | suspected: ui.currentPage null in SelectPage.execute after fileLoaded without content | check: probe restore after fileLoaded (no setFileData) | confirmed: TypeError reproduced with ui.fileLoaded only (ui.pages null, ui.currentPage null).
+- Same restore with setFileData called after fileLoaded | suspected: content load sets the pages | check: restore-dialog.spec.js through the real Restore button | ruled out as a product fault: no error, restore completes.
