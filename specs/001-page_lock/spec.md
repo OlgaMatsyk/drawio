@@ -133,6 +133,19 @@ Out of scope: the desktop application; Google Drive, OneDrive, GitHub and other 
 
 - The analyst's open questions in the feature file are taken at their stated defaults: Delete of a locked page is blocked (FR-007); Duplicate makes an unlocked copy (FR-007); Unlock asks for confirmation (FR-003); show and hide of layers is blocked on a locked page (FR-005); the hint of FR-015 is shown.
 - Real-time collaboration (EC-8 in the feature file) is specified as propagation of the lock to other users; the discovery's default of checking the lock on load only is not taken, because the analyst's edge case expects the change to arrive.
+- Undo scope (discovery Question 1): undo and redo are blocked only for changes on the locked page; other pages keep their undo (FR-009, FR-010).
+- Test harness (discovery Question 2): the story adds a browser-driven check set (Playwright) for the checks of quickstart.md, as the BA task expects; manual checks are recorded only where the harness cannot show the case.
+- Location of the code (see Clarifications): the web app code is under src/main/webapp/js of the drawio repository.
+
+## Clarifications
+
+Q: Which folder holds the web app code named as drawio-clean/src/main/webapp/js in the feature file (AC-12)? A: src/main/webapp/js of the drawio repository, which is the only such folder. Source: default, not answered yet.
+
+Q: Must a lock made by one user reach the other users of the file during the session (EC-8)? A: yes, the lock propagates during the session; checking on load only is not taken. Source: default, not answered yet.
+
+Q: When a page is locked, is undo blocked for the whole file or only for changes on that page? A: only for changes on the locked page (FR-009). Source: discovery default, not answered yet.
+
+Q: Does the story add a browser-driven test harness? A: yes, Playwright under test/ as the BA task expects. Source: discovery default, not answered yet.
 
 ## Key Entities
 
