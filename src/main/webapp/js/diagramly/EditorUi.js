@@ -22324,6 +22324,8 @@
 			return ui.isCurrentPageLocked();
 		};
 
+		graph.editorUi = ui;
+
 		// Shows link icons in main graph
 		graph.showLinkIcons = Editor.showLinkIcons || urlParams['link-icons'] == '1';
 		graph.showTooltipIcons = Editor.showTooltipIcons || urlParams['tooltip-icons'] == '1';

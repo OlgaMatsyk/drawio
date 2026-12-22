@@ -34443,7 +34443,7 @@ if (typeof mxVertexHandler !== 'undefined')
 
 		Graph.prototype.showLockedPageHint = function()
 		{
-			var ui = this.editor && this.editor.ui;
+			var ui = this.editorUi;
 
 			if (ui && !ui.lockedPageHintShown)
 			{
@@ -39217,6 +39217,11 @@ if (typeof mxVertexHandler !== 'undefined')
 		 */
 		Graph.prototype.dblClick = function(evt, cell)
 		{
+			if (this.isPageLockedForEdit())
+			{
+				this.showLockedPageHint();
+			}
+
 			if (this.isEnabled())
 			{
 				cell = this.insertTextForEvent(evt, cell);

@@ -22,7 +22,7 @@ const showLockedPageHint = loadShowLockedPageHint();
 function graphWithUi() {
 	const messages = [];
 	const ui = { setStatusText: (text) => messages.push(text) };
-	return { graph: { editor: { ui } }, ui, messages };
+	return { graph: { editorUi: ui }, ui, messages };
 }
 
 test('the hint is shown on the first refused gesture', () => {
@@ -47,5 +47,5 @@ test('the hint can show again after the once-flag is reset by a page switch', ()
 });
 
 test('no hint without an editor UI', () => {
-	assert.doesNotThrow(() => showLockedPageHint.call({ editor: null }));
+	assert.doesNotThrow(() => showLockedPageHint.call({ editorUi: null }));
 });

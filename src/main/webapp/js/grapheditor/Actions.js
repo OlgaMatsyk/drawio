@@ -379,6 +379,12 @@ Actions.prototype.init = function()
 	{
 		// Cancels interactive operations
 		graph.escape();
+
+		if (graph.isPageLockedForEdit() && !graph.isSelectionEmpty())
+		{
+			graph.showLockedPageHint();
+		}
+
 		var select = graph.deleteCells(graph.getDeletableCells(graph.getSelectionCells()), includeEdges);
 		
 		if (select != null)
