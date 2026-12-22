@@ -436,6 +436,7 @@ StorageFile.prototype.writeFile = function(title, success, error)
 				this.ui.scratchpadSaved();
 			}
 
+			this.storedData = data;
 			this.fileSaved(data, desc, success, error);
 		});
 		
@@ -505,7 +506,7 @@ StorageFile.prototype.isRevisionHistorySupported = function()
  */
 StorageFile.prototype.getRevisions = function(success, error)
 {
-	var data = this.getData();
+	var data = (this.storedData != null) ? this.storedData : this.getData();
 	var revs = this.getRevisionEntries(data).map(function(entry)
 	{
 		return {modifiedDate: entry.modified, getXml: function(itemSuccess)

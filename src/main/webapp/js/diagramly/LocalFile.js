@@ -290,6 +290,7 @@ LocalFile.prototype.saveFile = function(title, revision, success, error, useCurr
 											var lastDesc = this.desc;
 											this.savingFile = false;
 											this.desc = desc;
+											this.storedData = savedData;
 											this.fileSaved(savedData, lastDesc, done, errorWrapper);
 
 											// Deletes draft after saving
@@ -379,7 +380,7 @@ LocalFile.prototype.isRevisionHistorySupported = function()
  */
 LocalFile.prototype.getRevisions = function(success, error)
 {
-	var data = this.getData();
+	var data = (this.storedData != null) ? this.storedData : this.getData();
 	var revs = this.getRevisionEntries(data).map(function(entry)
 	{
 		return {modifiedDate: entry.modified, getXml: function(itemSuccess)
