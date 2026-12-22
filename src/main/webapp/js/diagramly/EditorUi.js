@@ -22165,6 +22165,11 @@
 
 	EditorUi.prototype.undo = function()
 	{
+		if (this.isCurrentPageLocked())
+		{
+			return;
+		}
+
 		repairPointQueue = [];
 		repairParentQueue = [];
 		repairRestoreQueue = [];
@@ -22180,6 +22185,11 @@
 
 	EditorUi.prototype.redo = function()
 	{
+		if (this.isCurrentPageLocked())
+		{
+			return;
+		}
+
 		repairPointQueue = [];
 		repairParentQueue = [];
 		repairRestoreQueue = [];
@@ -39282,8 +39292,9 @@
 		var editable = (urlParams['embed'] == '1' &&
 			this.editor.graph.isEnabled()) ||
 			(file != null && file.isEditable());
-		this.actions.get('undo').setEnabled(this.canUndo() && editable);
-		this.actions.get('redo').setEnabled(this.canRedo() && editable);
+		var pageEditable = editable && !this.isCurrentPageLocked();
+		this.actions.get('undo').setEnabled(this.canUndo() && pageEditable);
+		this.actions.get('redo').setEnabled(this.canRedo() && pageEditable);
 		this.actions.get('autosave').setEnabled(file != null && file.isEditable() && file.isAutosaveOptional());
 		this.actions.get('guides').setEnabled(active);
 		this.actions.get('editData').setEnabled(graph.isEnabled());
