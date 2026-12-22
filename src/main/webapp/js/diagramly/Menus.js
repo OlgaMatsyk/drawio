@@ -872,7 +872,6 @@
 				});
 			}
 		});
-		
 		editorUi.actions.addAction('revisionHistory...', function()
 		{
 			if (!editorUi.isRevisionHistorySupported())
