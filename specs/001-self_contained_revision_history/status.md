@@ -1,15 +1,12 @@
-Status: findings
-Step: Analyze
-Pass: 2
-Findings in spec.md: 0
-Findings in plan: 1
+Status: planned
+Step: Plan
+Pass: 3
+Open questions: 0
+Defaults taken: 1
 
-- A1 (plan.md, ## Changes and Project Structure): the test set-up adds files under `tests/` (tests/unit/, tests/integration/, tests/package.json, tests/integration/serve.js), but no change S1 to S11 names those paths, and "Project Structure" says only existing files change. Fix: add a change (S12) naming `tests/` paths and covering the unit and integration checks, and correct "Project Structure"; if a person reads FR-029 ("limited to the draw.io web app and to the code this feature needs") as excluding `tests/`, the spec must say so (decision at Spec Review, default: allowed).
+## Analyze pass 2 finding addressed
 
-Notes:
-- plan.md header says "5 defaults in status.md Q1 to Q5"; status.md holds Q1 to Q10. Wording only.
-- The speckit-analyze skill stopped because tasks.md does not exist; the checks were run by hand against spec.md, plan.md and quickstart.md, with "## Changes" in place of tasks.md.
-- All 17 acceptance criteria are in spec.md Traceability and covered by S ids and T checks; A1 to A5 of pass 1 are fixed in the files.
+- A1 (plan.md): fixed in pass 3. S12 names the tests/ paths and covers AC-1 to AC-17; "Project Structure" now says the only new files are the tests under tests/, not shipped. Whether FR-029 allows tests/ is decision Q11 (default: allowed).
 
 ## Questions
 
@@ -32,3 +29,5 @@ Q8: Are the production bundles `js/app.min.js` and `js/integrate.min.js` changed
 Q9: Where do the snapshot helpers live? Options: A) as prototype methods on `DrawioFile`, shared by `LocalFile` and `StorageFile`, in the existing file (default); B) a new script file, which would change the list of files the build includes. Default taken: A
 
 Q10: How are exports kept free of history? Options: A) remove the `revision` children from the file-node copy that `getXmlFileData` builds (default); B) rely on the copy being shallow and only test it in T15. Default taken: A
+
+Q11: May the story add the test folder `tests/` (S12) to the repository, given FR-029 limits the change to "the draw.io web app and the code this feature needs"? Options: A) yes, `tests/` is outside the shipped app and is needed for the checks (default); B) no, the checks run from a separate repository, and the plan changes to that. Default taken: A

@@ -1,7 +1,7 @@
 # Implementation Plan: Self-Contained Revision History
 
 Status: planned
-Pass: 2
+Pass: 3
 
 **Spec**: spec.md (clarified, 0 open questions, 5 defaults in status.md Q1 to Q5)
 **Design files**: quickstart.md (checks T1 to T17 and test data), research.md (decisions), data-model.md (snapshot entity), contracts/snapshot-format.md (the `revision` element in the `.drawio` file)
@@ -45,7 +45,7 @@ No constitution in this brownfield story. The coding standards applied are the r
 
 ## Project Structure
 
-Only existing files change. No file is added to `src/`, no build file is changed. The test set-up is added under `tests/` (see "## Tests").
+Existing product files change as listed in "## Changes" (S1 to S11). No file is added to `src/`, and no build file is changed. The only new files are the test set-up under `tests/` (S12), which is not shipped; whether FR-029 allows it is decision Q11.
 
 ## Tests
 
@@ -68,6 +68,7 @@ Only existing files change. No file is added to `src/`, no build file is changed
 - S9: Failure handling: when the replaced version alone is over the limit, no entry is added and the save proceeds with the message (FR-009); when `StorageFile.writeFile` is refused for content with history, the diagram is written again without `revision` children and the message is shown (FR-010); any error while building an entry is caught so the save proceeds as it would without the feature; an unreadable snapshot is skipped by the S1 read helper, and the existing best-effort recovery of a failed load (FR-028) is left unchanged, so it is never blocked by the snapshots - paths: src/main/webapp/js/diagramly/StorageFile.js, src/main/webapp/js/diagramly/LocalFile.js, src/main/webapp/js/diagramly/DrawioFile.js - covers: AC-13, AC-14, AC-16
 - S10: Exports and shares: the copy of the file node that `EditorUi.getXmlFileData` (`diagramly/EditorUi.js` around 2915) builds for export, Copy and Publish has its `revision` children removed, so no output or request carries `<revision`; the stored file keeps them - paths: src/main/webapp/js/diagramly/EditorUi.js - covers: AC-15
 - S11: New English strings in `resources/dia.txt`: "Remove Revision History", the confirmation text (FR-025), "Revision History (N)" and "Revision History (N saved)" as format strings, and "The diagram was saved, but its revision history could not be saved." - paths: src/main/webapp/resources/dia.txt - covers: AC-7, AC-11, AC-13, AC-14
+- S12: Test set-up, not shipped: `tests/unit/` (node:test files and the `vm` loader for the S1 helpers and the status-bar text), `tests/integration/` (Playwright specs, `serve.js` static server, fixtures) and `tests/package.json` with the Playwright dependency; no file under `src/` or in the build is touched - paths: tests/ - covers: AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-8, AC-9, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17
 
 ## Complexity Tracking
 
