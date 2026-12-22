@@ -124,6 +124,14 @@ A brand-new diagram that was never opened from the device or from browser storag
 - **SC-003**: No restore silently overwrites a file.
 - **SC-004**: No shared file carries history the author did not mean to share.
 
+## Clarifications
+
+- Q: Where is the web app source? A: `src/main/webapp`, the layout of this repository; the spec names no path. Source: default, not answered yet (status.md Q1)
+- Q: Do autosave writes create snapshots? A: Yes: every write, including autosave, creates a snapshot (FR-006). Source: default, not answered yet (status.md Q2; discovery Question 1)
+- Q: Is the casing "Revision History (N)" final? A: Yes: "Revision History", as the existing menu item (FR-025). Source: default, not answered yet (status.md Q3; discovery Question 2)
+- Q: How does the app know that a diagram was opened from the device or from browser storage (FR-008)? A: Each open path that loads such a diagram records that it was opened; a brand-new diagram has no record. Source: discovery default, not answered yet (status.md Q4; discovery Question 3)
+- Q: Is the desktop app kept out of the new behaviour? A: Yes: the new behaviour lives only in the web-only device-file and browser-storage handling; the shared update path is unchanged, so the desktop app behaves as before (FR-010). Source: discovery default, not answered yet (status.md Q5; discovery Question 4)
+
 ## Traceability
 - AC-1: FR-001, FR-003, FR-004, FR-006, FR-008
 - AC-2: FR-001, FR-004, FR-010, FR-013
