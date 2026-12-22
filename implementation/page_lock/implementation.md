@@ -5,11 +5,11 @@ Pass: 1
 - S3: done - drawio - 7827f1c, 3271dda (createTabForPage icon in Pages.js; footer page-menu icon in Menus.js; unit tests in the same commits; integration test waits for S10)
 - S4: partly done - drawio - code 3307eaa, unit tests 874121a (predicates, addCells guard, add-layer menu item guard). Not done: enable states of the layer and arrange actions in Actions.js, and the insert controls of (c); integration test waits for S10
 - S5: done - drawio - 902be05 (code and unit tests)
-- S6: not done - drawio - code 1d1535e "(tests to follow)"; no unit test (the guard sits in the undo/redo closure of EditorUi.js); integration test T6 waits for S10
+- S6: done - drawio - code 1d1535e, tests 7393f7c (integration test T6, test/e2e/undo-locked-page.spec.js); undo and redo on a locked page show the hint (7393f7c); no unit test (the guard sits in the undo/redo closure of EditorUi.js)
 - S7: not done - drawio - code e61d75b "(tests to follow)"; no unit test (DiffSync methods need the sync runtime); integration test T13 waits for S10
 - S8: done - drawio - 3594bc5 (code), 68076f7 (unit tests). Hint shown from addCells and startEditingAtCell refusals; the Delete key path is not hooked yet (see Differences)
 - S9: done - drawio - strings in the S2 commit; lockedPageHint in dia.txt (05f2fd0)
-- S10: not started - drawio
+- S10: done - drawio - 11370b8 (test/package.json, test/playwright.config.js, test/e2e/support.js, test/fixtures/, test/.gitignore)
 
 ## Items of this pass
 Pass: 1, Task: ea61d938-b8b9-455d-af8b-3922189bebd5
@@ -18,19 +18,24 @@ Pass: 1, Task: ea61d938-b8b9-455d-af8b-3922189bebd5
 - S3: done
 - S4: done (predicates, insertion guard, add-layer menu; Actions.js enable states still open, see Differences)
 - S5: done
-- S6: not done
+- S6: done
 - S7: not done
 - S8: done
 - S9: done
-- S10: not started
+- S10: done
 
 ## Tests
 ### drawio
 - Unit tests: test/unit/page-lock.test.js (S1), test/unit/page-tab-lock.test.js (S2, S3), test/unit/page-lock-edit.test.js (S4), test/unit/page-lock-pages.test.js (S5), test/unit/page-lock-hint.test.js (S8) - install: none - command: `node --test test/unit/` - result: passed (20 passed, 0 failed) on Node 20.18.1
-- Integration tests: not written yet. The Playwright harness (S10: test/e2e/, test/package.json, test/fixtures/) is not set up in this pass; integration tests for S1 to S4, S6, S7 and S8 follow once it exists.
+- Integration tests: `cd test && npx playwright test` (install: `cd test && npm install && npx playwright install --with-deps chromium`; browser cache under /workdir). Written so far: T6 (test/e2e/undo-locked-page.spec.js) - result: passed (1 passed, 0 failed) in this pass. Still to write: T1 to T5, T7 to T11, T13 (integration tests for S1 to S4, S7, S8).
 - No test: S4 has no unit test for the Graph predicates (Graph.js is not loadable without the full mxGraph runtime); its refusal is covered by the integration test to follow.
 - No test: S6 and S7 have no unit test (see the item list); their integration tests are T6 and T13.
 - Outside the Factory: none
+
+## Differences (pass 1, batch 6)
+- S10: the app's EditorUi instance is local to App.main, so test/e2e/support.js wraps the App constructor in a Proxy (captureUiScript) to reach it as window.__ui. No product code is changed for this.
+- S6: the undo and redo guards now show the locked-page hint (this.editor.graph.showLockedPageHint) as Q9 says; before they returned silently.
+- test/.gitignore lists test-results/ and playwright-report/ (test output, not shipped).
 
 ## Differences (pass 1, batch 5)
 - S8: the hint is hooked at addCells (insert refusal) and startEditingAtCell (text edit refusal). The Delete key path (T11) is not hooked yet. The once-flag ui.lockedPageHintShown is reset in EditorUi.prototype.selectPage in Pages.js, which is not in S8's listed paths (path deviation, same kind as S3's Menus.js).
