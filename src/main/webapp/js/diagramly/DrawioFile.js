@@ -199,6 +199,12 @@ DrawioFile.prototype.lastChanged = null;
 DrawioFile.prototype.opened = null;
 
 /**
+ * True when the stored version of the file is known: it was loaded from a
+ * device or browser storage, or saved before.
+ */
+DrawioFile.prototype.storedVersion = false;
+
+/**
  * Stores the modified state.
  */
 DrawioFile.prototype.modified = false;
@@ -2796,6 +2802,42 @@ DrawioFile.prototype.setRevisionElements = function(data, elements)
 	{
 		return '\n' + element;
 	}).join('') + '\n' + xml.substring(end);
+};
+
+/**
+ * Returns the given data with a snapshot of the previous data appended to the
+ * snapshots that the previous data carries. The first save of a file whose
+ * stored version is not known yet keeps no snapshot.
+ */
+DrawioFile.prototype.addRevisionSnapshot = function(data, previousData)
+{
+	if (!this.storedVersion || previousData == null)
+	{
+		return data;
+	}
+
+	try
+	{
+		var entries = this.getRevisionEntries(previousData);
+		var element = this.createRevisionElement(previousData, new Date().toISOString());
+
+		if (element.length <= DrawioFile.MAX_REVISION_CHARS)
+		{
+			entries.push({element: element});
+		}
+
+		this.trimRevisionEntries(entries);
+		this.revisionCount = entries.length;
+
+		return this.setRevisionElements(data, entries.map(function(entry)
+		{
+			return entry.element;
+		}));
+	}
+	catch (e)
+	{
+		return data;
+	}
 };
 
 /**

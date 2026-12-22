@@ -156,6 +156,8 @@ LocalFile.prototype.getLatestVersion = function(success, error)
  */
 LocalFile.prototype.saveFile = function(title, revision, success, error, useCurrentData, unloading, overwrite)
 {
+	var previousData = this.getData();
+
 	if (title != this.title)
 	{
 		this.fileHandle = null;
@@ -176,6 +178,11 @@ LocalFile.prototype.saveFile = function(title, revision, success, error, useCurr
 			var binary = Editor.useCanvasForExport && /(\.png)$/i.test(this.getTitle());
 			this.setShadowModified(false);
 			var savedData = this.getData();
+
+			if (!binary)
+			{
+				savedData = this.addRevisionSnapshot(savedData, previousData);
+			}
 
 			if (binary)
 			{
@@ -214,6 +221,7 @@ LocalFile.prototype.saveFile = function(title, revision, success, error, useCurr
 
 	var done = mxUtils.bind(this, function()
 	{
+		this.storedVersion = true;
 		this.setModified(this.getShadowModified());
 		this.contentChanged();
 
