@@ -1,7 +1,7 @@
 # Feature Specification: Self-Contained Revision History
 
 Status: written
-Pass: 1
+Pass: 2
 
 **Feature file**: features/Feature Self-Contained Revision History.md
 **Discovery**: discovery/self_contained_revision_history-discovery.md
@@ -54,7 +54,7 @@ A brand-new diagram that was never opened from the device or from browser storag
 ### Removing the history
 
 - **FR-018** [FR-8, BR-5, AC-7]: The File menu contains "Remove Revision History...", directly after the Revision History item, in every variant of the File menu. It is shown only for device files and browser-storage files whose stored content, as last loaded or last saved, holds at least one snapshot. It is not part of the Revision History dialog.
-- **FR-019** [FR-8, FR-23]: Choosing the action asks for confirmation with the text in FR-024. Confirming writes nothing and marks the file as modified. The current diagram does not change.
+- **FR-019** [FR-8, FR-23]: Choosing the action asks for confirmation with the text in FR-025. Confirming writes nothing and marks the file as modified. The current diagram does not change.
 - **FR-020** [FR-9, AC-7]: The next save writes the diagram without history and adds no snapshot for that save. Afterwards the stored content holds no snapshots and the menu item is no longer shown.
 
 ### Counts and status bar
