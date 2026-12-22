@@ -1,8 +1,21 @@
-Status: planned
-Step: Plan
+Status: findings
+Step: Analyze
 Pass: 1
+Findings in spec.md: 1
+Findings in plan: 4
 Open questions: 0
-Defaults taken: 5
+Defaults taken: 10
+
+A1 (spec.md) FR-019: it points to FR-024 for the confirmation text, but FR-024 is the status-bar separator; the text is in FR-025. Fix: change "FR-024" to "FR-025" in FR-019.
+A2 (plan.md) S5 vs FR-014 and T9: S5 always puts the current content in the list, so a file with no readable snapshot would show a "Current" row. Fix: state in S5 that the Current row is listed only when at least one readable snapshot exists.
+A3 (plan.md) FR-028 (best-effort recovery may use snapshots): no change and no check covers it, and the plan does not say what recovery does. Fix: add a change and a check for the recovery behaviour, or state in the plan that recovery is left as it is with a check that a failed recovery does not block loading.
+A4 (quickstart.md) FR-008, "any path the app offers": S4 names the open paths (device handle, dropped or opened file, storage hash load, loadFileSystemEntry), but T1, T2 and T12 cover only some of them. Fix: add a check per open path S4 names, or drop the claim that these are all covered.
+A5 (quickstart.md) T4: "check the preview shows that version" does not say how the version is identified, so the screenshot does not prove it. Fix: state the comparison, for example the decompressed snapshot text or the shape labels that differ between versions.
+
+Notes
+- plan.md "Project Structure" says only existing files change, but "Tests" adds a tests/ folder; clarify against FR-029 (MEDIUM).
+- No check covers NFR-001 (save and list latency) or FR-030 (client-side only) (MEDIUM).
+- The Traceability section does not list FR-030 or NFR-001 to NFR-003 (LOW).
 
 ## Questions
 
