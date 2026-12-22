@@ -1298,6 +1298,11 @@
 
 		return file != null && file.isLocked()
 	};
+
+	EditorUi.prototype.isCurrentPageLocked = function()
+	{
+		return this.currentPage != null && this.currentPage.isPageLocked();
+	};
 	
 	/**
 	 * Abstraction for local storage access.
@@ -22300,6 +22305,11 @@
 		graph.isEnabled = function()
 		{
 			return graphIsEnabled.apply(this, arguments) && !ui.isLocked();
+		};
+
+		graph.isPageLockedForEdit = function()
+		{
+			return ui.isCurrentPageLocked();
 		};
 
 		// Shows link icons in main graph

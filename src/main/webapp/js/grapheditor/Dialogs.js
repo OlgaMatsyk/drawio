@@ -5644,7 +5644,7 @@ var LayersWindow = function(editorUi, x, y, w, h)
 
 				menu.addItem(mxResources.get('addLayer'), null, mxUtils.bind(this, function(evt)
 				{
-					if (graph.isEnabled())
+					if (graph.isEnabled() && !graph.isPageLockedForEdit())
 					{
 						selectLayers(false);
 						model.beginUpdate();

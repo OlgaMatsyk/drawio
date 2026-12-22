@@ -34434,6 +34434,43 @@ if (typeof mxVertexHandler !== 'undefined')
 		};
 		
 		/**
+		 * Returns true if the current page is locked, so edits are refused.
+		 */
+		Graph.prototype.isPageLockedForEdit = function()
+		{
+			return false;
+		};
+
+		var graphIsCellEditableOnPage = Graph.prototype.isCellEditable;
+		Graph.prototype.isCellEditable = function(cell)
+		{
+			return !this.isPageLockedForEdit() && graphIsCellEditableOnPage.apply(this, arguments);
+		};
+
+		var graphIsCellMovableOnPage = Graph.prototype.isCellMovable;
+		Graph.prototype.isCellMovable = function(cell)
+		{
+			return !this.isPageLockedForEdit() && graphIsCellMovableOnPage.apply(this, arguments);
+		};
+
+		var graphIsCellDeletableOnPage = Graph.prototype.isCellDeletable;
+		Graph.prototype.isCellDeletable = function(cell)
+		{
+			return !this.isPageLockedForEdit() && graphIsCellDeletableOnPage.apply(this, arguments);
+		};
+
+		var graphAddCellsOnPage = Graph.prototype.addCells;
+		Graph.prototype.addCells = function(cells, parent, index, source, target, absolute)
+		{
+			if (this.isPageLockedForEdit())
+			{
+				return [];
+			}
+
+			return graphAddCellsOnPage.apply(this, arguments);
+		};
+
+		/**
 		 * Overridden to check table cells and rows.
 		 */
 		var graphIsCellEditable = Graph.prototype.isCellEditable;
@@ -40185,7 +40222,7 @@ if (typeof mxVertexHandler !== 'undefined')
 
 		Graph.prototype.isCellResizable = function(cell)
 		{
-			if (this.isTransparentBounds(cell))
+			if (this.isPageLockedForEdit() || this.isTransparentBounds(cell))
 			{
 				return false;
 			}
