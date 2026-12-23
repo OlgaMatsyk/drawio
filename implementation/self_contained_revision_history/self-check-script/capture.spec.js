@@ -84,12 +84,9 @@ test('S7: restore from the revision dialog', async ({ page }) => {
 	await page.getByRole('button', { name: 'Restore', exact: true }).click();
 	await page.getByText('Are you sure?', { exact: true }).waitFor({ timeout: 20000 });
 	await page.locator('button:visible', { hasText: /^OK$/ }).last().click();
-	await page.waitForFunction(() => document.body.innerText.includes('Unknown error') || window.__ui.getCurrentFile().isModified(), null, { timeout: 20000 });
-	await page.waitForTimeout(800);
+	await page.waitForFunction(() => window.__ui.getCurrentFile().isModified() && window.__ui.editor.graph.getChildVertices(window.__ui.editor.graph.getDefaultParent()).some((c) => c.value === 'first'), null, { timeout: 20000 });
 	await page.evaluate(() => window.__ui.hideDialog());
-	await dismissLoadError(page);
-	await page.getByText('Revision History (2 saved)', { exact: true }).waitFor({ state: 'detached', timeout: 20000 });
-	await page.waitForTimeout(500);
+	await page.waitForTimeout(800);
 	await page.screenshot({ path: path.join(SHOTS, 'S7-02-after-restore-click.png') });
 });
 
@@ -101,30 +98,24 @@ test('S8: remove revision history from the File menu', async ({ page }) => {
 		const file = new LocalFile(ui, null, 'remove.drawio', false, handle, { lastModified: 1 }, true);
 		const save = () => new Promise((resolve, reject) => file.save(false, resolve, (e) => reject(new Error(String(e && e.error ? e.error.message : e)))));
 		ui.fileLoaded(file);
-		ui.setFileData('<mxfile><diagram id="d1" name="Page-1"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/></root></mxGraphModel></diagram></mxfile>');
-		graph.insertVertex(graph.getDefaultParent(), null, 'first', 0, 0, 80, 30);
+				graph.insertVertex(graph.getDefaultParent(), null, 'first', 0, 0, 80, 30);
 		await save();
 		graph.insertVertex(graph.getDefaultParent(), null, 'second', 0, 120, 80, 30);
 		await save();
 		file.addAllSavedStatus();
 	});
 	await page.waitForFunction(() => window.__ui.statusContainer.textContent.includes('Revision History (1)'));
-	await page.evaluate(() => {
-		const b = [...document.querySelectorAll('.geMenubar a.geItem')].find((e) => e.textContent === 'File');
-		['mousedown', 'mouseup', 'click'].forEach((t) => b.dispatchEvent(new MouseEvent(t, { bubbles: true })));
-	});
-	await page.getByText('Remove Revision History', { exact: false }).first().waitFor({ timeout: 20000 });
+	await page.keyboard.press('Escape');
 	await page.waitForTimeout(500);
-	await dismissLoadError(page);
-	await page.evaluate(() => {
-		const b = [...document.querySelectorAll('.geMenubar a.geItem')].find((e) => e.textContent === 'File');
-		['mousedown', 'mouseup', 'click'].forEach((t) => b.dispatchEvent(new MouseEvent(t, { bubbles: true })));
-	});
+	console.log('PROBE', await page.evaluate(() => { const f = window.__ui.getCurrentFile(); return JSON.stringify({ name: f && f.getTitle(), count: f && f.getRevisionCount(), supported: f && f.isRevisionHistorySupported(), cls: f && f.constructor.name }); }));
+	await page.locator('.geMenubar a.geItem', { hasText: /^File$/ }).click();
+	await page.getByText('Revision History...', { exact: true }).first().hover();
 	await page.getByText('Remove Revision History', { exact: false }).first().waitFor({ timeout: 20000 });
 	await page.waitForTimeout(500);
 	const popupShown = await page.getByText('Not a diagram file', { exact: true }).isVisible();
 	require('fs').writeFileSync(path.join(SHOTS, '..', 'output', 'S8-popup.txt'), popupShown ? 'An "Error loading file: Not a diagram file" popup is on screen over the File menu in the picture S8-01.\n' : 'No error popup on screen.\n');
 	await page.screenshot({ path: path.join(SHOTS, 'S8-01-file-menu.png') });
+	await page.keyboard.press('Escape');
 	await page.evaluate(() => window.__ui.actions.get('removeRevisionHistory').funct());
 	await page.locator('button:visible', { hasText: /^OK$/ }).last().waitFor({ timeout: 20000 });
 	await page.waitForTimeout(500);

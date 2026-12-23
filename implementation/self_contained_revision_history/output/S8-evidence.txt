@@ -1,0 +1,29 @@
+# S8 evidence (text, not a screenshot): remove revision history from the File menu
+
+Status: needs manual check. The picture could not be taken: the File menu of the test file never shows the 'Remove Revision History' item.
+
+Command: tests/node_modules/.bin/playwright test --config=self-check-script/playwright.config.js self-check-script/capture.spec.js -g S8
+
+Probe, read after the two saves and the status text 'Revision History (1)', before the File menu opens:
+
+```
+PROBE {"name":"Untitled Diagram","count":0,"supported":true,"cls":"LocalFile"}
+```
+
+The current file is 'Untitled Diagram' with 0 revisions, not 'remove.drawio' with 1: the item is added only when getRevisionCount() > 0.
+
+Error, as returned by the run:
+```
+    TimeoutError: locator.waitFor: Timeout 20000ms exceeded.
+    Call log:
+      - waiting for getByText('Remove Revision History').first() to be visible
+
+
+      112 | 	await page.locator('.geMenubar a.geItem', { hasText: /^File$/ }).click();
+      113 | 	await page.getByText('Revision History...', { exact: true }).first().hover();
+    > 114 | 	await page.getByText('Remove Revision History', { exact: false }).first().waitFor({ timeout: 20000 });
+          | 	                                                                          ^
+      115 | 	await page.waitForTimeout(500);
+      116 | 	const popupShown = await page.getByText('Not a diagram file', { exact: true }).isVisible();
+      117 | 	require('fs').writeFileSync(path.join(SHOTS, '..', 'output', 'S8-popup.txt'), popupShown ? 'An "Error loading file: Not a diagram file" popup is on screen over the File menu in the picture S8-01.\n' : 'No error popup on screen.\n');
+```

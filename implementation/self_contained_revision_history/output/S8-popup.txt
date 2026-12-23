@@ -1,1 +1,0 @@
-An "Error loading file: Not a diagram file" popup is on screen over the File menu in the picture S8-01.
