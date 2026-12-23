@@ -19,6 +19,7 @@ test('T10 (simple theme): a locked tab shows the icon and its menu offers Unlock
 	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[0]));
 
 	await expect(page.locator('.gePageTab img[alt="Locked"][title="Locked"]')).toHaveCount(1);
+	await expect(page.locator('.gePageTab', { hasText: 'Page-2' }).locator('img[alt="Locked"]')).toHaveAttribute('title', 'Locked');
 	await page.locator('.gePageTab', { hasText: 'Page-2' }).click({ button: 'right' });
 	await expect(page.getByText('Unlock page', { exact: true })).toBeVisible();
 	await expect(page.getByText('Lock page', { exact: true })).toHaveCount(0);
