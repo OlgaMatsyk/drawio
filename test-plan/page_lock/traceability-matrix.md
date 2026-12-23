@@ -13,16 +13,16 @@ Test cases pass: 5
 | - | NFR-004 | [TC-001](test-cases/TC-001.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/lock-page-from-tab.spec.js::T1: Lock page from the tab menu shows the lock icon and marks the file modified without a prompt |
 | AC-2 | FR-003 | [TC-002](test-cases/TC-002.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/lock-page-from-tab.spec.js::T2: Unlock page asks first; Cancel keeps the lock, confirming removes the icon |
 | AC-3 | FR-010 | [TC-003](test-cases/TC-003.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/refused-edits-locked-page.spec.js::T3: refused edits on a locked page; the same paths on the unlocked page 1 still work |
-| - | FR-005 | [TC-004](test-cases/TC-004.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | RISK-007 | [TC-004](test-cases/TC-004.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | FR-006 | [TC-005](test-cases/TC-005.md) | E2E/UI | Playwright (browser) | drawio |  |
-| AC-4 | - | [TC-006](test-cases/TC-006.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | EC-8 | [TC-006](test-cases/TC-006.md) | E2E/UI | Playwright (browser) | drawio |  |
+| - | FR-005 | [TC-004](test-cases/TC-004.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/refused-edits-locked-page.spec.js::On a locked page the text, style, data, link, tooltip, delete, cut, layer, cell-lock and replace paths are refused |
+| - | RISK-007 | [TC-004](test-cases/TC-004.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/refused-edits-locked-page.spec.js::On a locked page the text, style, data, link, tooltip, delete, cut, layer, cell-lock and replace paths are refused |
+| - | FR-006 | [TC-005](test-cases/TC-005.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/refused-edits-locked-page.spec.js::On a locked page the page settings background, grid, guides, size and scale do not change |
+| AC-4 | - | [TC-006](test-cases/TC-006.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-allowed.spec.js::on a locked page select all, zoom, copy and each export format still work and the locked page is exported |
+| - | EC-8 | [TC-006](test-cases/TC-006.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-allowed.spec.js::on a locked page select all, zoom, copy and each export format still work and the locked page is exported |
 | - | FR-008 | [TC-007](test-cases/TC-007.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page print, follow link, tooltip and Find without replace still work |
 | - | RISK-008 | [TC-007](test-cases/TC-007.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page print, follow link, tooltip and Find without replace still work |
 | AC-5 | FR-007 | [TC-008](test-cases/TC-008.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-tab-menu.spec.js::T5: a locked page tab menu disables Rename and Remove, keeps Move; Duplicate gives an unlocked copy |
-| AC-6 | FR-009 | [TC-009](test-cases/TC-009.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | RISK-002 | [TC-009](test-cases/TC-009.md) | E2E/UI | Playwright (browser) | drawio |  |
+| AC-6 | FR-009 | [TC-009](test-cases/TC-009.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/undo-locked-page.spec.js::Undo and redo on a locked page leave it unchanged and lock or unlock is not in the undo history |
+| - | RISK-002 | [TC-009](test-cases/TC-009.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/undo-locked-page.spec.js::Undo and redo on a locked page leave it unchanged and lock or unlock is not in the undo history |
 | AC-7 | FR-012 | [TC-010](test-cases/TC-010.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/lock-persisted.spec.js::T7: a lock is saved as locked="1" on its page and reopens locked |
 | AC-8 | FR-013 | [TC-011](test-cases/TC-011.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/lock-persisted.spec.js::T8: a file with no locked attribute is saved without one |
 | - | NFR-003 | [TC-011](test-cases/TC-011.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/lock-persisted.spec.js::T8: a file with no locked attribute is saved without one |
@@ -34,20 +34,20 @@ Test cases pass: 5
 | - | FR-004 | [TC-015](test-cases/TC-015.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-tab-themes.spec.js::T10 (simple theme): a locked tab shows the icon and its menu offers Unlock page |
 | - | FR-004 | [TC-016](test-cases/TC-016.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-tab-themes.spec.js::T10 (sketch theme): the footer page list shows the lock icon on the locked page |
 | - | RISK-003 | [TC-016](test-cases/TC-016.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-tab-themes.spec.js::T10 (sketch theme): the footer page list shows the lock icon on the locked page |
-| AC-11 | FR-015 | [TC-017](test-cases/TC-017.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | FR-016 | [TC-018](test-cases/TC-018.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | FR-018 | [TC-018](test-cases/TC-018.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | NFR-002 | [TC-019](test-cases/TC-019.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | EC-1 | [TC-020](test-cases/TC-020.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | EC-2 | [TC-021](test-cases/TC-021.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | EC-3 | [TC-022](test-cases/TC-022.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | EC-4 | [TC-023](test-cases/TC-023.md) | E2E/UI | Playwright (browser) | drawio |  |
+| AC-11 | FR-015 | [TC-017](test-cases/TC-017.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-delete-hint.spec.js::a second refused double-click on the same locked page shows no second hint |
+| - | FR-016 | [TC-018](test-cases/TC-018.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/lock-texts.spec.js::the page lock texts are English and none of them calls the lock secure or a permission |
+| - | FR-018 | [TC-018](test-cases/TC-018.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/lock-texts.spec.js::the page lock texts are English and none of them calls the lock secure or a permission |
+| - | NFR-002 | [TC-019](test-cases/TC-019.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/undo-locked-page.spec.js::Paste and undo on a locked page leave its XML unchanged, and page 1 still accepts an insert |
+| - | EC-1 | [TC-020](test-cases/TC-020.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-tab-menu.spec.js::With one locked page, Rename and Remove are disabled and a newly added page is editable |
+| - | EC-2 | [TC-021](test-cases/TC-021.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-tab-menu.spec.js::With all pages locked no page accepts an edit, and a page added afterwards is unlocked and editable |
+| - | EC-3 | [TC-022](test-cases/TC-022.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/lock-page-from-tab.spec.js::Locking a page other than the current one leaves the current page editable |
+| - | EC-4 | [TC-023](test-cases/TC-023.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/refused-edits-locked-page.spec.js::A page locked while its text editor is open on one of its shapes cancels the edit and keeps the text unchanged |
 | - | EC-5 | [TC-025](test-cases/TC-025.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/lock-reaches-other-client.spec.js::T13: a page lock change is sent as a locked attribute and applied by a second client |
 | - | RISK-001 | [TC-025](test-cases/TC-025.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/lock-reaches-other-client.spec.js::T13: a page lock change is sent as a locked attribute and applied by a second client |
-| - | REG-001 | [TC-026](test-cases/TC-026.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | FR-014 | [TC-026](test-cases/TC-026.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | REG-003 | [TC-027](test-cases/TC-027.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | REG-002 | [TC-028](test-cases/TC-028.md) | E2E/UI | Playwright (browser) | drawio |  |
+| - | REG-001 | [TC-026](test-cases/TC-026.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/whole-file-lock.spec.js::A whole-file lock still disables editing and page actions, and a page lock change does not alter the whole-file lock |
+| - | FR-014 | [TC-026](test-cases/TC-026.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/whole-file-lock.spec.js::A whole-file lock still disables editing and page actions, and a page lock change does not alter the whole-file lock |
+| - | REG-003 | [TC-027](test-cases/TC-027.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/lock-page-from-tab.spec.js::On an unlocked page the tab menu still renames, moves, duplicates and removes a page |
+| - | REG-002 | [TC-028](test-cases/TC-028.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/cell-lock.spec.js::On an unlocked page the cell-level lock action still locks a shape, and the shape keeps its locked style |
 | - | EC-9 | - | - | node:test (node --test) | drawio | drawio:test/unit/page-lock.test.js::any other locked value reads as unlocked and is kept on save |
 | - | TR-001 | - | - | node:test (node --test) | drawio | drawio:test/unit/page-lock.test.js::setPageLocked(true) writes locked="1" and setPageLocked(false) removes it |
 | - | TR-002 | - | - | node:test (node --test) | drawio | drawio:test/unit/page-lock.test.js::the page lock does not touch other attributes |
