@@ -62,3 +62,14 @@
 - Rework R2 → TC-011 precondition changed from SU-03 to SU-01 with one save
 - Rework R3 → TC-013 precondition changed from SU-04 to SU-01 with content over the limit; oldest-snapshot expectation removed
 - Question: Q-01: the specification says a save with history is "not noticeably slower" and gives no number; the case assumes more than 1 second longer is noticeable → the plan follows 1 second; cases: TC-022
+
+## Pass 7
+- Added: none
+- Changed: TC-013 (Title, Test action reuse with Existing test drawio:tests/integration/save-failures.spec.js::a replaced version over the size limit is not kept and the save still succeeds; preconditions, test data and steps written as that test does: the size limit is lowered to 10 characters for the second save; expected result about the dialog title removed; expected result "the file holds the new content" removed because the test does not assert it; Sources limit line removed; Test check added)
+- Withdrawn: none
+- Not covered: RISK-003 (the shared DrawioFile.js and EditorUi.js edits reach the desktop app, which has no test; checked by review of the diff, REG-002 Manual)
+- Not covered: RISK-004 (FR-029 limits the change to the web app while tests/ sits at the repository root; checked by review of the diff, AC-008 and FR-029 Manual)
+- Not covered: RISK-005 (the BA task names drawio-clean/src/main/webapp, the repository has src/main/webapp; decided in the specification as Q1, no test can show the path)
+- Not covered: REG-002 (Level Manual: no test runs the desktop app; checked by review of the diff)
+- R1 → TC-013 changed as the rework comment asks; no other case changed
+- Question: Q-01: the specification says a save with history is "not noticeably slower" and gives no number; the case assumes more than 1 second longer is noticeable → the plan follows 1 second; cases: TC-022

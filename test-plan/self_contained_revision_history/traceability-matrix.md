@@ -2,7 +2,7 @@
 
 Story: self_contained_revision_history (issue: https://github.com/OlgaMatsyk/drawio/issues/2, merge request: https://github.com/OlgaMatsyk/drawio/pull/3, specification: specs/001-self_contained_revision_history/spec.md)
 Spec at: 0a88ef49338c56acb28f6580354941802658f95b
-Test cases pass: 6
+Test cases pass: 7
 
 ## Matrix
 
@@ -33,7 +33,7 @@ Test cases pass: 6
 | AC-013 | FR-002 | [TC-013](test-cases/TC-013.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/save-failures.spec.js::a replaced version over the size limit is not kept and the save still succeeds |
 | AC-013 | FR-005 | [TC-013](test-cases/TC-013.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/save-failures.spec.js::a replaced version over the size limit is not kept and the save still succeeds |
 | AC-013 | FR-009 | [TC-013](test-cases/TC-013.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/save-failures.spec.js::a replaced version over the size limit is not kept and the save still succeeds |
-| - | FR-025 | [TC-013](test-cases/TC-013.md) | E2E/UI | Playwright Test (browser) | drawio |  |
+| - | FR-025 | [TC-013](test-cases/TC-013.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/save-failures.spec.js::a replaced version over the size limit is not kept and the save still succeeds |
 | AC-014 | FR-010 | [TC-014](test-cases/TC-014.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/save-failures.spec.js::a browser-storage file that refuses the history is stored again without it |
 | AC-015 | FR-027 | [TC-015](test-cases/TC-015.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/export-no-history.spec.js::an export of a file with history carries no revision and the stored file keeps it |
 | - | FR-030 | [TC-015](test-cases/TC-015.md) | E2E/UI | Playwright Test (browser) | drawio |  |

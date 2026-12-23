@@ -62,7 +62,7 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 ## Automation scope
 | Level | Automation | Tool | Repository | Tooling | P1 | P2 | P3 | Not runnable now | Reuse | Update | New |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| E2E | E2E/UI | Playwright Test (browser) | drawio | established (added by the story) | 10 | 10 | 1 | 0 | 1 | 0 | 20 |
+| E2E | E2E/UI | Playwright Test (browser) | drawio | established (added by the story) | 10 | 10 | 1 | 0 | 2 | 0 | 19 |
 | UI | E2E/UI | Playwright Test (browser) | drawio | established (added by the story) | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 - Tool source: E2E: tests/playwright.config.js, tests/integration/*.spec.js; UI: tests/integration/revision-list.spec.js (no DOM-rendering tool exists in the repository); API: none, drawio has the web user interface only (role front)
 ## Tooling to set up
@@ -130,7 +130,7 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 - [TC-010](test-cases/TC-010.md) the status bar link and the dialog title show the number of kept snapshots after each change (P1, positive, new)
 - [TC-011](test-cases/TC-011.md) the status text between All changes saved and the history link has a visible gap, and the link is hidden in other states (P2, edge, new)
 - [TC-012](test-cases/TC-012.md) the first save of a new diagram keeps no snapshot and the second save keeps one (P2, edge, new)
-- [TC-013](test-cases/TC-013.md) a replaced version over the limit is not kept as a snapshot, and the user is told that the revision history could not be saved (P2, edge, new)
+- [TC-013](test-cases/TC-013.md) a replaced version over the size limit is not kept and the save still succeeds (P2, edge, reuse: drawio:tests/integration/save-failures.spec.js::a replaced version over the size limit is not kept and the save still succeeds)
 - [TC-014](test-cases/TC-014.md) a browser-storage write that the storage refuses stores the diagram again without history and shows the message (P1, negative, reuse: drawio:tests/integration/save-failures.spec.js::a browser-storage file that refuses the history is stored again without it)
 - [TC-015](test-cases/TC-015.md) PNG, SVG, HTML, XML, Copy and Publish carry no revision element while the stored file keeps it (P1, regression, new)
 - [TC-016](test-cases/TC-016.md) a file with one unreadable snapshot of three opens with its diagram and lists the two readable snapshots (P2, negative, new)
