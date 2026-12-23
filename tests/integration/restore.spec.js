@@ -109,3 +109,76 @@ test('a restore of a browser-storage file loads the snapshot without saving it',
 	expect(result.restoredHasSecond).toBe(false);
 	expect(result.count).toBe(1);
 });
+
+test('a restore of a device file with a pending autosave loads the version without writing the file', async ({ page }) => {
+	await page.evaluate(async () => {
+		const ui = window.__ui;
+		const graph = ui.editor.graph;
+		const diagram = (label) => '<mxfile><diagram id="d1" name="Page-1"><mxGraphModel><root>' +
+			'<mxCell id="0"/><mxCell id="1" parent="0"/>' +
+			'<mxCell id="2" value="' + label + '" vertex="1" parent="1"><mxGeometry x="0" y="0" width="80" height="30" as="geometry"/></mxCell>' +
+			'</root></mxGraphModel></diagram></mxfile>';
+		const waitUntil = (cond) => new Promise((resolve) => {
+			const poll = () => (cond() ? resolve() : setTimeout(poll, 10));
+			poll();
+		});
+		let closed = 0;
+		window.__restoreWrites = 0;
+		const handle = {
+			createWritable: async () => {
+				window.__restoreWrites++;
+				return {
+					write: async () => {},
+					close: async () => { closed++; },
+					abort: async () => {}
+				};
+			},
+			getFile: async () => ({ lastModified: 1, name: 'restore-pending.drawio' })
+		};
+		ui.setFileData(diagram('first'));
+		const file = new LocalFile(ui, ui.getFileData(), 'restore-pending.drawio', false, handle, { lastModified: 1 }, true);
+		ui.fileLoaded(file);
+		ui.setFileData(diagram('second'));
+		const before = closed;
+		ui.actions.get('save').funct();
+		await waitUntil(() => closed > before);
+
+		file.autosaveDelay = 5000;
+		const cell = graph.getChildVertices(graph.getDefaultParent())[0];
+		graph.model.setValue(cell, 'third');
+		window.__restoreFile = file;
+		window.__changedAt = Date.now();
+		window.__restoreWritesBefore = window.__restoreWrites;
+		ui.actions.get('revisionHistory').funct();
+	});
+
+	await page.waitForSelector('h3:has-text("Revision History (1 saved)")');
+	const dialog = page.locator('div:has(> h3:has-text("Revision History (1 saved)"))');
+	await dialog.locator('tbody tr').nth(1).click();
+	await dialog.getByRole('button', { name: 'Restore', exact: true }).click();
+	await page.getByRole('button', { name: 'OK', exact: true }).click();
+
+	await page.waitForFunction(() => Date.now() > window.__changedAt + window.__restoreFile.autosaveDelay + 500);
+
+	const result = await page.evaluate(async () => {
+		const ui = window.__ui;
+		const revs = await new Promise((resolve) => window.__restoreFile.getRevisions((r) => resolve(r)));
+		const snapshotXml = await new Promise((resolve) => revs[0].getXml(resolve));
+		const cellsOf = (xml) => Array.from(mxUtils.parseXml(xml).getElementsByTagName('mxCell'))
+			.map((c) => [c.getAttribute('id'), c.getAttribute('value'), c.getAttribute('parent'), c.getAttribute('vertex')]);
+		return {
+			writes: window.__restoreWrites - window.__restoreWritesBefore,
+			labels: ui.editor.graph.getChildVertices(ui.editor.graph.getDefaultParent()).map((c) => c.value),
+			status: ui.statusContainer.textContent,
+			autosaveScheduled: window.__restoreFile.autosaveThread != null,
+			snapshotCells: cellsOf(snapshotXml),
+			currentCells: cellsOf(mxUtils.getXml(ui.editor.getGraphXml()))
+		};
+	});
+
+	expect(result.writes).toBe(0);
+	expect(result.labels).toEqual(['first']);
+	expect(result.status).toContain('Unsaved changes');
+	expect(result.autosaveScheduled).toBe(false);
+	expect(result.currentCells).toEqual(result.snapshotCells);
+});
