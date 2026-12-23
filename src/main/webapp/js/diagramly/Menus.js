@@ -858,6 +858,20 @@
 			}
 		}));
 		
+		editorUi.actions.addAction('removeRevisionHistory', function()
+		{
+			var file = editorUi.getCurrentFile();
+
+			if (file != null && file.getRevisionCount() > 0)
+			{
+				editorUi.confirm(mxResources.get('removeRevisionHistoryConfirm'), function()
+				{
+					file.revisionHistoryRemoved = true;
+					file.setModified(true);
+					file.addUnsavedStatus();
+				});
+			}
+		});
 		editorUi.actions.addAction('revisionHistory...', function()
 		{
 			if (!editorUi.isRevisionHistorySupported())
@@ -6658,6 +6672,10 @@
 				if (file != null && file.isRevisionHistorySupported())
 				{
 					editorUi.menus.addMenuItems(menu, ['revisionHistory'], parent);
+					if (file.getRevisionCount() > 0)
+					{
+						editorUi.menus.addMenuItems(menu, ['removeRevisionHistory'], parent);
+					}
 				}
 				
 				menu.addSeparator(parent);
@@ -6766,6 +6784,10 @@
 					if (file != null && file.isRevisionHistorySupported())
 					{
 						editorUi.menus.addMenuItems(menu, ['revisionHistory'], parent);
+						if (file.getRevisionCount() > 0)
+						{
+							editorUi.menus.addMenuItems(menu, ['removeRevisionHistory'], parent);
+						}
 					}
 				}
 			}
@@ -6803,6 +6825,10 @@
 			if (file != null && file.isRevisionHistorySupported())
 			{
 				editorUi.menus.addMenuItems(menu, ['-', 'revisionHistory'], parent);
+				if (file.getRevisionCount() > 0)
+				{
+					editorUi.menus.addMenuItems(menu, ['removeRevisionHistory'], parent);
+				}
 			}
 		})));
 
@@ -6829,6 +6855,10 @@
 				if (editorUi.isRevisionHistorySupported())
 				{
 					this.addMenuItems(menu, ['-', 'revisionHistory'], parent);
+					if (editorUi.getCurrentFile().getRevisionCount() > 0)
+					{
+						this.addMenuItems(menu, ['removeRevisionHistory'], parent);
+					}
 				}
 				
 				this.addMenuItems(menu, ['-', 'pageSetup', 'print', '-', 'rename'], parent);
@@ -6964,6 +6994,10 @@
 				if (file != null && file.isRevisionHistorySupported())
 				{
 					editorUi.menus.addMenuItems(menu, ['revisionHistory'], parent);
+					if (file.getRevisionCount() > 0)
+					{
+						editorUi.menus.addMenuItems(menu, ['removeRevisionHistory'], parent);
+					}
 				}
 
 				if (file != null && editorUi.fileNode != null && urlParams['embedInline'] != '1')
@@ -7090,6 +7124,10 @@
 				if (editorUi.isRevisionHistorySupported())
 				{
 					this.addMenuItems(menu, ['-', 'revisionHistory'], parent);
+					if (editorUi.getCurrentFile().getRevisionCount() > 0)
+					{
+						this.addMenuItems(menu, ['removeRevisionHistory'], parent);
+					}
 				}
 				
 				if (file != null && editorUi.fileNode != null && urlParams['embedInline'] != '1')

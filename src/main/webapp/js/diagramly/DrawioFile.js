@@ -199,6 +199,12 @@ DrawioFile.prototype.lastChanged = null;
 DrawioFile.prototype.opened = null;
 
 /**
+ * True when the stored version of the file is known: it was loaded from a
+ * device or browser storage, or saved before.
+ */
+DrawioFile.prototype.storedVersion = false;
+
+/**
  * Stores the modified state.
  */
 DrawioFile.prototype.modified = false;
@@ -2714,11 +2720,228 @@ DrawioFile.prototype.isOptimisticSync = function()
 };
 
 /**
+ * Maximum number of snapshots kept in a diagram file.
+ */
+DrawioFile.MAX_REVISIONS = 10;
+
+/**
+ * Maximum number of characters of compressed snapshots kept in a diagram file.
+ */
+DrawioFile.MAX_REVISION_CHARS = 2097152;
+
+/**
+ * Removes the snapshot elements from the given file data.
+ */
+DrawioFile.prototype.stripRevisionElements = function(data)
+{
+	return data.replace(/\s*<revision\b[^>]*>[^<]*<\/revision>/g, '');
+};
+
+/**
+ * Returns the readable snapshots of the given file data, oldest first, as
+ * {modified, element, xml}. A snapshot that cannot be decompressed or parsed
+ * is skipped.
+ */
+DrawioFile.prototype.getRevisionEntries = function(data)
+{
+	var entries = [];
+	var re = /<revision\b([^>]*)>([^<]*)<\/revision>/g;
+	var match = null;
+
+	while ((match = re.exec(data)) != null)
+	{
+		try
+		{
+			var xml = Graph.decompress(match[2]);
+			var doc = mxUtils.parseXml(xml);
+			var modified = /modified="([^"]*)"/.exec(match[1]);
+
+			if (doc.documentElement != null && doc.documentElement.nodeName == 'mxfile')
+			{
+				entries.push({modified: (modified != null) ? modified[1] : '',
+					element: match[0], xml: xml});
+			}
+		}
+		catch (e)
+		{
+			// Unreadable snapshot, skipped
+		}
+	}
+
+	return entries;
+};
+
+/**
+ * Returns a snapshot element that keeps the given previous file data, stamped
+ * with the given time. Snapshots carried by the previous data are not kept
+ * inside it.
+ */
+DrawioFile.prototype.createRevisionElement = function(previousData, modified)
+{
+	return '<revision modified="' + modified + '">' +
+		Graph.compress(this.stripRevisionElements(previousData)) + '</revision>';
+};
+
+/**
+ * Returns the given file data with the given snapshot elements in place of
+ * the stored ones, after the diagram pages. The pages are not changed.
+ */
+DrawioFile.prototype.setRevisionElements = function(data, elements)
+{
+	var xml = this.stripRevisionElements(data);
+
+	if (elements.length == 0)
+	{
+		return xml;
+	}
+
+	var end = xml.lastIndexOf('</mxfile>');
+	var head = xml.substring(0, end).replace(/\s+$/, '');
+
+	return head + elements.map(function(element)
+	{
+		return '\n' + element;
+	}).join('') + '\n' + xml.substring(end);
+};
+
+/**
+ * Returns the given data with a snapshot of the previous data appended to the
+ * snapshots that the previous data carries. The first save of a file whose
+ * stored version is not known yet keeps no snapshot.
+ */
+DrawioFile.prototype.addRevisionSnapshot = function(data, previousData)
+{
+	if (this.revisionHistoryRemoved)
+	{
+		return this.stripRevisionElements(data);
+	}
+
+	this.revisionNotSaved = false;
+
+	if (!this.storedVersion || previousData == null)
+	{
+		return data;
+	}
+
+	try
+	{
+		var entries = this.getRevisionEntries(previousData);
+		var element = this.createRevisionElement(previousData, new Date().toISOString());
+
+		if (element.length <= DrawioFile.MAX_REVISION_CHARS)
+		{
+			entries.push({element: element});
+		}
+		else
+		{
+			this.revisionNotSaved = true;
+		}
+
+		this.trimRevisionEntries(entries);
+		this.revisionCount = entries.length;
+
+		return this.setRevisionElements(data, entries.map(function(entry)
+		{
+			return entry.element;
+		}));
+	}
+	catch (e)
+	{
+		return data;
+	}
+};
+
+/**
+ * Tells the user that the save kept the diagram without a new snapshot.
+ */
+DrawioFile.prototype.showRevisionNotSaved = function()
+{
+	if (this.revisionNotSaved)
+	{
+		this.revisionNotSaved = false;
+		this.ui.editor.setStatus(mxUtils.htmlEntities(mxResources.get('revisionHistoryNotSaved')));
+	}
+};
+
+/**
+ * Clears the request to remove the revision history once a save has written
+ * the file without it.
+ */
+DrawioFile.prototype.finishRevisionHistoryRemoval = function()
+{
+	if (this.revisionHistoryRemoved)
+	{
+		this.revisionHistoryRemoved = false;
+		this.revisionCount = 0;
+	}
+};
+
+/**
+ * Drops the oldest snapshots, in place, until the count and size limits hold.
+ */
+DrawioFile.prototype.trimRevisionEntries = function(entries)
+{
+	var chars = 0;
+
+	for (var i = 0; i < entries.length; i++)
+	{
+		chars += entries[i].element.length;
+	}
+
+	while (entries.length > 0 && (entries.length > DrawioFile.MAX_REVISIONS ||
+		chars > DrawioFile.MAX_REVISION_CHARS))
+	{
+		chars -= entries.shift().element.length;
+	}
+
+	return entries;
+};
+
+/**
  * Hook for subclassers.
  */
 DrawioFile.prototype.isRevisionHistorySupported = function()
 {
 	return false;
+};
+
+/**
+ * Returns the number of snapshots kept in the file, or null when the file does not show a count.
+ */
+DrawioFile.prototype.getRevisionCount = function()
+{
+	if (!this.isRevisionHistorySupported() || (typeof DriveFile != 'undefined' && this instanceof DriveFile))
+	{
+		return null;
+	}
+
+	if (this.revisionCount == null)
+	{
+		this.revisionCount = this.getRevisionEntries((this.storedData != null) ?
+			this.storedData : this.getData()).length;
+	}
+
+	return this.revisionCount;
+};
+
+/**
+ * Loads a revision into the editor without writing the file. A pending autosave
+ * is cancelled, also the one the load itself schedules, so the stored file stays
+ * as it is until the next save.
+ */
+DrawioFile.prototype.restoreRevisionData = function(xml)
+{
+	if (this.storedData == null)
+	{
+		this.storedData = this.getData();
+	}
+
+	this.clearAutosave();
+	this.ui.replaceFileData(xml);
+	this.clearAutosave();
+	this.ageStart = null;
+	this.setModified(true);
+	this.addUnsavedStatus();
 };
 
 /**
@@ -3110,10 +3333,13 @@ DrawioFile.prototype.addAllSavedStatus = function(status)
 {
 	if (this.ui.statusContainer != null && this.ui.getCurrentFile() == this)
 	{
+		var count = (status == null) ? this.getRevisionCount() : null;
 		status = (status != null) ? status : mxUtils.htmlEntities(mxResources.get(this.allChangesSavedKey));
 		var rev = (this.isRevisionHistorySupported() && status != mxUtils.htmlEntities(
 			mxResources.get(this.savingStatusKey)) + '...') ? 'data-action="revisionHistory" ' : '';
-		this.ui.editor.setStatus('<div ' + rev + 'title="'+ status + '">' + status +
+		var link = (count != null) ? '\u00A0\u00B7\u00A0' + mxUtils.htmlEntities(
+			mxResources.get('revisionHistoryCount', [count])) : '';
+		this.ui.editor.setStatus('<div ' + rev + 'title="'+ status + '">' + status + link +
 			(this.isLocked() ? ' <img class="geToolbarButton geAdaptiveAsset" data-action="properties" ' +
 			'style="margin-left:4px;flex-shrink:0;" src="' + Editor.lockedImage + '"/>' : '') + '</div>');
 	}

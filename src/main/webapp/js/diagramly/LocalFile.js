@@ -156,6 +156,8 @@ LocalFile.prototype.getLatestVersion = function(success, error)
  */
 LocalFile.prototype.saveFile = function(title, revision, success, error, useCurrentData, unloading, overwrite)
 {
+	var previousData = (this.storedData != null) ? this.storedData : this.getData();
+
 	if (title != this.title)
 	{
 		this.fileHandle = null;
@@ -176,6 +178,11 @@ LocalFile.prototype.saveFile = function(title, revision, success, error, useCurr
 			var binary = Editor.useCanvasForExport && /(\.png)$/i.test(this.getTitle());
 			this.setShadowModified(false);
 			var savedData = this.getData();
+
+			if (!binary)
+			{
+				savedData = this.addRevisionSnapshot(savedData, previousData);
+			}
 
 			if (binary)
 			{
@@ -214,8 +221,11 @@ LocalFile.prototype.saveFile = function(title, revision, success, error, useCurr
 
 	var done = mxUtils.bind(this, function()
 	{
+		this.storedVersion = true;
+		this.finishRevisionHistoryRemoval();
 		this.setModified(this.getShadowModified());
 		this.contentChanged();
+		this.showRevisionNotSaved();
 
 		if (success != null)
 		{
@@ -282,6 +292,7 @@ LocalFile.prototype.saveFile = function(title, revision, success, error, useCurr
 											var lastDesc = this.desc;
 											this.savingFile = false;
 											this.desc = desc;
+											this.storedData = savedData;
 											this.fileSaved(savedData, lastDesc, done, errorWrapper);
 
 											// Deletes draft after saving
@@ -356,6 +367,41 @@ LocalFile.prototype.saveFile = function(title, revision, success, error, useCurr
 			done();
 		}), error);
 	}
+};
+
+/**
+ * Revision history of a device file is kept in the file itself, not on a server.
+ */
+LocalFile.prototype.isRevisionHistorySupported = function()
+{
+	return !EditorUi.isElectronApp && this.isEditable();
+};
+
+/**
+ * Lists the snapshots oldest first, followed by the current content when there is at least one snapshot.
+ */
+LocalFile.prototype.getRevisions = function(success, error)
+{
+	var data = (this.storedData != null) ? this.storedData : this.getData();
+	var revs = this.getRevisionEntries(data).map(function(entry)
+	{
+		return {modifiedDate: entry.modified, getXml: function(itemSuccess)
+		{
+			itemSuccess(entry.xml);
+		}};
+	});
+
+	if (revs.length > 0)
+	{
+		var current = this.stripRevisionElements(data);
+
+		revs.push({modifiedDate: this.getLastModifiedDate(), getXml: function(itemSuccess)
+		{
+			itemSuccess(current);
+		}});
+	}
+
+	success(revs, mxUtils.bind(this, this.restoreRevisionData));
 };
 
 /**

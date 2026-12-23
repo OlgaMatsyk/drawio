@@ -5067,6 +5067,12 @@
 				// Order is significant, current file needed for correct
 				// file format for initial save after starting realtime
 				this.openingFile = true;
+
+				if ((file instanceof LocalFile || file instanceof StorageFile) && file.getMode() != null)
+				{
+					file.storedVersion = true;
+				}
+
 				this.setCurrentFile(file);
 				file.addListener('descriptorChanged', this.descriptorChangedListener);
 				file.addListener('contentChanged', this.descriptorChangedListener);
@@ -41230,8 +41236,9 @@
 	{
 		var file = this.getCurrentFile();
 		
-		return file != null && file.constructor == DriveFile &&
-				file.isEditable();
+		return file != null && ((file.constructor == DriveFile && file.isEditable()) ||
+				((file.constructor == LocalFile || file.constructor == StorageFile) &&
+				file.isRevisionHistorySupported()));
 	};
 	
 	//===========Adding methods to find the service running draw.io and allowing calling draw.io remote services

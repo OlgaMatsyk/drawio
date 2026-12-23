@@ -160,6 +160,8 @@ StorageFile.prototype.getDescriptorEtag = function(desc)
  */
 StorageFile.prototype.save = function(revision, success, error)
 {
+	this.revisionBase = (this.storedData != null) ? this.storedData : this.getData();
+
 	DrawioFile.prototype.save.apply(this, [false, mxUtils.bind(this, function()
 	{
 		// The bytes were just updated: an edit made while the stored copy
@@ -412,13 +414,25 @@ StorageFile.prototype.writeFile = function(title, success, error)
 	try
 	{
 		var desc = this.getDescriptor();
-		var data = this.getData();
+		var plain = this.getData();
+		var data = plain;
+
+		if (this.revisionBase != null)
+		{
+			data = this.addRevisionSnapshot(plain, this.revisionBase);
+		}
+
+		var hasHistory = data != plain;
 
 		var saveDone = mxUtils.bind(this, function()
 		{
+			this.revisionBase = null;
+			this.storedVersion = true;
+			this.finishRevisionHistoryRemoval();
 			this.setModified(this.getShadowModified());
 			this.setDescriptor(this.getEtag(data));
 			this.contentChanged();
+			this.showRevisionNotSaved();
 
 			// Notifies other tabs to refresh the scratchpad
 			if (this.type == 'L' && this.title == '.scratchpad' &&
@@ -427,6 +441,7 @@ StorageFile.prototype.writeFile = function(title, success, error)
 				this.ui.scratchpadSaved();
 			}
 
+			this.storedData = data;
 			this.fileSaved(data, desc, success, error);
 		});
 		
@@ -445,6 +460,22 @@ StorageFile.prototype.writeFile = function(title, success, error)
 			data: data
 		}], saveDone, mxUtils.bind(this, function(e)
 		{
+			var fail = mxUtils.bind(this, function(err)
+			{
+				if (hasHistory)
+				{
+					// Stores the diagram again without its history: a save never fails because of history
+					this.revisionBase = null;
+					this.revisionCount = 0;
+					this.revisionNotSaved = true;
+					this.writeFile(title, success, error);
+				}
+				else if (error != null)
+				{
+					error(err);
+				}
+			});
+
 			if (this.ui.database == null) //fallback to localstorage
 			{
 				try
@@ -453,19 +484,16 @@ StorageFile.prototype.writeFile = function(title, success, error)
 				}
 				catch (e)
 				{
-					if (error != null)
-					{
-						error(e);
-					}
+					fail(e);
 				}
 			}
-			else if (error != null)
+			else
 			{
 				// Passes on the error so that the failed write is reported
 				// to the user. Transaction errors are events with no message
 				// and a null error is ignored by App.createFile
 				// [jgraph/drawio-dev#672]
-				error((e != null && e.message != null) ? e :
+				fail((e != null && e.message != null) ? e :
 					{message: mxResources.get('errorSavingFile')});
 			}
 		}), ['filesInfo', 'files']);
@@ -477,6 +505,41 @@ StorageFile.prototype.writeFile = function(title, success, error)
 			error(e);
 		}
 	}
+};
+
+/**
+ * Revision history of a browser-storage file is kept in the stored entry.
+ */
+StorageFile.prototype.isRevisionHistorySupported = function()
+{
+	return !EditorUi.isElectronApp && this.isEditable();
+};
+
+/**
+ * Lists the snapshots oldest first, followed by the current content when there is at least one snapshot.
+ */
+StorageFile.prototype.getRevisions = function(success, error)
+{
+	var data = (this.storedData != null) ? this.storedData : this.getData();
+	var revs = this.getRevisionEntries(data).map(function(entry)
+	{
+		return {modifiedDate: entry.modified, getXml: function(itemSuccess)
+		{
+			itemSuccess(entry.xml);
+		}};
+	});
+
+	if (revs.length > 0)
+	{
+		var current = this.stripRevisionElements(data);
+
+		revs.push({modifiedDate: this.getLastModifiedDate(), getXml: function(itemSuccess)
+		{
+			itemSuccess(current);
+		}});
+	}
+
+	success(revs, mxUtils.bind(this, this.restoreRevisionData));
 };
 
 /**
