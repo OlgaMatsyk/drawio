@@ -178,50 +178,50 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 ## Item scope
 | Item | Elements | Level | Repository | Runnable now | Existing test | Reason |
 |---|---|---|---|---|---|---|
-| AC-001 | E-001, E-002 | E2E | drawio | yes | drawio:tests/integration/device-save.spec.js::saving a device file keeps the replaced version as a snapshot | - |
-| AC-002 | E-001, E-003 | E2E | drawio | yes | drawio:tests/integration/storage-save.spec.js::saving a browser-storage file keeps the replaced version in the stored entry | - |
-| AC-003 | E-002, E-003, E-005 | E2E | drawio | yes | drawio:tests/integration/revision-list.spec.js::a device file lists its snapshot and then the current content | - |
+| AC-001 | E-001, E-002 | E2E | drawio | yes | - | - |
+| AC-002 | E-001, E-003 | E2E | drawio | yes | - | - |
+| AC-003 | E-002, E-003, E-005 | E2E | drawio | yes | - | - |
 | AC-004 | E-005 | UI | drawio | yes | - | no test selects and previews a row |
-| AC-005 | E-002, E-003, E-005 | E2E | drawio | yes | drawio:tests/integration/restore.spec.js::a restore of a device file loads the snapshot without writing the file | - |
+| AC-005 | E-002, E-003, E-005 | E2E | drawio | yes | - | - |
 | AC-006 | E-001, E-002, E-003, E-005 | E2E | drawio | yes | - | the 12-save sequence is not tested end to end |
-| AC-007 | E-006, E-002, E-003 | E2E | drawio | yes | drawio:tests/integration/remove-history.spec.js::removing the revision history of a device file takes effect on the next save | - |
+| AC-007 | E-006, E-002, E-003 | E2E | drawio | yes | - | - |
 | AC-008 | E-009, E-005 | Manual | drawio | yes | - | a diff check on the change set, not an application behaviour; checked by review of the diff |
 | AC-009 | E-002, E-003, E-004 | E2E | drawio | yes | - | - |
-| AC-010 | E-005, E-004, E-001 | E2E | drawio | yes | drawio:tests/integration/revision-count.spec.js::a device file shows its snapshot count in the status bar and the dialog title | - |
+| AC-010 | E-005, E-004, E-001 | E2E | drawio | yes | - | - |
 | AC-011 | E-007, E-004, E-001 | E2E | drawio | yes | - | - |
-| AC-012 | E-004, E-002, E-003 | E2E | drawio | yes | drawio:tests/integration/load-stored.spec.js::a new file that was never loaded keeps no snapshot on its first save | - |
-| AC-013 | E-001, E-002, E-003, E-007 | E2E | drawio | yes | drawio:tests/integration/save-failures.spec.js::a replaced version over the size limit is not kept and the save still succeeds | - |
+| AC-012 | E-004, E-002, E-003 | E2E | drawio | yes | - | - |
+| AC-013 | E-001, E-002, E-003, E-007 | E2E | drawio | yes | - | - |
 | AC-014 | E-003, E-007 | E2E | drawio | yes | drawio:tests/integration/save-failures.spec.js::a browser-storage file that refuses the history is stored again without it | - |
-| AC-015 | E-004 | E2E | drawio | yes | drawio:tests/integration/export-no-history.spec.js::an export of a file with history carries no revision and the stored file keeps it | - |
+| AC-015 | E-004 | E2E | drawio | yes | - | - |
 | AC-016 | E-001, E-002, E-003 | E2E | drawio | yes | - | - |
-| AC-017 | E-002, E-003, E-005 | E2E | drawio | yes | drawio:tests/integration/restore.spec.js::a restore of a device file loads the snapshot without writing the file | - |
-| FR-001 | E-002, E-003 | E2E | drawio | yes | drawio:tests/integration/device-save.spec.js::saving a device file keeps the replaced version as a snapshot | - |
+| AC-017 | E-002, E-003, E-005 | E2E | drawio | yes | - | - |
+| FR-001 | E-002, E-003 | E2E | drawio | yes | - | - |
 | FR-002 | E-001 | Covered elsewhere | drawio | yes | drawio:tests/unit/revisions.test.js::trimming keeps at most the newest ten snapshots | at most 10 snapshots: tests/unit/revisions.test.js:72; oldest removed: tests/unit/revisions.test.js:73 |
 | FR-003 | E-001 | Covered elsewhere | drawio | yes | drawio:tests/unit/revisions.test.js::a snapshot holds the whole previous file without its own snapshots | ISO-8601 replaced time: tests/unit/revisions.test.js:42 |
-| FR-004 | E-001, E-002, E-003 | E2E | drawio | yes | drawio:tests/integration/device-save.spec.js::saving a device file keeps the replaced version as a snapshot | - |
+| FR-004 | E-001, E-002, E-003 | E2E | drawio | yes | - | - |
 | FR-005 | E-001 | Covered elsewhere | drawio | yes | drawio:tests/unit/revisions.test.js::trimming drops the oldest snapshots until the size limit holds | oldest dropped until the history fits 2 MB: tests/unit/revisions.test.js:86 |
-| FR-006 | E-002, E-003 | E2E | drawio | yes | drawio:tests/integration/device-save.spec.js::saving a device file keeps the replaced version as a snapshot | - |
+| FR-006 | E-002, E-003 | E2E | drawio | yes | - | - |
 | FR-007 | E-002, E-003 | E2E | drawio | yes | - | the retry after a conflict has no test (implementation.md Differences) |
-| FR-008 | E-004 | E2E | drawio | yes | drawio:tests/integration/load-stored.spec.js::a device file opened in the editor keeps its replaced version on the first save | - |
-| FR-009 | E-001, E-002, E-003 | E2E | drawio | yes | drawio:tests/integration/save-failures.spec.js::a replaced version over the size limit is not kept and the save still succeeds | - |
+| FR-008 | E-004 | E2E | drawio | yes | - | - |
+| FR-009 | E-001, E-002, E-003 | E2E | drawio | yes | - | - |
 | FR-010 | E-003 | E2E | drawio | yes | drawio:tests/integration/save-failures.spec.js::a browser-storage file that refuses the history is stored again without it | - |
 | FR-011 | E-001 | E2E | drawio | yes | - | - |
 | FR-012 | E-001 | E2E | drawio | yes | - | - |
-| FR-013 | E-004, E-006 | E2E | drawio | yes | drawio:tests/integration/revision-list.spec.js::a device file lists its snapshot and then the current content | - |
-| FR-014 | E-002, E-003 | E2E | drawio | yes | drawio:tests/integration/revision-list.spec.js::a device file lists its snapshot and then the current content | - |
+| FR-013 | E-004, E-006 | E2E | drawio | yes | - | - |
+| FR-014 | E-002, E-003 | E2E | drawio | yes | - | - |
 | FR-015 | E-005 | UI | drawio | yes | - | no test selects and previews a row |
-| FR-016 | E-002, E-003, E-005 | E2E | drawio | yes | drawio:tests/integration/restore.spec.js::a restore of a device file loads the snapshot without writing the file | - |
-| FR-017 | E-002, E-003 | E2E | drawio | yes | drawio:tests/integration/restore.spec.js::a restore of a device file loads the snapshot without writing the file | - |
-| FR-018 | E-006 | E2E | drawio | yes | drawio:tests/integration/remove-history.spec.js::removing the revision history of a device file takes effect on the next save | - |
-| FR-019 | E-006 | E2E | drawio | yes | drawio:tests/integration/remove-history.spec.js::removing the revision history of a device file takes effect on the next save | - |
-| FR-020 | E-002, E-003 | E2E | drawio | yes | drawio:tests/integration/remove-history.spec.js::removing the revision history of a device file takes effect on the next save | - |
-| FR-021 | E-005, E-001 | E2E | drawio | yes | drawio:tests/integration/revision-count.spec.js::a device file shows its snapshot count in the status bar and the dialog title | - |
-| FR-022 | E-001 | E2E | drawio | yes | drawio:tests/integration/revision-count.spec.js::a device file shows its snapshot count in the status bar and the dialog title | - |
+| FR-016 | E-002, E-003, E-005 | E2E | drawio | yes | - | - |
+| FR-017 | E-002, E-003 | E2E | drawio | yes | - | - |
+| FR-018 | E-006 | E2E | drawio | yes | - | - |
+| FR-019 | E-006 | E2E | drawio | yes | - | - |
+| FR-020 | E-002, E-003 | E2E | drawio | yes | - | - |
+| FR-021 | E-005, E-001 | E2E | drawio | yes | - | - |
+| FR-022 | E-001 | E2E | drawio | yes | - | - |
 | FR-023 | E-001 | E2E | drawio | yes | - | - |
 | FR-024 | E-001 | E2E | drawio | yes | - | - |
-| FR-025 | E-007 | E2E | drawio | yes | drawio:tests/integration/save-failures.spec.js::a replaced version over the size limit is not kept and the save still succeeds | - |
+| FR-025 | E-007 | E2E | drawio | yes | - | - |
 | FR-026 | E-009 | Manual | drawio | yes | - | a diff check (AC-008); no test runs against the cloud or desktop code |
-| FR-027 | E-004 | E2E | drawio | yes | drawio:tests/integration/export-no-history.spec.js::an export of a file with history carries no revision and the stored file keeps it | - |
+| FR-027 | E-004 | E2E | drawio | yes | - | - |
 | FR-028 | E-002, E-003 | E2E | drawio | yes | - | - |
 | FR-029 | E-001, E-002, E-003, E-004, E-005, E-006, E-007 | Manual | drawio | yes | - | a diff check (AC-008) |
 | FR-030 | E-001, E-002, E-003 | E2E | drawio | yes | - | - |
@@ -230,7 +230,7 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 | NFR-003 | E-002, E-003 | E2E | drawio | yes | - | - |
 | EC-3 | E-001, E-002 | E2E | drawio | yes | - | - |
 | EC-4 | E-001 | Covered elsewhere | drawio | yes | drawio:tests/unit/revisions.test.js::trimming keeps at most the newest ten snapshots | oldest removed: tests/unit/revisions.test.js:73; newest kept: tests/unit/revisions.test.js:74 |
-| TR-001 | E-001 | E2E | drawio | yes | drawio:tests/integration/device-save.spec.js::saving a device file keeps the replaced version as a snapshot | - |
+| TR-001 | E-001 | E2E | drawio | yes | - | - |
 | TR-002 | E-001 | Covered elsewhere | drawio | yes | drawio:tests/unit/revisions.test.js::limits are defined once | 10 snapshots: tests/unit/revisions.test.js:16; 2,097,152 characters: tests/unit/revisions.test.js:17 |
 ## Regression targets
 | ID | Element | Behaviour to keep | Level | Existing test | Reason | Source |
@@ -259,4 +259,4 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 - quickstart T18 was not run by the self-check (implementation review note) (implementation/self_contained_revision_history/implementation-review.md)
 - merge request #3 is a draft; no test-plan folder existed on the story branch before this analysis (https://github.com/OlgaMatsyk/drawio/pull/3)
 ## Counts
-Acceptance criteria: 17. Requirements: 43. Items by Level: E2E 44, UI 2, API 0, Unit level 0, Manual 3, Covered elsewhere 5, Blocked 0. Items with an existing test: 34.
+Acceptance criteria: 17. Requirements: 43. Items by Level: E2E 44, UI 2, API 0, Unit level 0, Manual 3, Covered elsewhere 5, Blocked 0. Items with an existing test: 7.
