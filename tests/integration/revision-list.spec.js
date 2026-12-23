@@ -149,3 +149,59 @@ test('a device file saved twice lists the current content first and then the sna
 		await expect(dialog.getByText(expectedRowLabels[i], { exact: true })).toHaveCount(1);
 	}
 });
+
+test('selecting a version in the Revision History dialog previews it without changing the file', async ({ page }) => {
+	await page.evaluate(async () => {
+		const ui = window.__ui;
+		const diagram = (label) => '<mxfile><diagram id="d1" name="Page-1"><mxGraphModel><root>' +
+			'<mxCell id="0"/><mxCell id="1" parent="0"/>' +
+			'<mxCell id="2" value="' + label + '" vertex="1" parent="1"><mxGeometry x="0" y="0" width="80" height="30" as="geometry"/></mxCell>' +
+			'</root></mxGraphModel></diagram></mxfile>';
+		const waitUntil = (cond) => new Promise((resolve) => {
+			const poll = () => (cond() ? resolve() : setTimeout(poll, 10));
+			poll();
+		});
+		let closed = 0;
+		window.__previewWrites = 0;
+		const handle = {
+			createWritable: async () => {
+				window.__previewWrites++;
+				return {
+					write: async () => {},
+					close: async () => { closed++; },
+					abort: async () => {}
+				};
+			},
+			getFile: async () => ({ lastModified: 1, name: 'preview.drawio' })
+		};
+		ui.setFileData(diagram('first'));
+		const file = new LocalFile(ui, ui.getFileData(), 'preview.drawio', false, handle, { lastModified: 1 }, true);
+		ui.fileLoaded(file);
+		const saveThrough = async (label) => {
+			ui.setFileData(diagram(label));
+			const before = closed;
+			ui.actions.get('save').funct();
+			await waitUntil(() => closed > before);
+		};
+		await saveThrough('second');
+		await saveThrough('third');
+
+		ui.actions.get('revisionHistory').funct();
+	});
+	const writesBefore = await page.evaluate(() => window.__previewWrites);
+
+	await page.waitForSelector('h3:has-text("Revision History (2 saved)")');
+	const dialog = page.locator('div:has(> h3:has-text("Revision History (2 saved)"))');
+	const rows = dialog.locator('tbody tr');
+
+	await rows.nth(2).click();
+	const preview = dialog.locator('div[style*="left: 240px"]');
+	await expect(preview.getByText('first', { exact: true })).toHaveCount(1);
+
+	const after = await page.evaluate(() => ({
+		status: window.__ui.statusContainer.textContent,
+		writes: window.__previewWrites
+	}));
+	expect(after.status).not.toContain('Saving');
+	expect(after.writes).toBe(writesBefore);
+});
