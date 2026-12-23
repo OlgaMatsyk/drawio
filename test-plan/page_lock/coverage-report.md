@@ -2,7 +2,7 @@
 
 Story: page_lock
 Spec at: d181f9114e019438088d986e402edd28eed597d7
-Test cases pass: 1
+Test cases pass: 2
 
 ## Coverage
 
@@ -21,7 +21,7 @@ Test cases pass: 1
 | Level | P1 | P2 | P3 | Total | Not runnable now | Reuse | Update | New |
 |---|---|---|---|---|---|---|---|---|
 | E2E | 2 | 2 | 0 | 4 | 0 | 2 | 2 | 0 |
-| UI | 9 | 12 | 2 | 23 | 0 | 7 | 5 | 11 |
+| UI | 9 | 12 | 2 | 23 | 0 | 6 | 6 | 11 |
 
 ## Checks
 
@@ -37,8 +37,8 @@ Existing tests not found: 0
 Existing tests not in the form repository:path::title: 0
 Sources problems: 0
 Sources notes: 2
-- TC-002: "Cancel" is not in the files given
 - TC-008: "Remove Page" is not in the files given
+- TC-008: "Rename Page" is not in the files given
 Test check fixed: 0
 Test check notes: 0
 ID changes: 0

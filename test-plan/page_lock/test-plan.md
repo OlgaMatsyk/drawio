@@ -2,7 +2,7 @@ Status: draft
 Story: page_lock
 Spec format: spec-kit
 Spec at: d181f9114e019438088d986e402edd28eed597d7
-Test cases pass: 1
+Test cases pass: 2
 Implementation status: Status: ready (implementation/page_lock/status.md, pass 5)
 
 ## Story
@@ -70,7 +70,7 @@ Implementation status: Status: ready (implementation/page_lock/status.md, pass 5
 | Level | Automation | Tool | Repository | Tooling | P1 | P2 | P3 | Not runnable now | Reuse | Update | New |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | E2E | E2E/UI | Playwright (browser) | drawio | established (added by the story) | 2 | 2 | 0 | 0 | 2 | 2 | 0 |
-| UI | E2E/UI | Playwright (browser) | drawio | established (added by the story) | 9 | 12 | 2 | 0 | 7 | 5 | 11 |
+| UI | E2E/UI | Playwright (browser) | drawio | established (added by the story) | 9 | 12 | 2 | 0 | 6 | 6 | 11 |
 - Tool source: UI and E2E: test/playwright.config.js. Unit level (not in this table): default node:test, because origin/dev has no test runner and node --test ships with Node 20.
 
 ## Tooling to set up
@@ -158,7 +158,7 @@ Implementation status: Status: ready (implementation/page_lock/status.md, pass 5
 - [TC-004](test-cases/TC-004.md) On a locked page the other editing paths are refused: text, style, Edit Data, Edit Link, Edit Tooltip, delete, cut, layers, cell lock and replace (P2, negative, new)
 - [TC-005](test-cases/TC-005.md) On a locked page the page settings (background, grid, guides, view, size, scale) do not change (P2, negative, new)
 - [TC-006](test-cases/TC-006.md) On a locked page selection, zoom, copy and export still work and the locked page's shapes are exported (P1, positive, update: drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page selection, zoom, copy and export still work and the locked rectangle is exported)
-- [TC-007](test-cases/TC-007.md) On a locked page print, follow a link, show its tooltip, switch page and use Find without replace still work (P2, positive, reuse: drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page print, follow link, tooltip and Find without replace still work)
+- [TC-007](test-cases/TC-007.md) On a locked page print, follow a link, show its tooltip, switch page and use Find without replace still work (P2, positive, update: drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page print, follow link, tooltip and Find without replace still work)
 - [TC-008](test-cases/TC-008.md) The tab menu of a locked page disables Rename and Remove, keeps Move, and Duplicate makes an unlocked copy (P1, positive, reuse: drawio:test/e2e/locked-page-tab-menu.spec.js::T5: a locked page tab menu disables Rename and Remove, keeps Move; Duplicate gives an unlocked copy)
 - [TC-009](test-cases/TC-009.md) Undo and redo on a locked page leave it unchanged; undo on an unlocked page still works; lock and unlock are not in the undo history (P1, positive, update: drawio:test/e2e/undo-locked-page.spec.js::T6: undo on a locked page does nothing and undo on an unlocked page works)
 - [TC-013](test-cases/TC-013.md) On a read-only diagram the tab menu of a locked page offers neither Lock page nor Unlock page, and the lock icon is still shown (P1, negative, reuse: drawio:test/e2e/locked-tab-themes.spec.js::T10 (read-only): a locked tab shows the icon and its menu offers neither Lock nor Unlock page)

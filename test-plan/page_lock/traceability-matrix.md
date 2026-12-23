@@ -2,7 +2,7 @@
 
 Story: page_lock (issue: https://github.com/OlgaMatsyk/drawio/issues/4, merge request: https://github.com/OlgaMatsyk/drawio/pull/5, specification: specs/001-page_lock/spec.md)
 Spec at: d181f9114e019438088d986e402edd28eed597d7
-Test cases pass: 1
+Test cases pass: 2
 
 ## Matrix
 
@@ -18,8 +18,8 @@ Test cases pass: 1
 | - | FR-006 | [TC-005](test-cases/TC-005.md) | E2E/UI | Playwright (browser) | drawio |  |
 | AC-4 | FR-008 | [TC-006](test-cases/TC-006.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page selection, zoom, copy and export still work and the locked rectangle is exported |
 | - | EC-8 | [TC-006](test-cases/TC-006.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page selection, zoom, copy and export still work and the locked rectangle is exported |
-| - | FR-008 | [TC-007](test-cases/TC-007.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page print, follow link, tooltip and Find without replace still work |
-| - | RISK-008 | [TC-007](test-cases/TC-007.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page print, follow link, tooltip and Find without replace still work |
+| - | FR-008 | [TC-007](test-cases/TC-007.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page selection, zoom, copy and export still work and the locked rectangle is exported |
+| - | RISK-008 | [TC-007](test-cases/TC-007.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page selection, zoom, copy and export still work and the locked rectangle is exported |
 | AC-5 | FR-007 | [TC-008](test-cases/TC-008.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-tab-menu.spec.js::T5: a locked page tab menu disables Rename and Remove, keeps Move; Duplicate gives an unlocked copy |
 | AC-6 | FR-009 | [TC-009](test-cases/TC-009.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/undo-locked-page.spec.js::T6: undo on a locked page does nothing and undo on an unlocked page works |
 | - | RISK-002 | [TC-009](test-cases/TC-009.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/undo-locked-page.spec.js::T6: undo on a locked page does nothing and undo on an unlocked page works |
