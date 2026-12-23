@@ -113,3 +113,84 @@ test('a browser-storage file that refuses the history is stored again without it
 	expect(result.count).toBe(0);
 	expect(result.message).toContain('could not be saved');
 });
+
+test('a save retried after a conflict adds no second snapshot', async ({ page }) => {
+	const result = await page.evaluate(async () => {
+		const ui = window.__ui;
+		const diagram = (label) => '<mxfile><diagram id="d1" name="Page-1"><mxGraphModel><root>' +
+			'<mxCell id="0"/><mxCell id="1" parent="0"/>' +
+			'<mxCell id="2" value="' + label + '" vertex="1" parent="1"><mxGeometry x="0" y="0" width="80" height="30" as="geometry"/></mxCell>' +
+			'</root></mxGraphModel></diagram></mxfile>';
+		const title = 'retry-conflict-' + Date.now() + '.drawio';
+		const callback = (fn) => new Promise((resolve, reject) => fn(resolve, (e) =>
+			reject(new Error(String(e && e.message ? e.message : e)))));
+		const stored = () => new Promise((resolve, reject) => StorageFile.getFileContent(ui, title, resolve, reject));
+		const labelOf = (data) => (data.match(/value="([^"]*)"/) || [])[1];
+		const pagesOf = (xml) => xml.replace(/\s*<revision\b[^>]*>[^<]*<\/revision>/g, '');
+		const waitForPages = async (label) => {
+			for (let i = 0; i < 300; i++) {
+				if (labelOf(pagesOf(await stored())) === label) return;
+				await new Promise((resolve) => setTimeout(resolve, 50));
+			}
+			throw new Error('stored entry never showed label ' + label);
+		};
+		const saveThrough = async (label) => {
+			ui.setFileData(diagram(label));
+			ui.actions.get('save').funct();
+			await waitForPages(label);
+		};
+
+		ui.setFileData(diagram('first'));
+		const file = new StorageFile(ui, null, title);
+		file.updateFileData();
+		await callback((ok, fail) => StorageFile.doInsertFile(file, ok, fail));
+		ui.fileLoaded(file);
+		await saveThrough('second');
+		await saveThrough('third');
+
+		const getLatest = StorageFile.prototype.getLatestVersion;
+		let conflicted = false;
+		StorageFile.prototype.getLatestVersion = function(success, error)
+		{
+			if (conflicted)
+			{
+				return getLatest.apply(this, arguments);
+			}
+			conflicted = true;
+			return getLatest.call(this, (latest) =>
+			{
+				const other = Object.create(latest);
+				other.getDescriptor = () => 'conflict-' + Date.now();
+				success(other);
+			}, error);
+		};
+		try
+		{
+			await saveThrough('fourth');
+		}
+		finally
+		{
+			StorageFile.prototype.getLatestVersion = getLatest;
+		}
+
+		const xml = await stored();
+		const revisions = [];
+		const re = /<revision modified="([^"]*)">([^<]*)<\/revision>/g;
+		let m;
+		while ((m = re.exec(xml)) != null) {
+			revisions.push(Graph.decompress(m[2]));
+		}
+
+		return {
+			conflicted: conflicted,
+			revisionCount: revisions.length,
+			lastRevisionLabel: revisions.length > 0 ? labelOf(revisions[revisions.length - 1]) : null,
+			pagesLabel: labelOf(pagesOf(xml))
+		};
+	});
+
+	expect(result.conflicted).toBe(true);
+	expect(result.revisionCount).toBe(3);
+	expect(result.lastRevisionLabel).toBe('third');
+	expect(result.pagesLabel).toBe('fourth');
+});
