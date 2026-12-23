@@ -379,6 +379,12 @@ Actions.prototype.init = function()
 	{
 		// Cancels interactive operations
 		graph.escape();
+
+		if (graph.isPageLockedForEdit() && !graph.isSelectionEmpty())
+		{
+			graph.showLockedPageHint();
+		}
+
 		var select = graph.deleteCells(graph.getDeletableCells(graph.getSelectionCells()), includeEdges);
 		
 		if (select != null)
@@ -744,6 +750,17 @@ Actions.prototype.init = function()
 			}
 		}
 	});
+	var actions = this;
+	var isEditableGraphEnabled = function()
+	{
+		return isGraphEnabled.apply(this, arguments) && !graph.isPageLockedForEdit();
+	};
+	['toFront', 'toBack', 'bringForward', 'sendBackward', 'alignCellsLeft', 'alignCellsCenter',
+		'alignCellsRight', 'alignCellsTop', 'alignCellsMiddle', 'alignCellsBottom',
+		'distributeHorizontal', 'distributeVertical', 'group', 'ungroup', 'removeFromGroup'].forEach(function(name)
+	{
+		actions.get(name).isEnabled = isEditableGraphEnabled;
+	});
 	// Adds action
 	this.addAction('edit', function()
 	{
@@ -893,7 +910,7 @@ Actions.prototype.init = function()
 			graph.clearSelection();
 			ui.actions.get('image').funct();
 		}
-	})).isEnabled = isGraphEnabled;
+	})).isEnabled = isEditableGraphEnabled;
 	this.addAction('editImage...', function()
 	{
 		ui.actions.get('image').funct();
@@ -953,7 +970,7 @@ Actions.prototype.init = function()
 				}
 			}, true);
 		}
-	}, null, null, 'L')).isEnabled = isGraphEnabled;
+	}, null, null, 'L')).isEnabled = isEditableGraphEnabled;
 	this.addAction('link...', mxUtils.bind(this, function()
 	{
 		if (graph.isEnabled())
@@ -1200,6 +1217,10 @@ Actions.prototype.init = function()
 		
 		ui.showDialog(dlg.container, 375, 80, true, true);
 		dlg.init();
+	});
+	['rotation', 'autosize', 'turn'].forEach(function(name)
+	{
+		actions.get(name).isEnabled = isEditableGraphEnabled;
 	});
 	// View actions
 	this.addAction('resetView', function()

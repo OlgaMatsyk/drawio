@@ -1298,6 +1298,11 @@
 
 		return file != null && file.isLocked()
 	};
+
+	EditorUi.prototype.isCurrentPageLocked = function()
+	{
+		return this.currentPage != null && this.currentPage.isPageLocked();
+	};
 	
 	/**
 	 * Abstraction for local storage access.
@@ -22160,6 +22165,12 @@
 
 	EditorUi.prototype.undo = function()
 	{
+		if (this.isCurrentPageLocked())
+		{
+			this.editor.graph.showLockedPageHint();
+			return;
+		}
+
 		repairPointQueue = [];
 		repairParentQueue = [];
 		repairRestoreQueue = [];
@@ -22175,6 +22186,12 @@
 
 	EditorUi.prototype.redo = function()
 	{
+		if (this.isCurrentPageLocked())
+		{
+			this.editor.graph.showLockedPageHint();
+			return;
+		}
+
 		repairPointQueue = [];
 		repairParentQueue = [];
 		repairRestoreQueue = [];
@@ -22301,6 +22318,13 @@
 		{
 			return graphIsEnabled.apply(this, arguments) && !ui.isLocked();
 		};
+
+		graph.isPageLockedForEdit = function()
+		{
+			return ui.isCurrentPageLocked();
+		};
+
+		graph.editorUi = ui;
 
 		// Shows link icons in main graph
 		graph.showLinkIcons = Editor.showLinkIcons || urlParams['link-icons'] == '1';
@@ -39272,8 +39296,9 @@
 		var editable = (urlParams['embed'] == '1' &&
 			this.editor.graph.isEnabled()) ||
 			(file != null && file.isEditable());
-		this.actions.get('undo').setEnabled(this.canUndo() && editable);
-		this.actions.get('redo').setEnabled(this.canRedo() && editable);
+		var pageEditable = editable && !this.isCurrentPageLocked();
+		this.actions.get('undo').setEnabled(this.canUndo() && pageEditable);
+		this.actions.get('redo').setEnabled(this.canRedo() && pageEditable);
 		this.actions.get('autosave').setEnabled(file != null && file.isEditable() && file.isAutosaveOptional());
 		this.actions.get('guides').setEnabled(active);
 		this.actions.get('editData').setEnabled(graph.isEnabled());

@@ -111,6 +111,30 @@ DiagramPage.prototype.setGroup = function(value)
 };
 
 /**
+ * Returns true if the page is locked, which is stored as locked="1" on the
+ * diagram node. Any other value is read as unlocked and left in place.
+ */
+DiagramPage.prototype.isPageLocked = function()
+{
+	return this.node.getAttribute('locked') == '1';
+};
+
+/**
+ * Locks the page, or unlocks it by removing the locked attribute.
+ */
+DiagramPage.prototype.setPageLocked = function(locked)
+{
+	if (locked)
+	{
+		this.node.setAttribute('locked', '1');
+	}
+	else
+	{
+		this.node.removeAttribute('locked');
+	}
+};
+
+/**
  * Returns the stored initial view as {x, y, width, height, scale} or null.
  * The view is persisted as a space-separated "x y width height [scale]"
  * attribute on the diagram node (see Graph.getCurrentViewBox /
@@ -2240,12 +2264,13 @@ EditorUi.prototype.selectPage = function(page, quiet, viewState)
 		if (page != this.currentPage)
 		{
 			var graph = this.editor.graph;
+			this.lockedPageHintShown = false;
 
 			if (graph.isEditing())
 			{
 				graph.stopEditing(false);
 			}
-			
+
 			quiet = (quiet != null) ? quiet : false;
 			graph.isMouseDown = false;
 			graph.reset();
@@ -2394,7 +2419,7 @@ EditorUi.prototype.removePage = function(page)
 		var graph = this.editor.graph;
 		var tmp = mxUtils.indexOf(this.pages, page);
 		
-		if (graph.isEnabled() && tmp >= 0)
+		if (graph.isEnabled() && tmp >= 0 && !page.isPageLocked())
 		{
 			if (this.editor.graph.isEditing())
 			{
@@ -2445,6 +2470,25 @@ EditorUi.prototype.removePage = function(page)
 	return page;
 };
 
+EditorUi.prototype.setPageLock = function(page, locked)
+{
+	var apply = mxUtils.bind(this, function()
+	{
+		page.setPageLocked(locked);
+		this.editor.setModified(true);
+		this.updateTabContainer();
+	});
+
+	if (locked)
+	{
+		apply();
+	}
+	else
+	{
+		this.confirm(mxResources.get('unlockThisPage'), apply);
+	}
+};
+
 /**
  * Duplicates the given page.
  */
@@ -2466,6 +2510,7 @@ EditorUi.prototype.duplicatePage = function(page, name)
 			// Clones the current page and takes a snapshot of the graph model and view state
 			var node = page.node.cloneNode(false);
 			node.removeAttribute('id');
+			node.removeAttribute('locked');
 
 			var cloneMap = new Object();
 			var lookup = graph.createCellLookup([graph.model.root]);
@@ -2638,7 +2683,7 @@ EditorUi.prototype.renamePage = function(page)
 {
 	var graph = this.editor.graph;
 
-	if (graph.isEnabled())
+	if (graph.isEnabled() && !page.isPageLocked())
 	{
 		var dlg = new FilenameDialog(this, page.getName(), mxResources.get('rename'),
 			mxUtils.bind(this, function(name)
@@ -4108,9 +4153,26 @@ EditorUi.prototype.createTabForPage = function(page, pageNumber)
 	label.style.overflow = 'hidden';
 	mxUtils.write(label, name);
 	tab.appendChild(label);
+
+	if (page.isPageLocked() && this.currentPage != page)
+	{
+		this.appendPageLockIcon(tab);
+	}
+
 	this.addTabListeners(page, tab);
 
 	return tab;
+};
+
+EditorUi.prototype.appendPageLockIcon = function(elt)
+{
+	var lockIcon = document.createElement('img');
+	lockIcon.setAttribute('src', Editor.lockedImage);
+	lockIcon.setAttribute('alt', mxResources.get('locked'));
+	lockIcon.setAttribute('title', mxResources.get('locked'));
+	lockIcon.style.marginLeft = '4px';
+	lockIcon.style.flexShrink = '0';
+	elt.appendChild(lockIcon);
 };
 
 /**
@@ -4469,6 +4531,21 @@ EditorUi.prototype.createPageMenu = function(page, label)
 
 		if (this.editor.graph.isEnabled())
 		{
+			if (page.isPageLocked())
+			{
+				menu.addItem(mxResources.get('unlockPage'), null, mxUtils.bind(this, function()
+				{
+					this.setPageLock(page, false);
+				}), parent);
+			}
+			else
+			{
+				menu.addItem(mxResources.get('lockPage'), null, mxUtils.bind(this, function()
+				{
+					this.setPageLock(page, true);
+				}), parent);
+			}
+
 			this.menus.addMenuItems(menu, ['duplicatePage', '-'], parent);
 
 			if (this.currentPage == page && this.pages.length > 1)
@@ -4481,7 +4558,16 @@ EditorUi.prototype.createPageMenu = function(page, label)
 				this.menus.addSubmenu('pageGroup', menu, parent, mxResources.get('group'));
 			}
 
-			this.menus.addMenuItems(menu, ['removePage', 'renamePage'], parent);
+			if (page.isPageLocked())
+			{
+				var pageAction = mxResources.get('page');
+				menu.addItem(mxResources.get('removeIt', [pageAction]), null, null, parent, null, false);
+				menu.addItem(mxResources.get('renameIt', [pageAction]) + '...', null, null, parent, null, false);
+			}
+			else
+			{
+				this.menus.addMenuItems(menu, ['removePage', 'renamePage'], parent);
+			}
 		}
 	});
 };
