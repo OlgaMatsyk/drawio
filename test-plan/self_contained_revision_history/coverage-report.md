@@ -34,11 +34,11 @@ Not covered (unexplained): 0
 Regression targets without a case: 0
 Level problems: 0
 Acceptance criteria count: matches
-Existing tests not found: not checked
-Existing tests not in the form repository:path::title: not checked
-Sources problems: not checked
-Sources notes: not checked
-Test check fixed: not checked
-Test check notes: not checked
+Existing tests not found: 0
+Existing tests not in the form repository:path::title: 0
+Sources problems: 0
+Sources notes: 0
+Test check fixed: 0
+Test check notes: 0
 ID changes: 0
 Spec ID problems: 0

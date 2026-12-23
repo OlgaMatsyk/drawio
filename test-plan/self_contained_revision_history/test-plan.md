@@ -2,7 +2,7 @@ Status: draft
 Story: self_contained_revision_history
 Spec format: spec-kit
 Spec at: 0a88ef49338c56acb28f6580354941802658f95b
-Test cases pass: 1
+Test cases pass: 2
 Implementation status: ready (implementation/self_contained_revision_history/status.md, Step: Self-review, Pass: 2)
 ## Story
 - Issue: https://github.com/OlgaMatsyk/drawio/issues/2; story merge request: https://github.com/OlgaMatsyk/drawio/pull/3; feature file: features/Feature Self-Contained Revision History.md; specification: specs/001-self_contained_revision_history/spec.md
