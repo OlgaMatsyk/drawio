@@ -264,3 +264,19 @@ test('the status text separates the all-saved message from the history link with
 	expect(failed).not.toContain('Revision History');
 	expect(failed).not.toContain('data-action="revisionHistory"');
 });
+
+test('a Google Drive file keeps its Revision History title and its status text', async ({ page }) => {
+	const status = await page.evaluate(() => {
+		const ui = window.__ui;
+		const file = new DriveFile(ui, ui.getFileData(), { id: 'drive-1', title: 'drive.drawio' });
+		file.getRevisions = (success) => success([], null);
+		ui.fileLoaded(file);
+		file.addAllSavedStatus();
+		return ui.statusContainer.textContent;
+	});
+	expect(status.trim()).toBe('All changes saved in Drive');
+
+	await page.evaluate(() => window.__ui.actions.get('revisionHistory').funct());
+	const dialog = page.getByRole('dialog');
+	await expect(dialog.locator('h3')).toHaveText('Revision History');
+});
