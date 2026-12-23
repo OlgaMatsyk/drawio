@@ -66,3 +66,29 @@ test('Locking a page other than the current one leaves the current page editable
 	await insertText('refused');
 	expect(await xml()).toBe(lockedBefore);
 });
+
+test('On an unlocked page the tab menu still renames, moves, duplicates and removes a page', async ({ page }) => {
+	await openFile(page, 'three-pages.drawio');
+	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[0]));
+
+	await tabOf(page, 'Page-1').click({ button: 'right' });
+	await page.getByText('Rename Page...', { exact: true }).click();
+	await page.getByRole('dialog').getByRole('textbox').fill('Renamed');
+	await page.getByRole('dialog').getByRole('button', { name: 'Rename' }).click();
+	await expect(page.locator('.gePageTab', { hasText: 'Renamed' })).toHaveCount(1);
+
+	await tabOf(page, 'Renamed').click({ button: 'right' });
+	await page.getByText('Duplicate Page', { exact: true }).click();
+	expect(await page.evaluate(() => window.__ui.pages.length)).toBe(4);
+	expect(await page.evaluate(() => window.__ui.pages[3].isPageLocked())).toBe(false);
+
+	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[0]));
+	await tabOf(page, 'Renamed').click({ button: 'right' });
+	await expect(page.getByText('Move', { exact: true })).toBeEnabled();
+	await page.keyboard.press('Escape');
+
+	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[3]));
+	await tabOf(page, 'Renamed').click({ button: 'right' });
+	await page.getByText('Remove Page', { exact: true }).click();
+	expect(await page.evaluate(() => window.__ui.pages.length)).toBe(3);
+});
