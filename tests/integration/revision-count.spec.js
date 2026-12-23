@@ -173,3 +173,94 @@ test('the status bar link and the dialog title show the number of kept snapshots
 	expect.soft(removed.link).toBeNull();
 	expect(removed.revisionElements).toBe(0);
 });
+
+test('the status text separates the all-saved message from the history link with a gap, and the link is hidden in other states', async ({ page }) => {
+	const template = '<mxfile><diagram id="d1" name="Page-1"><mxGraphModel><root>' +
+		'<mxCell id="0"/><mxCell id="1" parent="0"/>' +
+		'<mxCell id="2" value="LABEL" vertex="1" parent="1"><mxGeometry x="0" y="0" width="80" height="30" as="geometry"/></mxCell>' +
+		'</root></mxGraphModel></diagram></mxfile>';
+	const read = () => page.evaluate(() => window.__ui.statusContainer.innerHTML);
+	const readText = () => page.evaluate(() => window.__ui.statusContainer.textContent);
+
+	await page.evaluate(async (tpl) => {
+		const ui = window.__ui;
+		const xml = (label) => tpl.split('LABEL').join(label);
+		window.__writeMode = 'ok';
+		window.__countedWrites = [];
+		let closed = 0;
+		const handle = {
+			createWritable: async () => ({
+				write: async (data) => {
+					if (window.__writeMode === 'hold') {
+						await new Promise((resolve) => { window.__releaseWrite = resolve; });
+					}
+					if (window.__writeMode === 'fail') {
+						throw new Error('Write refused');
+					}
+					window.__countedWrites.push(data);
+				},
+				close: async () => { closed++; },
+				abort: async () => {}
+			}),
+			getFile: async () => ({ lastModified: 1, name: 'status-text.drawio' })
+		};
+		ui.setFileData(xml('first'));
+		const file = new LocalFile(ui, ui.getFileData(), 'status-text.drawio', false, handle, { lastModified: 1 }, true);
+		ui.fileLoaded(file);
+		ui.setFileData(xml('second'));
+		const before = closed;
+		ui.actions.get('save').funct();
+		await new Promise((resolve) => {
+			const poll = () => (closed > before ? resolve() : setTimeout(poll, 10));
+			poll();
+		});
+		file.addAllSavedStatus();
+		window.__xml = xml;
+		window.__file = file;
+	}, template);
+
+	expect(await readText()).toBe('All changes saved\u00A0\u00B7\u00A0Revision History (1)');
+	const dotOutsideLink = await page.evaluate(() => {
+		const walker = document.createTreeWalker(window.__ui.statusContainer, NodeFilter.SHOW_TEXT);
+		let node;
+		while ((node = walker.nextNode())) {
+			if (node.textContent.includes('\u00B7')) {
+				return node.parentElement.closest('[data-action="revisionHistory"]') == null;
+			}
+		}
+		return false;
+	});
+	expect.soft(dotOutsideLink).toBe(true);
+
+	await page.evaluate(() => {
+		window.__writeMode = 'hold';
+		const graph = window.__ui.editor.graph;
+		graph.model.setValue(graph.getModel().getCell('2'), 'third');
+	});
+	await page.waitForFunction(() => window.__ui.statusContainer.textContent.includes('Saving'));
+	const saving = await read();
+	expect(saving).not.toContain('Revision History');
+	expect(saving).not.toContain('data-action="revisionHistory"');
+
+	await page.waitForFunction(() => typeof window.__releaseWrite === 'function');
+	await page.evaluate(() => { window.__writeMode = 'ok'; window.__releaseWrite(); });
+	await page.waitForFunction(() => window.__ui.statusContainer.textContent.includes('Revision History (2)'));
+
+	await page.evaluate(() => {
+		window.__file.isAutosave = () => false;
+		window.__ui.editor.autosave = false;
+		window.__writeMode = 'ok';
+		const graph = window.__ui.editor.graph;
+		graph.model.setValue(graph.getModel().getCell('2'), 'fourth');
+	});
+	await page.waitForFunction(() => window.__ui.statusContainer.textContent.includes('Unsaved changes'));
+	const unsaved = await read();
+	expect(unsaved).not.toContain('Revision History');
+	expect(unsaved).not.toContain('data-action="revisionHistory"');
+
+	await page.evaluate(() => { window.__writeMode = 'fail'; window.__ui.actions.get('save').funct(); });
+	await page.waitForFunction(() => window.__ui.statusContainer.textContent.includes('Unsaved changes'));
+	const failed = await read();
+	expect(failed).not.toContain('Revision History');
+	expect(failed).not.toContain('data-action="revisionHistory"');
+});
