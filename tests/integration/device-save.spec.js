@@ -238,3 +238,63 @@ test('the first save of a new diagram keeps no snapshot and the second save keep
 	expect(result.revisions).toBe(1);
 	expect(result.snapshot).toBe(result.first);
 });
+
+test('a two-page file keeps one snapshot that covers both pages', async ({ page }) => {
+	const result = await page.evaluate(async () => {
+		const ui = window.__ui;
+		const page1 = (label) => '<diagram id="d1" name="Page-1"><mxGraphModel><root>' +
+			'<mxCell id="0"/><mxCell id="1" parent="0"/>' +
+			'<mxCell id="2" value="' + label + '" vertex="1" parent="1"><mxGeometry x="0" y="0" width="80" height="30" as="geometry"/></mxCell>' +
+			'</root></mxGraphModel></diagram>';
+		const page2 = '<diagram id="d2" name="Page-2"><mxGraphModel><root>' +
+			'<mxCell id="0"/><mxCell id="1" parent="0"/>' +
+			'<mxCell id="3" value="page two" vertex="1" parent="1"><mxGeometry x="0" y="0" width="80" height="30" as="geometry"/></mxCell>' +
+			'</root></mxGraphModel></diagram>';
+		const diagrams = (label) => '<mxfile>' + page1(label) + page2 + '</mxfile>';
+		const waitUntil = (cond) => new Promise((resolve) => {
+			const poll = () => (cond() ? resolve() : setTimeout(poll, 10));
+			poll();
+		});
+		let closed = 0;
+		const handle = {
+			createWritable: async () => ({
+				write: async () => {},
+				close: async () => { closed++; },
+				abort: async () => {}
+			}),
+			getFile: async () => ({ lastModified: 1, name: 'two-pages.drawio' })
+		};
+		ui.setFileData(diagrams('first'));
+		const file = new LocalFile(ui, ui.getFileData(), 'two-pages.drawio', false, handle, { lastModified: 1 }, true);
+		ui.fileLoaded(file);
+
+		ui.setFileData(diagrams('changed'));
+		const before = closed;
+		ui.actions.get('save').funct();
+		await waitUntil(() => closed > before);
+
+		ui.actions.get('revisionHistory').funct();
+
+		const revs = await new Promise((resolve) => ui.getRevisions((r) => resolve(r), () => resolve([])));
+		const snapshot = await new Promise((resolve) => revs[0].getXml(resolve));
+
+		return {
+			revisionCount: revs.length,
+			pageCount: (snapshot.match(/<diagram\b/g) || []).length,
+			snapshotHasFirst: snapshot.indexOf('value="first"') >= 0,
+			snapshotHasPageTwo: snapshot.indexOf('value="page two"') >= 0
+		};
+	});
+
+	await page.waitForSelector('h3:has-text("Revision History (1 saved)")');
+	const dialog = page.locator('.geDialog').filter({ hasText: 'Revision History (1 saved)' });
+	await dialog.locator('tbody tr').nth(1).click();
+	await expect(dialog).toContainText('first');
+	await dialog.locator('select').selectOption({ index: 1 });
+	await expect(dialog).toContainText('page two');
+
+	expect(result.revisionCount).toBe(2);
+	expect(result.pageCount).toBe(2);
+	expect(result.snapshotHasFirst).toBe(true);
+	expect(result.snapshotHasPageTwo).toBe(true);
+});
