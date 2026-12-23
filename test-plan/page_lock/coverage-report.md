@@ -1,8 +1,8 @@
 # Coverage report
 
 Story: page_lock
-Spec at: d181f9114e019438088d986e402edd28eed597d7
-Test cases pass: 4
+Spec at: d181f91
+Test cases pass: 5
 
 ## Coverage
 

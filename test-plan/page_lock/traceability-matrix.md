@@ -1,8 +1,8 @@
 # Traceability matrix
 
 Story: page_lock (issue: https://github.com/OlgaMatsyk/drawio/issues/4, merge request: https://github.com/OlgaMatsyk/drawio/pull/5, specification: specs/001-page_lock/spec.md)
-Spec at: d181f9114e019438088d986e402edd28eed597d7
-Test cases pass: 4
+Spec at: d181f91
+Test cases pass: 5
 
 ## Matrix
 
@@ -21,7 +21,7 @@ Test cases pass: 4
 | - | FR-008 | [TC-007](test-cases/TC-007.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page print, follow link, tooltip and Find without replace still work |
 | - | RISK-008 | [TC-007](test-cases/TC-007.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page print, follow link, tooltip and Find without replace still work |
 | AC-5 | FR-007 | [TC-008](test-cases/TC-008.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-tab-menu.spec.js::T5: a locked page tab menu disables Rename and Remove, keeps Move; Duplicate gives an unlocked copy |
-| AC-6 | FR-009 | [TC-009](test-cases/TC-009.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/undo-locked-page.spec.js::T6: undo on a locked page does nothing and undo on an unlocked page works |
+| AC-6 | FR-009 | [TC-009](test-cases/TC-009.md) | E2E/UI | Playwright (browser) | drawio |  |
 | - | RISK-002 | [TC-009](test-cases/TC-009.md) | E2E/UI | Playwright (browser) | drawio |  |
 | AC-7 | FR-012 | [TC-010](test-cases/TC-010.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/lock-persisted.spec.js::T7: a lock is saved as locked="1" on its page and reopens locked |
 | AC-8 | FR-013 | [TC-011](test-cases/TC-011.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/lock-persisted.spec.js::T8: a file with no locked attribute is saved without one |
@@ -34,7 +34,7 @@ Test cases pass: 4
 | - | FR-004 | [TC-015](test-cases/TC-015.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-tab-themes.spec.js::T10 (simple theme): a locked tab shows the icon and its menu offers Unlock page |
 | - | FR-004 | [TC-016](test-cases/TC-016.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-tab-themes.spec.js::T10 (sketch theme): the footer page list shows the lock icon on the locked page |
 | - | RISK-003 | [TC-016](test-cases/TC-016.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-tab-themes.spec.js::T10 (sketch theme): the footer page list shows the lock icon on the locked page |
-| AC-11 | FR-015 | [TC-017](test-cases/TC-017.md) | E2E/UI | Playwright (browser) | drawio | drawio:test/e2e/locked-page-delete-hint.spec.js::T11: a refused double-click or Delete on a locked page shows the hint |
+| AC-11 | FR-015 | [TC-017](test-cases/TC-017.md) | E2E/UI | Playwright (browser) | drawio |  |
 | - | FR-016 | [TC-018](test-cases/TC-018.md) | E2E/UI | Playwright (browser) | drawio |  |
 | - | FR-018 | [TC-018](test-cases/TC-018.md) | E2E/UI | Playwright (browser) | drawio |  |
 | - | NFR-002 | [TC-019](test-cases/TC-019.md) | E2E/UI | Playwright (browser) | drawio |  |

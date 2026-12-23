@@ -1,8 +1,8 @@
-Status: approved
+Status: draft
 Story: page_lock
 Spec format: spec-kit
 Spec at: d181f9114e019438088d986e402edd28eed597d7
-Test cases pass: 5
+Test cases pass: 6
 Implementation status: Status: ready (implementation/page_lock/status.md, pass 5)
 
 ## Story
@@ -189,21 +189,3 @@ Implementation status: Status: ready (implementation/page_lock/status.md, pass 5
 | Technical requirements | 8 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Regression targets | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Risks | 8 | 8 | 5 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
-
-## Final status
-- Status: approved
-- Reason: every blocking check passes (Existing tests not found 0, Spec ID problems 0, ID changes 0, acceptance criteria not covered (unexplained) 0); review.md says "Status: done"; the specification is unchanged since d181f91 (git diff of specs/001-page_lock/ is empty).
-- Open questions for review: 6
-- Disputed P1 cases: TC-008 (Q-01), TC-017 (Q-05)
-
-## Questions for review
-- Q-01: the spec says "Delete" for a locked page's tab menu entry; the code has "Remove {1}" = "Remove Page" (src/main/webapp/resources/dia.txt:897, src/main/webapp/js/diagramly/Pages.js:4564) → the plan follows "Remove Page" as the disabled entry; cases: TC-008, TC-020
-- Q-02: the spec does not say what the sketch theme shows for a locked page; implementation.md Q13 says only the footer page list shows the lock icon, with no Lock page or Unlock page item → the plan follows the footer icon only; cases: TC-016
-- Q-03: the spec's FR-005 (spec.md:38) names show or hide of layers as refused, and the spec's Assumptions (spec.md:134) say blocked on a locked page; the code was not checked for it → the plan follows "blocked" (analyst default); cases: TC-004
-- Q-04: the spec's Clarifications say a lock by one user reaches the other users during the session; the status.md Q2 default is to propagate it, not only on load → the plan follows propagation during the session; cases: TC-025
-- Q-05: the spec says the hint is "shown once"; implementation.md Q12 says once per page switch (Pages.js:2267 resets the flag) → the plan follows once per page switch; cases: TC-017
-- Q-06: the spec (EC-4) says a page locked during a text edit cancels the edit; the spec does not say whether the tab menu of the page can be used while the text editor is open; the code's setPageLock (src/main/webapp/js/diagramly/Pages.js:2470-2478) stops the editor → the plan assumes the menu is reachable and the lock closes the editor; cases: TC-023
-
-## Open findings
-- TC-008 Sources: "Remove Page" and "Rename Page" are composed from removeIt, renameIt and page=Page, so the literal text is not in the files given (explained; does not block).
-- review.md "## Open": Reanalyze for TR-004, TR-005, TR-006, TR-008 (Unit level, results visible on screen) was not applied, per the person's rework of 09:36 that says to ignore Reanalyze lines; the reason is in analysis.md Process notes (does not block).

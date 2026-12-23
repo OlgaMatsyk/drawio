@@ -83,3 +83,12 @@
 - Question: Q-04: the spec's Clarifications say a lock by one user reaches the other users during the session; the status.md Q2 default is to propagate it, not only on load → the plan follows propagation during the session; cases: TC-025
 - Question: Q-05: the spec says the hint is "shown once"; implementation.md Q12 says once per page switch (Pages.js:2267 resets the flag) → the plan follows once per page switch; cases: TC-017
 - Question: Q-06: the spec (EC-4) says a page locked during a text edit cancels the edit; the spec does not say whether the tab menu of the page can be used while the text editor is open; the code's setPageLock (src/main/webapp/js/diagramly/Pages.js:2470-2478) stops the editor → the plan assumes the menu is reachable and the lock closes the editor; cases: TC-023
+
+## Pass 6
+- Added: none
+- Changed: none (rework of 11:58: traceability-matrix.md deleted and rebuilt by tp_trace.py, so the old links of TC-009 and TC-017 are gone; both have Existing test "-")
+- Withdrawn: none (TC-024 stays withdrawn; no case renumbered)
+- Not covered: AC-12 (Manual: checked by reading the diff against dev, quickstart T12)
+- Not covered: RISK-004, RISK-005, RISK-006 (as in Pass 5)
+- Reanalyze lines of review.md ignored, per the rework comment
+- Question: Q-01 to Q-06 unchanged (see Pass 1 to Pass 5)
