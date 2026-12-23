@@ -2,7 +2,7 @@
 
 Story: page_lock
 Spec at: d181f9114e019438088d986e402edd28eed597d7
-Test cases pass: 2
+Test cases pass: 3
 
 ## Coverage
 
@@ -20,8 +20,8 @@ Test cases pass: 2
 
 | Level | P1 | P2 | P3 | Total | Not runnable now | Reuse | Update | New |
 |---|---|---|---|---|---|---|---|---|
-| E2E | 2 | 2 | 0 | 4 | 0 | 2 | 2 | 0 |
-| UI | 9 | 12 | 2 | 23 | 0 | 6 | 6 | 11 |
+| E2E | 2 | 2 | 0 | 4 | 0 | 3 | 1 | 0 |
+| UI | 9 | 12 | 2 | 23 | 0 | 7 | 2 | 14 |
 
 ## Checks
 

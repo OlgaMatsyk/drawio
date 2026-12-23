@@ -1,32 +1,9 @@
-Status: approved
+Status: draft
 Story: page_lock
 Spec format: spec-kit
 Spec at: d181f9114e019438088d986e402edd28eed597d7
-Test cases pass: 2
+Test cases pass: 3
 Implementation status: Status: ready (implementation/page_lock/status.md, pass 5)
-
-## Final status
-- Decision: approved
-- Reason: every blocking check passes: analysis.md is analyzed, 27 test cases exist, review.md is done, no existing test is missing, no Spec ID or ID change problem, no acceptance criterion is uncovered without a reason, and specs/001-page_lock is unchanged since Spec at.
-- Open questions for review: 6
-- Disputed P1 cases: TC-008 (Q-01), TC-017 (Q-05)
-
-## Questions for review
-- Q-01: the spec says "Delete" for a locked page's tab menu entry; the code has "Remove Page" → the plan follows "Remove Page" as the disabled entry; cases: TC-008, TC-020
-- Q-02: the spec does not say what the sketch theme shows for a locked page; only the footer page list shows the lock icon, no Lock page or Unlock page item → the plan follows the footer icon only; cases: TC-016
-- Q-03: the spec's Assumptions say show and hide of layers is blocked on a locked page; FR-005 does not name it → the plan follows "blocked" (analyst default); cases: TC-004
-- Q-04: the spec's Clarifications say a lock by one user reaches the other users during the session → the plan follows propagation during the session; cases: TC-025
-- Q-05: the spec says the hint is "shown once"; implementation.md Q12 says once per page switch → the plan follows once per page switch; cases: TC-017
-- Q-06: the spec (EC-4) does not say whether the tab menu can be used while the text editor is open → the plan assumes the menu is reachable and the lock closes the editor; cases: TC-023
-
-## Open findings
-- TC-007: the Existing test locked-page-allowed.spec.js::T4 does not assert print, Open Link, tooltip or Find without replace; Tests Creation must add the checks
-- TC-008: composed labels "Remove Page" and "Rename Page" are not literal in the files given; both source lines are cited
-- FR-008: print, Open Link, tooltip and Find without replace are not asserted by an existing test; analysis.md must name one or mark the item New
-- TR-004: Level is Unit level but the result is on screen; analysis.md should set UI or give a unit assertion
-- TR-005: same as TR-004 (hint shown in the status line)
-- TR-006: same as TR-004 (lock icon on the page tab)
-- TR-008: same as TR-004 (hint shown on screen)
 
 ## Story
 - Issue: https://github.com/OlgaMatsyk/drawio/issues/4; story merge request: https://github.com/OlgaMatsyk/drawio/pull/5; feature file: Feature Page Lock (story.md); specification: specs/001-page_lock/spec.md
@@ -92,8 +69,8 @@ Implementation status: Status: ready (implementation/page_lock/status.md, pass 5
 ## Automation scope
 | Level | Automation | Tool | Repository | Tooling | P1 | P2 | P3 | Not runnable now | Reuse | Update | New |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| E2E | E2E/UI | Playwright (browser) | drawio | established (added by the story) | 2 | 2 | 0 | 0 | 2 | 2 | 0 |
-| UI | E2E/UI | Playwright (browser) | drawio | established (added by the story) | 9 | 12 | 2 | 0 | 6 | 6 | 11 |
+| E2E | E2E/UI | Playwright (browser) | drawio | established (added by the story) | 2 | 2 | 0 | 0 | 3 | 1 | 0 |
+| UI | E2E/UI | Playwright (browser) | drawio | established (added by the story) | 9 | 12 | 2 | 0 | 7 | 2 | 14 |
 - Tool source: UI and E2E: test/playwright.config.js. Unit level (not in this table): default node:test, because origin/dev has no test runner and node --test ships with Node 20.
 
 ## Tooling to set up
@@ -173,22 +150,22 @@ Implementation status: Status: ready (implementation/page_lock/status.md, pass 5
 - [TC-010](test-cases/TC-010.md) A saved lock is written as locked="1" on page 2 only and the page reopens locked with the lock icon (P1, positive, reuse: drawio:test/e2e/lock-persisted.spec.js::T7: a lock is saved as locked="1" on its page and reopens locked)
 - [TC-011](test-cases/TC-011.md) A file saved before the change, with no locked attribute, opens and saves with the same content and no page locked (P1, positive, update: drawio:test/e2e/lock-persisted.spec.js::T8: a file with no locked attribute is saved without one)
 - [TC-012](test-cases/TC-012.md) Unlocking a page keeps the cell-level lock of its shapes and removes the page lock from the file (P2, positive, reuse: drawio:test/e2e/lock-persisted.spec.js::T9: unlocking a page keeps the cell-level lock of its shapes and the file lock)
-- [TC-025](test-cases/TC-025.md) A lock made by one client reaches a second client, where the locked page is read-only and shows the lock icon (P2, positive, update: drawio:test/e2e/lock-reaches-other-client.spec.js::T13: a page lock change is sent as a locked attribute and applied by a second client)
+- [TC-025](test-cases/TC-025.md) A lock made by one client reaches a second client, where the locked page is read-only and shows the lock icon (P2, positive, reuse: drawio:test/e2e/lock-reaches-other-client.spec.js::T13: a page lock change is sent as a locked attribute and applied by a second client)
 ### UI
 - [TC-001](test-cases/TC-001.md) Lock page from the tab menu locks page 2 without a prompt, marks the file changed and shows the lock icon (P1, positive, update: drawio:test/e2e/lock-page-from-tab.spec.js::T1: Lock page from the tab menu shows the lock icon and marks the file modified without a prompt)
 - [TC-002](test-cases/TC-002.md) Unlock page asks "Unlock this page?"; Cancel keeps the lock, confirming removes it and the icon (P1, positive, reuse: drawio:test/e2e/lock-page-from-tab.spec.js::T2: Unlock page asks first; Cancel keeps the lock, confirming removes the icon)
 - [TC-003](test-cases/TC-003.md) On a locked page, insert, move, arrange and the layout menu are refused; the same paths on unlocked page 1 still work (P1, positive, reuse: drawio:test/e2e/refused-edits-locked-page.spec.js::T3: refused edits on a locked page; the same paths on the unlocked page 1 still work)
 - [TC-004](test-cases/TC-004.md) On a locked page the other editing paths are refused: text, style, Edit Data, Edit Link, Edit Tooltip, delete, cut, layers, cell lock and replace (P2, negative, new)
 - [TC-005](test-cases/TC-005.md) On a locked page the page settings (background, grid, guides, view, size, scale) do not change (P2, negative, new)
-- [TC-006](test-cases/TC-006.md) On a locked page selection, zoom, copy and export still work and the locked page's shapes are exported (P1, positive, update: drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page selection, zoom, copy and export still work and the locked rectangle is exported)
-- [TC-007](test-cases/TC-007.md) On a locked page print, follow a link, show its tooltip, switch page and use Find without replace still work (P2, positive, update: drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page print, follow link, tooltip and Find without replace still work)
+- [TC-006](test-cases/TC-006.md) On a locked page selection, zoom, copy and export still work and the locked page's shapes are exported (P1, positive, new)
+- [TC-007](test-cases/TC-007.md) On a locked page print, follow a link, show its tooltip, switch page and use Find without replace still work (P2, positive, reuse: drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page print, follow link, tooltip and Find without replace still work)
 - [TC-008](test-cases/TC-008.md) The tab menu of a locked page disables Rename and Remove, keeps Move, and Duplicate makes an unlocked copy (P1, positive, reuse: drawio:test/e2e/locked-page-tab-menu.spec.js::T5: a locked page tab menu disables Rename and Remove, keeps Move; Duplicate gives an unlocked copy)
-- [TC-009](test-cases/TC-009.md) Undo and redo on a locked page leave it unchanged; undo on an unlocked page still works; lock and unlock are not in the undo history (P1, positive, update: drawio:test/e2e/undo-locked-page.spec.js::T6: undo on a locked page does nothing and undo on an unlocked page works)
+- [TC-009](test-cases/TC-009.md) Undo and redo on a locked page leave it unchanged; undo on an unlocked page still works; lock and unlock are not in the undo history (P1, positive, new)
 - [TC-013](test-cases/TC-013.md) On a read-only diagram the tab menu of a locked page offers neither Lock page nor Unlock page, and the lock icon is still shown (P1, negative, reuse: drawio:test/e2e/locked-tab-themes.spec.js::T10 (read-only): a locked tab shows the icon and its menu offers neither Lock nor Unlock page)
 - [TC-014](test-cases/TC-014.md) In the default theme a locked page tab shows the lock icon with tooltip Locked and its menu offers Unlock page, not Lock page (P1, positive, reuse: drawio:test/e2e/locked-tab-themes.spec.js::T10 (default theme): a locked tab shows the icon and its menu offers Unlock page)
 - [TC-015](test-cases/TC-015.md) In the simple theme a locked page tab shows the lock icon and its menu offers Unlock page, not Lock page (P2, positive, update: drawio:test/e2e/locked-tab-themes.spec.js::T10 (simple theme): a locked tab shows the icon and its menu offers Unlock page)
 - [TC-016](test-cases/TC-016.md) In the sketch theme the locked page's footer page list shows the lock icon labelled Locked (P2, positive, reuse: drawio:test/e2e/locked-tab-themes.spec.js::T10 (sketch theme): the footer page list shows the lock icon on the locked page)
-- [TC-017](test-cases/TC-017.md) A refused double-click or Delete on a locked page shows the hint once; a second refused gesture on the same page shows no second hint (P1, negative, update: drawio:test/e2e/locked-page-delete-hint.spec.js::T11: a refused double-click or Delete on a locked page shows the hint)
+- [TC-017](test-cases/TC-017.md) A refused double-click or Delete on a locked page shows the hint once; a second refused gesture on the same page shows no second hint (P1, negative, new)
 - [TC-018](test-cases/TC-018.md) The page lock texts are English and none of them calls the lock secure or a permission (P2, positive, new)
 - [TC-019](test-cases/TC-019.md) On a locked page paste and undo leave the page unchanged, and the file with the locked page still opens and is usable (P2, negative, new)
 - [TC-020](test-cases/TC-020.md) With one locked page, its Rename and Remove are disabled and a newly added page is editable (P2, negative, new)
