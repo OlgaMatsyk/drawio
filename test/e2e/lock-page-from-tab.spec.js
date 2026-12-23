@@ -7,13 +7,18 @@ test('T1: Lock page from the tab menu shows the lock icon and marks the file mod
 	await openFile(page, 'three-pages.drawio');
 	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[0]));
 
+	let nativeDialogs = 0;
+	page.on('dialog', () => nativeDialogs++);
+
 	await tabOf(page, 'Page-2').click({ button: 'right' });
 	await page.getByText('Lock page', { exact: true }).click();
 
 	expect(await page.evaluate(() => window.__ui.pages[1].isPageLocked())).toBe(true);
+	expect(nativeDialogs).toBe(0);
 	expect(await page.evaluate(() => window.__ui.editor.modified)).toBe(true);
 	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[0]));
 	await expect(page.locator('.gePageTab img[alt="Locked"]')).toHaveCount(1);
+	await expect(page.locator('.gePageTab img[alt="Locked"]')).toHaveAttribute('title', 'Locked');
 	await page.screenshot({ path: test.info().outputPath('T1-lock-page.png') });
 });
 
