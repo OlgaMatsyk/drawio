@@ -1,6 +1,7 @@
+Status: approved
+
 # Test plan: page_lock
 
-Status: draft
 Pass: 2
 Feature: page_lock
 Story: https://github.com/OlgaMatsyk/drawio/issues/4
@@ -78,3 +79,26 @@ Playwright E2E tests in test/e2e/ and node:test unit tests in test/unit/, as des
 - drawio: a change needs appropriate unit or integration tests and the core tests must pass with it (docs/code-review.md, section 7)
 - drawio: every new user-visible string comes from resources/dia.txt
 - drawio: traceability IDs and test naming rules: none defined in the repository
+
+## Final status
+
+Approved. Every blocking check passes: 18 test cases; every acceptance criterion is covered or explained; no linked existing test is missing; Spec ID, ID-change and unexplained-coverage checks are 0; the specification has not changed since Spec at d181f91. The open findings below do not block.
+
+Open questions for review: 1
+Disputed P1 cases: TC-005
+
+## Questions for review
+
+- Q-04: is Delete blocked and Duplicate unlocked on a locked page the intended behaviour? TC-005 uses this default (Delete blocked, Duplicate gives an unlocked copy). Cases: TC-005. Open.
+- Q-01 (pass 1, see test-cases-log.md): AC-12 is a repository check with no test case. Cases: none. Open.
+- Q-02 (pass 1): sketch theme shows the lock icon in its footer page list only. Cases: TC-013. Open.
+- Q-03 (pass 1): the refused-gesture hint is shown once per page switch. Cases: TC-014. Open.
+
+## Open findings
+
+- FR-004: the simple theme tab icon and menu are covered by no case (review.md Open 3).
+- REG-004: Rename, Remove and Duplicate on unlocked pages have no E2E case (review.md Open 4).
+- RISK-005: undo or redo over a step that spans two pages has no case (review.md Open 5).
+- RISK-006: the feature file names drawio-clean for AC-12, the repository has src/main/webapp/js (review.md Open 6).
+- RISK-007: the feature file lists no test/ paths for AC-12 (review.md Open 7).
+- TC-007 save dialog handling (R4) and the TC-016 and TC-017 split were not re-verified in pass 2 (review.md Open 8).
