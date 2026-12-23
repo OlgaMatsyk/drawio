@@ -45,3 +45,37 @@ test('With one locked page, Rename and Remove are disabled and a newly added pag
 	});
 	expect(await xml()).not.toBe(before);
 });
+
+test('With all pages locked no page accepts an edit, and a page added afterwards is unlocked and editable', async ({ page }) => {
+	await openFile(page, 'three-pages.drawio');
+	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[0]));
+
+	for (const name of ['Page-1', 'Page-3', 'Page-2']) {
+		await tabOf(page, name).click({ button: 'right' });
+		await menuItem(page, 'Lock page').click();
+	}
+	expect(await page.evaluate(() => window.__ui.pages.every((p) => p.isPageLocked()))).toBe(true);
+
+	const xml = () => page.evaluate(() => new XMLSerializer().serializeToString(window.__ui.editor.getGraphXml()));
+	const insertVertex = (label) => page.evaluate((text) => {
+		const graph = window.__ui.editor.graph;
+		graph.insertVertex(graph.getDefaultParent(), null, text, 300, 300, 50, 50);
+	}, label);
+
+	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[0]));
+	const page1Before = await xml();
+	await insertVertex('refused on page 1');
+	expect(await xml()).toBe(page1Before);
+
+	await page.getByTitle(/insert page/i).click();
+	expect(await page.evaluate(() => window.__ui.pages.length)).toBe(4);
+	expect(await page.evaluate(() => window.__ui.pages[3].isPageLocked())).toBe(false);
+	await expect(page.locator('.gePageTab').last().locator('img[alt="Locked"]')).toHaveCount(0);
+	await expect(page.locator('.gePageTab', { hasText: 'Page-1' }).locator('img[alt="Locked"]')).toHaveCount(1);
+	await expect(page.locator('.gePageTab', { hasText: 'Page-3' }).locator('img[alt="Locked"]')).toHaveCount(1);
+
+	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[3]));
+	const newPageBefore = await xml();
+	await insertVertex('allowed on new page');
+	expect(await xml()).not.toBe(newPageBefore);
+});
