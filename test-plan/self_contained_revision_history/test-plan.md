@@ -1,8 +1,8 @@
-Status: approved
+Status: draft
 Story: self_contained_revision_history
 Spec format: spec-kit
 Spec at: 0a88ef49338c56acb28f6580354941802658f95b
-Test cases pass: 5
+Test cases pass: 6
 Implementation status: ready (implementation/self_contained_revision_history/status.md, Step: Self-review, Pass: 2)
 ## Story
 - Issue: https://github.com/OlgaMatsyk/drawio/issues/2; story merge request: https://github.com/OlgaMatsyk/drawio/pull/3; feature file: features/Feature Self-Contained Revision History.md; specification: specs/001-self_contained_revision_history/spec.md
@@ -130,7 +130,7 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 - [TC-010](test-cases/TC-010.md) the status bar link and the dialog title show the number of kept snapshots after each change (P1, positive, new)
 - [TC-011](test-cases/TC-011.md) the status text between All changes saved and the history link has a visible gap, and the link is hidden in other states (P2, edge, new)
 - [TC-012](test-cases/TC-012.md) the first save of a new diagram keeps no snapshot and the second save keeps one (P2, edge, new)
-- [TC-013](test-cases/TC-013.md) a replaced version over the limit is not kept, the oldest snapshots are dropped to keep the history under the limit, and the user is told (P2, edge, new)
+- [TC-013](test-cases/TC-013.md) a replaced version over the limit is not kept as a snapshot, and the user is told that the revision history could not be saved (P2, edge, new)
 - [TC-014](test-cases/TC-014.md) a browser-storage write that the storage refuses stores the diagram again without history and shows the message (P1, negative, reuse: drawio:tests/integration/save-failures.spec.js::a browser-storage file that refuses the history is stored again without it)
 - [TC-015](test-cases/TC-015.md) PNG, SVG, HTML, XML, Copy and Publish carry no revision element while the stored file keeps it (P1, regression, new)
 - [TC-016](test-cases/TC-016.md) a file with one unreadable snapshot of three opens with its diagram and lists the two readable snapshots (P2, negative, new)
@@ -156,14 +156,3 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 | Regression targets | 2 | 2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Risks | 5 | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 
-## Final status
-- Status: approved
-- Reason: every blocking check passes: analysis.md is "Status: analyzed"; 22 test case files exist; coverage-report.md and traceability-matrix.md exist; review.md is "Status: done"; Existing tests not found 0; Spec ID problems 0; ID changes 0; Not covered (unexplained) 0; the specification is unchanged since 0a88ef4.
-- Open questions for review: 1
-- Disputed P1 cases: none
-
-## Questions for review
-- Q-01: the specification says a save with history is "not noticeably slower" and gives no number; the plan follows more than 1 second longer as noticeable → open; cases: [TC-022](test-cases/TC-022.md)
-
-## Open findings
-- review.md: AC-004 "the stored file is not written" is a storage round trip, so it is E2E; TC-004 is Level UI, and its expected result checks the stored file (not blocking)
