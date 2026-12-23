@@ -205,3 +205,40 @@ test('selecting a version in the Revision History dialog previews it without cha
 	expect(after.status).not.toContain('Saving');
 	expect(after.writes).toBe(writesBefore);
 });
+
+test('a file without snapshots opens unchanged and its dialog lists no rows', async ({ page }) => {
+	await page.evaluate(async () => {
+		const ui = window.__ui;
+		const diagram = (label) => '<mxfile><diagram id="d1" name="Page-1"><mxGraphModel><root>' +
+			'<mxCell id="0"/><mxCell id="1" parent="0"/>' +
+			'<mxCell id="2" value="' + label + '" vertex="1" parent="1"><mxGeometry x="0" y="0" width="80" height="30" as="geometry"/></mxCell>' +
+			'</root></mxGraphModel></diagram></mxfile>';
+		window.__emptyWrites = 0;
+		const handle = {
+			createWritable: async () => {
+				window.__emptyWrites++;
+				return { write: async () => {}, close: async () => {}, abort: async () => {} };
+			},
+			getFile: async () => ({ lastModified: 1, name: 'empty.drawio' })
+		};
+		ui.setFileData(diagram('first'));
+		const file = new LocalFile(ui, ui.getFileData(), 'empty.drawio', false, handle, { lastModified: 1 }, true);
+		ui.fileLoaded(file);
+		ui.updateStatus(() => file.addAllSavedStatus());
+	});
+
+	await expect(page.locator('body')).toContainText('first');
+	const status = await page.evaluate(() => window.__ui.statusContainer.textContent);
+	expect(status).toContain('Revision History (0)');
+
+	const label = await page.evaluate(() => window.__ui.editor.graph.getModel().getCell('2').value);
+	expect(label).toBe('first');
+
+	await page.evaluate(() => window.__ui.actions.get('revisionHistory').funct());
+	await page.waitForSelector('h3:has-text("Revision History (0 saved)")');
+	const dialog = page.locator('div:has(> h3:has-text("Revision History (0 saved)"))');
+	await expect(dialog.locator('tbody tr')).toHaveCount(0);
+
+	const writes = await page.evaluate(() => window.__emptyWrites);
+	expect(writes).toBe(0);
+});
