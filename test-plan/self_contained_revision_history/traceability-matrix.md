@@ -2,7 +2,7 @@
 
 Story: self_contained_revision_history (issue: https://github.com/OlgaMatsyk/drawio/issues/2, merge request: https://github.com/OlgaMatsyk/drawio/pull/3, specification: specs/001-self_contained_revision_history/spec.md)
 Spec at: 0a88ef49338c56acb28f6580354941802658f95b
-Test cases pass: 3
+Test cases pass: 4
 
 ## Matrix
 

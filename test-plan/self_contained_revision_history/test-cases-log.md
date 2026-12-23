@@ -30,3 +30,9 @@
 - Not covered: REG-002 (Level Manual: no test runs the desktop app; checked by review of the diff)
 - Rework: NFR-002 Level changed from Unit level to E2E (analysis.md, commit 1e18f7c: its count is visible in the status bar and dialog title) → TC-023 added as new (no Existing test)
 - Question: Q-01: the specification says a save with history is "not noticeably slower" and gives no number; the case assumes more than 1 second longer is noticeable → the plan follows 1 second; cases: TC-022
+
+## Pass 4
+- Added: none
+- Changed: none
+- Withdrawn: none
+- Reanalyze (analysis.md, not a case fix): AC-004 stored-file check is a round trip, so the item is E2E (review.md)
