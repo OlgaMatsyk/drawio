@@ -1,0 +1,13 @@
+## Pass 1
+- Added: TC-001 to TC-023, TC-025 to TC-028 (27 cases); SU-01, SU-02 (setups.md)
+- Changed: none
+- Withdrawn: TC-024: drafted and removed in this pass (same check as TC-025, and it covered the Unit-level item TR-003)
+- Not covered: AC-12 (Manual: checked by reading the diff against dev, quickstart T12)
+- Not covered: RISK-004 (product files changed outside the plan's paths: Menus.js and grapheditor/EditorUi.js; a file-placement fact checked by the diff review, not by a test)
+- Not covered: RISK-005 (spec FR-017 and the feature file AC-12 disagree on which test and sync files may change; decided by the Assumed lines of analysis.md, no expected result depends on it)
+- Not covered: RISK-006 (the path drawio-clean/src/main/webapp/js named by AC-12 does not exist; decided by the analysis, the diff review checks the paths)
+- Question: Q-01: the spec says "Delete" for a locked page's tab menu entry; the code has "Remove {1}" = "Remove Page" (src/main/webapp/resources/dia.txt:897, src/main/webapp/js/diagramly/Pages.js:4561) → the plan follows "Remove Page" as the disabled entry; cases: TC-008, TC-020
+- Question: Q-02: the spec does not say what the sketch theme shows for a locked page; implementation.md Q13 says only the footer page list shows the lock icon, with no Lock page or Unlock page item → the plan follows the footer icon only; cases: TC-016
+- Question: Q-03: the spec's Assumptions say show and hide of layers is blocked on a locked page; the spec text of FR-005 does not name it → the plan follows "blocked" (analyst default); cases: TC-004
+- Question: Q-04: the spec's Clarifications say a lock by one user reaches the other users during the session; the status.md Q2 default is to propagate it, not only on load → the plan follows propagation during the session; cases: TC-025
+- Question: Q-05: the spec says the hint is "shown once"; implementation.md Q12 says once per page switch (Pages.js:2267 resets the flag) → the plan follows once per page switch; cases: TC-017
