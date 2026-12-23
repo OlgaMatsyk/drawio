@@ -1,9 +1,32 @@
-Status: draft
+Status: approved
 Story: page_lock
 Spec format: spec-kit
 Spec at: d181f9114e019438088d986e402edd28eed597d7
 Test cases pass: 2
 Implementation status: Status: ready (implementation/page_lock/status.md, pass 5)
+
+## Final status
+- Decision: approved
+- Reason: every blocking check passes: analysis.md is analyzed, 27 test cases exist, review.md is done, no existing test is missing, no Spec ID or ID change problem, no acceptance criterion is uncovered without a reason, and specs/001-page_lock is unchanged since Spec at.
+- Open questions for review: 6
+- Disputed P1 cases: TC-008 (Q-01), TC-017 (Q-05)
+
+## Questions for review
+- Q-01: the spec says "Delete" for a locked page's tab menu entry; the code has "Remove Page" → the plan follows "Remove Page" as the disabled entry; cases: TC-008, TC-020
+- Q-02: the spec does not say what the sketch theme shows for a locked page; only the footer page list shows the lock icon, no Lock page or Unlock page item → the plan follows the footer icon only; cases: TC-016
+- Q-03: the spec's Assumptions say show and hide of layers is blocked on a locked page; FR-005 does not name it → the plan follows "blocked" (analyst default); cases: TC-004
+- Q-04: the spec's Clarifications say a lock by one user reaches the other users during the session → the plan follows propagation during the session; cases: TC-025
+- Q-05: the spec says the hint is "shown once"; implementation.md Q12 says once per page switch → the plan follows once per page switch; cases: TC-017
+- Q-06: the spec (EC-4) does not say whether the tab menu can be used while the text editor is open → the plan assumes the menu is reachable and the lock closes the editor; cases: TC-023
+
+## Open findings
+- TC-007: the Existing test locked-page-allowed.spec.js::T4 does not assert print, Open Link, tooltip or Find without replace; Tests Creation must add the checks
+- TC-008: composed labels "Remove Page" and "Rename Page" are not literal in the files given; both source lines are cited
+- FR-008: print, Open Link, tooltip and Find without replace are not asserted by an existing test; analysis.md must name one or mark the item New
+- TR-004: Level is Unit level but the result is on screen; analysis.md should set UI or give a unit assertion
+- TR-005: same as TR-004 (hint shown in the status line)
+- TR-006: same as TR-004 (lock icon on the page tab)
+- TR-008: same as TR-004 (hint shown on screen)
 
 ## Story
 - Issue: https://github.com/OlgaMatsyk/drawio/issues/4; story merge request: https://github.com/OlgaMatsyk/drawio/pull/5; feature file: Feature Page Lock (story.md); specification: specs/001-page_lock/spec.md
