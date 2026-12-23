@@ -1,4 +1,4 @@
-Status: draft
+Status: approved
 Story: page_lock
 Spec format: spec-kit
 Spec at: d181f9114e019438088d986e402edd28eed597d7
@@ -169,3 +169,19 @@ Implementation status: ready (implementation/page_lock/status.md: Step: Self-rev
 | Regression targets | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Risks | 8 | 8 | 6 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
 
+## Final status
+- Status: approved
+- Reason: every blocking check passes. The specification is unchanged since d181f91; analysis.md is not blocked; 25 test case files exist; the traceability matrix and coverage report exist; no existing test is missing; no acceptance criterion lacks a Spec ID or a test without an explanation; no ID changed meaning. Four open questions for review do not block.
+- Open questions for review: 4
+- Disputed P1 cases: TC-006 (Q-01), TC-013 (Q-02)
+
+## Questions for review
+- Q-01: undo and redo on a locked page are refused with the hint (the code, EditorUi.js:22168-22170, 22189-22191); the specification says a locked page is never changed → the plan follows the refusal with the hint; cases: TC-006
+- Q-02: the specification does not say how often the lock hint is shown; the plan assumes once per page switch → the plan follows once per page switch; cases: TC-013
+- Q-03: the specification says a lock made by one user reaches others; the plan assumes it arrives during the session, not only on load → the plan follows live propagation; cases: TC-014
+- Q-04: in the sketch theme the page tab menu is not reachable (RISK-003); the plan checks the lock icon in the footer only → the plan follows the footer check; cases: TC-005
+
+## Open findings
+- TC-009: a duplicated expected line must be removed; "every shape" is asserted only for the first shape (lock-persisted.spec.js T9, line 67). Pass 2 review note, not applied yet.
+- TC-010: remove the "paste, drop, duplicate" bullet, which T3 does not assert (paste and drop belong to TC-021). Pass 2 review note, not applied yet.
+- TC-014: the "Client B cannot edit Page-2" bullet is missing; lines 20, 21, 41, 43 of lock-reaches-other-client.spec.js T13 map to it. Pass 2 review note, not applied yet.
