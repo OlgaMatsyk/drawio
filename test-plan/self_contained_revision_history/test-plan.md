@@ -1,4 +1,4 @@
-Status: draft
+Status: approved
 Story: self_contained_revision_history
 Spec format: spec-kit
 Spec at: 0a88ef49338c56acb28f6580354941802658f95b
@@ -155,3 +155,15 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 | Technical requirements | 2 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Regression targets | 2 | 2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Risks | 5 | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
+
+## Final status
+- Status: approved
+- Reason: every blocking check passes: analysis.md is "Status: analyzed", 22 TC files exist, coverage-report.md and traceability-matrix.md exist, review.md is "Status: done", the coverage checks are all 0 or matches, and the specification did not change after the plan (Spec at 0a88ef4, no diff).
+- Open questions for review: 1
+- Disputed P1 cases: none
+
+## Questions for review
+- Q-01: the specification says a save with history is "not noticeably slower" and gives no number; the case assumes more than 1 second longer is noticeable → the plan follows 1 second; cases: TC-022 (open)
+
+## Open findings
+- Reanalyze (review.md): AC-004 "the stored file is not written" is a storage round trip, so it is E2E; TC-004 is Level UI, its expected result checks the stored file.
