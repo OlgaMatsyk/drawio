@@ -25,6 +25,78 @@ const probes = {
 
 const xml = () => new XMLSerializer().serializeToString(window.__ui.editor.getGraphXml());
 
+const selectLinkedCell = () => {
+	const graph = window.__ui.editor.graph;
+	graph.setSelectionCell(graph.getChildVertices(graph.getDefaultParent())[0]);
+	window.__ui.updateActionStates();
+};
+
+test('On a locked page the text, style, data, link, tooltip, delete, cut, layer, cell-lock and replace paths are refused', async ({ page }) => {
+	await openFile(page, 'page-locked-link.drawio');
+	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[1]));
+	expect(await page.evaluate(() => window.__ui.isCurrentPageLocked())).toBe(true);
+
+	await page.evaluate(() => {
+		const graph = window.__ui.editor.graph;
+		const cell = graph.getChildVertices(graph.getDefaultParent())[0];
+		cell.value.setAttribute('label', 'Locked text');
+		cell.value.setAttribute('tooltip', 'Locked tooltip');
+		graph.refresh(cell);
+	});
+	const lockedXml = await page.evaluate(xml);
+	await page.evaluate(selectLinkedCell);
+
+	expect(await page.evaluate(() => window.__ui.editor.graph.getLabel(window.__ui.editor.graph.getSelectionCell()))).toBe('Locked text');
+	expect(await page.evaluate(() => window.__ui.editor.graph.getTooltipForCell(window.__ui.editor.graph.getSelectionCell()))).toBe('Locked tooltip');
+
+	const textBefore = await page.evaluate(() => window.__ui.editor.graph.getLabel(window.__ui.editor.graph.getSelectionCell()));
+	await page.evaluate(() => window.__ui.editor.graph.startEditingAtCell(window.__ui.editor.graph.getSelectionCell()));
+	expect(await page.evaluate(() => window.__ui.editor.graph.isEditing())).toBe(false);
+	expect(await page.evaluate(() => window.__ui.editor.graph.getLabel(window.__ui.editor.graph.getSelectionCell()))).toBe(textBefore);
+	expect(await page.evaluate(xml)).toBe(lockedXml);
+
+	for (const name of ['editStyle', 'editData', 'editLink', 'editTooltip', 'cut', 'delete', 'lockUnlock']) {
+		expect.soft(await page.evaluate((n) => window.__ui.actions.get(n)?.isEnabled() ?? 'not registered', name), name).toBe(false);
+	}
+	expect(await page.evaluate(xml)).toBe(lockedXml);
+	expect(await page.evaluate(() => window.__ui.editor.graph.isCellEditable(window.__ui.editor.graph.getSelectionCell()))).toBe(false);
+	expect(await page.evaluate(() => window.__ui.editor.graph.isCellMovable(window.__ui.editor.graph.getSelectionCell()))).toBe(false);
+	expect(await page.evaluate(() => window.__ui.editor.graph.isCellDeletable(window.__ui.editor.graph.getSelectionCell()))).toBe(false);
+	expect(await page.evaluate(xml)).toBe(lockedXml);
+
+	await page.evaluate(() => window.__ui.actions.get('delete').funct());
+	expect(await page.evaluate(() => window.__ui.editor.graph.getChildVertices(window.__ui.editor.graph.getDefaultParent()).length)).toBe(1);
+	expect(await page.evaluate(xml)).toBe(lockedXml);
+
+	const layerCount = await page.evaluate(() => window.__ui.editor.graph.model.getChildCount(window.__ui.editor.graph.model.getRoot()));
+	await page.evaluate(() => window.__ui.actions.get('layers').funct());
+	const addLayer = page.locator('[title="Add Layer"]').first();
+	await expect(addLayer).toBeVisible();
+	await addLayer.click();
+	expect(await page.evaluate(() => window.__ui.editor.graph.model.getChildCount(window.__ui.editor.graph.model.getRoot()))).toBe(layerCount);
+	expect(await page.evaluate(xml)).toBe(lockedXml);
+
+	const layerRow = page.getByRole('listitem').first();
+	await expect(layerRow.getByRole('button', { name: 'Hide' })).toBeDisabled();
+	await expect(layerRow.getByRole('button', { name: 'Lock/Unlock' })).toBeDisabled();
+	await expect(page.locator('a[title="Options"]').first()).toHaveClass(/mxDisabled/);
+	await expect(page.locator('a[title="Delete"]').first()).toHaveClass(/mxDisabled/);
+	await expect(layerRow).not.toHaveAttribute('draggable', 'true');
+	expect(await page.evaluate(() => window.__ui.editor.graph.model.getChildCount(window.__ui.editor.graph.model.getRoot()))).toBe(layerCount);
+	expect(await page.evaluate(xml)).toBe(lockedXml);
+
+	await layerRow.dblclick();
+	expect(await page.locator('[contenteditable="true"]').count()).toBe(0);
+	expect(await page.evaluate(xml)).toBe(lockedXml);
+
+	await page.evaluate(() => window.__ui.actions.get('findReplace').funct());
+	const findInput = page.locator('input[placeholder="Find"]').first();
+	await findInput.fill('Locked');
+	await findInput.press('Enter');
+	await expect(page.getByRole('button', { name: 'Replace', exact: true })).toBeDisabled();
+	expect(await page.evaluate(xml)).toBe(lockedXml);
+});
+
 test('T3: refused edits on a locked page; the same paths on the unlocked page 1 still work', async ({ page }) => {
 	await openFile(page, 'page-locked.drawio');
 
