@@ -235,5 +235,6 @@ Implementation status: Status: ready (implementation/page_lock/status.md, pass 5
 - Test titles T1 to T13 are the check IDs of quickstart.md, not TC IDs (test titles in test/e2e)
 - Items Q13, Q14 and Q15 of implementation.md wait for a person's confirmation at Implementation Review (implementation-review.md Notes)
 - Self-check: unit 26 passed, integration 16 passed; screenshots S7 and S9 are not taken by design (self-check.md, implementation-review.md)
+- Reanalyze lines of review.md for TR-004, TR-005, TR-006 and TR-008 were not applied: the rework comment on the task (2026-12-23 09:36) says to ignore them; TR-004 to TR-008 keep Level Unit level and their existing unit tests (review.md, rework comment)
 ## Counts
 Acceptance criteria: 12. Requirements: 40. Items by Level: E2E 9, UI 29, API 0, Unit level 9, Manual 1, Covered elsewhere 0, Blocked 0. Items with an existing test: 33.
