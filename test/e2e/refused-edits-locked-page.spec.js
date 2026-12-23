@@ -136,3 +136,36 @@ test('T3: refused edits on a locked page; the same paths on the unlocked page 1 
 	await page.evaluate(() => window.__ui.updateActionStates());
 	expect(await page.evaluate(probes.layoutMenuEnabled)).toBe(true);
 });
+
+test('On a locked page the page settings background, grid, guides, size and scale do not change', async ({ page }) => {
+	await openFile(page, 'page-locked.drawio');
+	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[1]));
+	expect(await page.evaluate(() => window.__ui.isCurrentPageLocked())).toBe(true);
+
+	const settings = () => page.evaluate(() => {
+		const graph = window.__ui.editor.graph;
+		return {
+			background: graph.background,
+			gridEnabled: graph.isGridEnabled(),
+			gridSize: graph.gridSize,
+			guidesEnabled: graph.graphHandler.guidesEnabled,
+			pageFormat: { width: graph.pageFormat.width, height: graph.pageFormat.height },
+			pageScale: graph.pageScale
+		};
+	});
+	const before = await settings();
+	const lockedXml = await page.evaluate(xml);
+
+	await page.evaluate(() => window.__ui.actions.get('pageSetup').funct());
+	await page.evaluate(() => window.__ui.editor.graph.setGridEnabled(true));
+	await page.locator('input[type=number]:visible').first().fill('20');
+	await page.getByRole('button', { name: 'Apply', exact: true }).click();
+
+	await page.evaluate(() => window.__ui.setBackgroundColor('#FFEECC'));
+	await page.evaluate(() => window.__ui.actions.get('guides').funct());
+	await page.evaluate(() => window.__ui.setPageFormat({ width: 1000, height: 800 }));
+	await page.evaluate(() => window.__ui.setPageScale(2));
+
+	expect(await settings()).toEqual(before);
+	expect(await page.evaluate(xml)).toBe(lockedXml);
+});
