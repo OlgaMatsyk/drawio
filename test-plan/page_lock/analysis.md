@@ -162,14 +162,14 @@ Implementation status: Status: ready (implementation/page_lock/status.md, pass 5
 | AC-1 | E2, E3, E6 | UI | drawio | yes | drawio:test/e2e/lock-page-from-tab.spec.js::T1: Lock page from the tab menu shows the lock icon and marks the file modified without a prompt | One screen, no save; asserted by T1 |
 | AC-2 | E2, E3 | UI | drawio | yes | drawio:test/e2e/lock-page-from-tab.spec.js::T2: Unlock page asks first; Cancel keeps the lock, confirming removes the icon | One screen; asserted by T2 |
 | AC-3 | E5, E7, E8, E9 | UI | drawio | yes | drawio:test/e2e/refused-edits-locked-page.spec.js::T3: refused edits on a locked page; the same paths on the unlocked page 1 still work | One screen, many paths; T3 asserts most of them |
-| AC-4 | E5, E7 | UI | drawio | yes | drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page selection, zoom, copy and export still work and the locked rectangle is exported | One screen; T4 asserts selection, copy and export |
+| AC-4 | E5, E7 | UI | drawio | yes | - | One screen; no existing test asserts selection, copy, export and print together |
 | AC-5 | E2, E11 | UI | drawio | yes | drawio:test/e2e/locked-page-tab-menu.spec.js::T5: a locked page tab menu disables Rename and Remove, keeps Move; Duplicate gives an unlocked copy | One screen; asserted by T5 |
-| AC-6 | E6, E7 | UI | drawio | yes | drawio:test/e2e/undo-locked-page.spec.js::T6: undo on a locked page does nothing and undo on an unlocked page works | One screen, no save; asserted by T6 |
+| AC-6 | E6, E7 | UI | drawio | yes | - | One screen, no save; no existing test asserts the whole result |
 | AC-7 | E1, E10 | E2E | drawio | yes | drawio:test/e2e/lock-persisted.spec.js::T7: a lock is saved as locked="1" on its page and reopens locked | Save and reopen |
 | AC-8 | E1 | E2E | drawio | yes | drawio:test/e2e/lock-persisted.spec.js::T8: a file with no locked attribute is saved without one | Save of a file from before the change |
 | AC-9 | E1, E2 | E2E | drawio | yes | drawio:test/e2e/lock-persisted.spec.js::T9: unlocking a page keeps the cell-level lock of its shapes and the file lock | Unlock, save and reopen |
 | AC-10 | E2, E3, E4 | UI | drawio | yes | drawio:test/e2e/locked-tab-themes.spec.js::T10 (read-only): a locked tab shows the icon and its menu offers neither Lock nor Unlock page | One screen per theme; T10 read-only asserts both sides |
-| AC-11 | E6, E5 | UI | drawio | yes | drawio:test/e2e/locked-page-delete-hint.spec.js::T11: a refused double-click or Delete on a locked page shows the hint | One screen; asserted by T11 |
+| AC-11 | E6, E5 | UI | drawio | yes | - | One screen; no existing test asserts the whole result |
 | AC-12 | E13 | Manual | drawio | yes | - | Checked by reading the diff against dev (quickstart T12); no product behaviour to automate |
 | FR-001 | E2 | UI | drawio | yes | drawio:test/e2e/locked-tab-themes.spec.js::T10 (read-only): a locked tab shows the icon and its menu offers neither Lock nor Unlock page | Menu items shown only when editable |
 | FR-002 | E2 | UI | drawio | yes | drawio:test/e2e/lock-page-from-tab.spec.js::T1: Lock page from the tab menu shows the lock icon and marks the file modified without a prompt | No prompt on lock |
@@ -178,14 +178,14 @@ Implementation status: Status: ready (implementation/page_lock/status.md, pass 5
 | FR-005 | E5, E7, E8 | UI | drawio | yes | drawio:test/e2e/refused-edits-locked-page.spec.js::T3: refused edits on a locked page; the same paths on the unlocked page 1 still work | Refused paths |
 | FR-006 | E5, E7 | UI | drawio | yes | - | Page settings (background, grid, guides, view, size, scale) are not asserted by any test |
 | FR-007 | E2, E11 | UI | drawio | yes | drawio:test/e2e/locked-page-tab-menu.spec.js::T5: a locked page tab menu disables Rename and Remove, keeps Move; Duplicate gives an unlocked copy | Rename, Remove, Move, Duplicate |
-| FR-008 | E5, E7 | UI | drawio | yes | drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page selection, zoom, copy and export still work and the locked rectangle is exported | Read-only actions |
-| FR-009 | E6, E7 | UI | drawio | yes | drawio:test/e2e/undo-locked-page.spec.js::T6: undo on a locked page does nothing and undo on an unlocked page works | Undo on locked page |
+| FR-008 | E5, E7 | UI | drawio | yes | drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page print, follow link, tooltip and Find without replace still work | Print, link, tooltip and Find |
+| FR-009 | E6, E7 | UI | drawio | yes | - | Undo and redo on a locked page; no existing test asserts redo or the whole result |
 | FR-010 | E5 | UI | drawio | yes | drawio:test/e2e/refused-edits-locked-page.spec.js::T3: refused edits on a locked page; the same paths on the unlocked page 1 still work | Control path on unlocked page |
 | FR-011 | E1, E2 | UI | drawio | yes | drawio:test/e2e/lock-page-from-tab.spec.js::T1: Lock page from the tab menu shows the lock icon and marks the file modified without a prompt | File marked changed |
 | FR-012 | E1, E10 | E2E | drawio | yes | drawio:test/e2e/lock-persisted.spec.js::T7: a lock is saved as locked="1" on its page and reopens locked | Save and reopen |
 | FR-013 | E1 | E2E | drawio | yes | drawio:test/e2e/lock-persisted.spec.js::T8: a file with no locked attribute is saved without one | Save of an unlocked file |
 | FR-014 | E1, E2 | E2E | drawio | yes | drawio:test/e2e/lock-persisted.spec.js::T9: unlocking a page keeps the cell-level lock of its shapes and the file lock | Independent lock kinds |
-| FR-015 | E6, E5 | UI | drawio | yes | drawio:test/e2e/locked-page-delete-hint.spec.js::T11: a refused double-click or Delete on a locked page shows the hint | Hint once |
+| FR-015 | E6, E5 | UI | drawio | yes | - | Hint once per page switch; no existing test asserts the whole result |
 | FR-016 | E12 | UI | drawio | yes | - | Strings are shown on screen; the unit test of the strings resource is not a UI test |
 | FR-018 | E12 | UI | drawio | yes | - | No screen-level test checks the security wording |
 | NFR-002 | E5, E6 | UI | drawio | yes | - | No test asserts that a lock failure does not stop a file from opening |
@@ -197,7 +197,7 @@ Implementation status: Status: ready (implementation/page_lock/status.md, pass 5
 | EC-4 | E5 | UI | drawio | yes | - | Text editor open when locked; no test |
 | EC-5 | E10 | E2E | drawio | yes | drawio:test/e2e/lock-reaches-other-client.spec.js::T13: a page lock change is sent as a locked attribute and applied by a second client | Two clients |
 | EC-6 | E1, E2 | E2E | drawio | yes | drawio:test/e2e/lock-persisted.spec.js::T9: unlocking a page keeps the cell-level lock of its shapes and the file lock | Cell lock kept |
-| EC-8 | E5 | UI | drawio | yes | drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page selection, zoom, copy and export still work and the locked rectangle is exported | Export keeps the locked page |
+| EC-8 | E5 | UI | drawio | yes | - | Export keeps the locked page; no existing test asserts it |
 | EC-9 | E1 | Unit level | drawio | yes | drawio:test/unit/page-lock.test.js::any other locked value reads as unlocked and is kept on save | Stored value only |
 | TR-001 | E1 | Unit level | drawio | yes | drawio:test/unit/page-lock.test.js::setPageLocked(true) writes locked="1" and setPageLocked(false) removes it | Stored attribute |
 | TR-002 | E1 | Unit level | drawio | yes | drawio:test/unit/page-lock.test.js::the page lock does not touch other attributes | Stored attributes |
@@ -236,4 +236,4 @@ Implementation status: Status: ready (implementation/page_lock/status.md, pass 5
 - Items Q13, Q14 and Q15 of implementation.md wait for a person's confirmation at Implementation Review (implementation-review.md Notes)
 - Self-check: unit 26 passed, integration 16 passed; screenshots S7 and S9 are not taken by design (self-check.md, implementation-review.md)
 ## Counts
-Acceptance criteria: 12. Requirements: 40. Items by Level: E2E 9, UI 29, API 0, Unit level 9, Manual 1, Covered elsewhere 0, Blocked 0. Items with an existing test: 39.
+Acceptance criteria: 12. Requirements: 40. Items by Level: E2E 9, UI 29, API 0, Unit level 9, Manual 1, Covered elsewhere 0, Blocked 0. Items with an existing test: 33.
