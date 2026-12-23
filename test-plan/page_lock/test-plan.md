@@ -2,7 +2,7 @@ Status: draft
 Story: page_lock
 Spec format: spec-kit
 Spec at: d181f9114e019438088d986e402edd28eed597d7
-Test cases pass: 3
+Test cases pass: 4
 Implementation status: Status: ready (implementation/page_lock/status.md, pass 5)
 
 ## Story
@@ -158,7 +158,7 @@ Implementation status: Status: ready (implementation/page_lock/status.md, pass 5
 - [TC-004](test-cases/TC-004.md) On a locked page the other editing paths are refused: text, style, Edit Data, Edit Link, Edit Tooltip, delete, cut, layers, cell lock and replace (P2, negative, new)
 - [TC-005](test-cases/TC-005.md) On a locked page the page settings (background, grid, guides, view, size, scale) do not change (P2, negative, new)
 - [TC-006](test-cases/TC-006.md) On a locked page selection, zoom, copy and export still work and the locked page's shapes are exported (P1, positive, new)
-- [TC-007](test-cases/TC-007.md) On a locked page print, follow a link, show its tooltip, switch page and use Find without replace still work (P2, positive, reuse: drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page print, follow link, tooltip and Find without replace still work)
+- [TC-007](test-cases/TC-007.md) On a locked page print, follow a link, show its tooltip and use Find without replace still work (P2, positive, reuse: drawio:test/e2e/locked-page-allowed.spec.js::T4: on a locked page print, follow link, tooltip and Find without replace still work)
 - [TC-008](test-cases/TC-008.md) The tab menu of a locked page disables Rename and Remove, keeps Move, and Duplicate makes an unlocked copy (P1, positive, reuse: drawio:test/e2e/locked-page-tab-menu.spec.js::T5: a locked page tab menu disables Rename and Remove, keeps Move; Duplicate gives an unlocked copy)
 - [TC-009](test-cases/TC-009.md) Undo and redo on a locked page leave it unchanged; undo on an unlocked page still works; lock and unlock are not in the undo history (P1, positive, new)
 - [TC-013](test-cases/TC-013.md) On a read-only diagram the tab menu of a locked page offers neither Lock page nor Unlock page, and the lock icon is still shown (P1, negative, reuse: drawio:test/e2e/locked-tab-themes.spec.js::T10 (read-only): a locked tab shows the icon and its menu offers neither Lock nor Unlock page)

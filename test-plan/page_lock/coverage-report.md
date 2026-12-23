@@ -2,7 +2,7 @@
 
 Story: page_lock
 Spec at: d181f9114e019438088d986e402edd28eed597d7
-Test cases pass: 3
+Test cases pass: 4
 
 ## Coverage
 
