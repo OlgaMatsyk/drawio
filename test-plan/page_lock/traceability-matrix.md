@@ -1,8 +1,8 @@
 # Traceability matrix
 
-Story: page_lock (https://github.com/OlgaMatsyk/drawio/issues/4)
-Spec at: 47e83150796520bdb5dcae25f59e7bc50b480508
-Test cases pass: 1
+Story: page_lock (issue: https://github.com/OlgaMatsyk/drawio/issues/4, merge request: https://github.com/OlgaMatsyk/drawio/pull/5, specification: specs/001-page_lock/spec.md)
+Spec at: d181f9114e019438088d986e402edd28eed597d7
+Test cases pass: 2
 
 ## Matrix
 
@@ -42,21 +42,19 @@ Test cases pass: 1
 | - | EC-1 | [TC-017](test-cases/TC-017.md) | E2E/UI | Playwright (browser) | drawio |  |
 | - | EC-2 | [TC-017](test-cases/TC-017.md) | E2E/UI | Playwright (browser) | drawio |  |
 | - | EC-4 | [TC-018](test-cases/TC-018.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | EC-7 | [TC-018](test-cases/TC-018.md) | E2E/UI | Playwright (browser) | drawio |  |
 | - | EC-11 | [TC-019](test-cases/TC-019.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | EC-12 | [TC-020](test-cases/TC-020.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | TR-002 | [TC-020](test-cases/TC-020.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | NFR-003 | [TC-020](test-cases/TC-020.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | TR-003 | [TC-021](test-cases/TC-021.md) | E2E/UI | Playwright (browser) | drawio |  |
-| - | TR-004 | [TC-021](test-cases/TC-021.md) | E2E/UI | Playwright (browser) | drawio |  |
+| - | EC-7 | [TC-022](test-cases/TC-022.md) | E2E/UI | Playwright (browser) | drawio |  |
+| - | EC-12 | - | - | node:test (Node built-in runner) | drawio | drawio:test/unit/page-lock.test.js::any other locked value reads as unlocked and is kept on save |
 | - | TR-001 | - | - | node:test (Node built-in runner) | drawio | drawio:test/unit/page-lock.test.js::locked="1" reads as locked |
+| - | TR-002 | - | - | node:test (Node built-in runner) | drawio | drawio:test/unit/page-lock.test.js::any other locked value reads as unlocked and is kept on save |
+| - | TR-004 | - | - | node:test (Node built-in runner) | drawio | drawio:test/unit/page-lock-sync-and-strings.test.js::the page attribute sync applies locked="1" and clears it on an empty value |
 
 ## Not covered
 
-- REG-004 (no test is planned for this regression target in pass 1)
-- RISK-005 (no test is planned for this risk in pass 1)
-- RISK-006 (no test is planned for this risk in pass 1)
-- RISK-007 (no test is planned for this risk in pass 1)
+- REG-004 (Rename, Remove and Duplicate on unlocked pages: no E2E case in pass 2; the unit test on duplicate of an unlocked page covers the copy only)
+- RISK-005 (undo or redo over a step that spans two pages: no case; the existing test T6 covers one page only)
+- RISK-006 (the feature file names drawio-clean for AC-12 while the repository has src/main/webapp/js: a question for analysis.md, not product behaviour; no case can check it)
+- RISK-007 (the feature file lists no test/ paths for AC-12; AC-12 is a repository check at Level Manual, so no case)
 
 ## Item IDs
 
