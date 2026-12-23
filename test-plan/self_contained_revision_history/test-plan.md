@@ -2,7 +2,7 @@ Status: draft
 Story: self_contained_revision_history
 Spec format: spec-kit
 Spec at: 0a88ef49338c56acb28f6580354941802658f95b
-Test cases pass: 2
+Test cases pass: 3
 Implementation status: ready (implementation/self_contained_revision_history/status.md, Step: Self-review, Pass: 2)
 ## Story
 - Issue: https://github.com/OlgaMatsyk/drawio/issues/2; story merge request: https://github.com/OlgaMatsyk/drawio/pull/3; feature file: features/Feature Self-Contained Revision History.md; specification: specs/001-self_contained_revision_history/spec.md
@@ -54,7 +54,7 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
   - FR-005: existing test drawio:tests/unit/revisions.test.js::trimming drops the oldest snapshots until the size limit holds
   - EC-4: existing test drawio:tests/unit/revisions.test.js::trimming keeps at most the newest ten snapshots
   - TR-002: existing test drawio:tests/unit/revisions.test.js::limits are defined once
-- Unit level: NFR-002: no unit test (the cached revisionCount is not asserted by any test); traced in the matrix, no case
+- Unit level: none (no item has Level Unit level)
 - Not automated: AC-008 (Manual): a diff check on the change set, not an application behaviour; checked by review of the diff
 - Not automated: FR-026 (Manual): a diff check (AC-008); no test runs against the cloud or desktop code
 - Not automated: FR-029 (Manual): a diff check (AC-008)
@@ -62,7 +62,7 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 ## Automation scope
 | Level | Automation | Tool | Repository | Tooling | P1 | P2 | P3 | Not runnable now | Reuse | Update | New |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| E2E | E2E/UI | Playwright Test (browser) | drawio | established (added by the story) | 10 | 9 | 1 | 0 | 1 | 10 | 9 |
+| E2E | E2E/UI | Playwright Test (browser) | drawio | established (added by the story) | 10 | 10 | 1 | 0 | 1 | 10 | 10 |
 | UI | E2E/UI | Playwright Test (browser) | drawio | established (added by the story) | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 - Tool source: E2E: tests/playwright.config.js, tests/integration/*.spec.js; UI: tests/integration/revision-list.spec.js (no DOM-rendering tool exists in the repository); API: none, drawio has the web user interface only (role front)
 ## Tooling to set up
@@ -140,6 +140,7 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 - [TC-020](test-cases/TC-020.md) a file that fails to load still opens when its snapshots are read (P2, negative, new)
 - [TC-021](test-cases/TC-021.md) a two-page file keeps one snapshot that covers both pages (P2, edge, new)
 - [TC-022](test-cases/TC-022.md) saving a typical diagram with history is not noticeably slower than without it (P2, positive, new)
+- [TC-023](test-cases/TC-023.md) the status bar link keeps the snapshot count of the stored file while the diagram is edited but not saved (P2, positive, new)
 ### UI
 - [TC-004](test-cases/TC-004.md) selecting a version in the Revision History dialog previews it without changing the file (P1, positive, new)
 ## Traceability
@@ -148,10 +149,9 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 |---|---|---|---|---|---|---|---|---|---|---|
 | Acceptance criteria | 17 | 17 | 16 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Functional requirements | 30 | 30 | 26 | 0 | 2 | 2 | 0 | 0 | 0 | 0 |
-| Non-functional requirements | 3 | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Non-functional requirements | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Success criteria | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | Edge cases | 4 | 2 | 1 | 0 | 0 | 1 | 0 | 2 | 0 | 0 |
 | Technical requirements | 2 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Regression targets | 2 | 2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Risks | 5 | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
-

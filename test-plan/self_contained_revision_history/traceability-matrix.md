@@ -2,7 +2,7 @@
 
 Story: self_contained_revision_history (issue: https://github.com/OlgaMatsyk/drawio/issues/2, merge request: https://github.com/OlgaMatsyk/drawio/pull/3, specification: specs/001-self_contained_revision_history/spec.md)
 Spec at: 0a88ef49338c56acb28f6580354941802658f95b
-Test cases pass: 1
+Test cases pass: 3
 
 ## Matrix
 
@@ -45,9 +45,9 @@ Test cases pass: 1
 | - | FR-028 | [TC-020](test-cases/TC-020.md) | E2E/UI | Playwright Test (browser) | drawio |  |
 | - | EC-3 | [TC-021](test-cases/TC-021.md) | E2E/UI | Playwright Test (browser) | drawio |  |
 | - | NFR-001 | [TC-022](test-cases/TC-022.md) | E2E/UI | Playwright Test (browser) | drawio |  |
+| - | NFR-002 | [TC-023](test-cases/TC-023.md) | E2E/UI | Playwright Test (browser) | drawio |  |
 | - | FR-002 | - | - | node:test (Node built-in) | drawio | drawio:tests/unit/revisions.test.js::trimming keeps at most the newest ten snapshots |
 | - | FR-005 | - | - | node:test (Node built-in) | drawio | drawio:tests/unit/revisions.test.js::trimming drops the oldest snapshots until the size limit holds |
-| - | NFR-002 | - | - | - | drawio | not automated: Unit level, no unit test (see analysis.md) |
 | - | EC-4 | - | - | node:test (Node built-in) | drawio | drawio:tests/unit/revisions.test.js::trimming keeps at most the newest ten snapshots |
 | - | TR-002 | - | - | node:test (Node built-in) | drawio | drawio:tests/unit/revisions.test.js::limits are defined once |
 

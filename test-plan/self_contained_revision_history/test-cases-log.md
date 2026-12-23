@@ -19,3 +19,14 @@
 - R3 → the composed visible titles quoted by template with both code places in Sources (TC-003, TC-006, TC-009, TC-010, TC-011, TC-016)
 - R9 → none
 - Question: Q-01: the specification says a save with history is "not noticeably slower" and gives no number; the case assumes more than 1 second longer is noticeable → the plan follows 1 second; cases: TC-022
+
+## Pass 3
+- Added: TC-023
+- Changed: none
+- Withdrawn: none
+- Not covered: RISK-003 (the shared DrawioFile.js and EditorUi.js edits reach the desktop app, which has no test; checked by review of the diff, REG-002 Manual)
+- Not covered: RISK-004 (FR-029 limits the change to the web app while tests/ sits at the repository root; checked by review of the diff, AC-008 and FR-029 Manual)
+- Not covered: RISK-005 (the BA task names drawio-clean/src/main/webapp, the repository has src/main/webapp; decided in the specification as Q1, no test can show the path)
+- Not covered: REG-002 (Level Manual: no test runs the desktop app; checked by review of the diff)
+- Rework: NFR-002 Level changed from Unit level to E2E (analysis.md, commit 1e18f7c: its count is visible in the status bar and dialog title) → TC-023 added as new (no Existing test)
+- Question: Q-01: the specification says a save with history is "not noticeably slower" and gives no number; the case assumes more than 1 second longer is noticeable → the plan follows 1 second; cases: TC-022
