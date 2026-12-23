@@ -190,7 +190,7 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 | AC-010 | E-005, E-004, E-001 | E2E | drawio | yes | - | - |
 | AC-011 | E-007, E-004, E-001 | E2E | drawio | yes | - | - |
 | AC-012 | E-004, E-002, E-003 | E2E | drawio | yes | - | - |
-| AC-013 | E-001, E-002, E-003, E-007 | E2E | drawio | yes | - | - |
+| AC-013 | E-001, E-002, E-003, E-007 | E2E | drawio | yes | drawio:tests/integration/save-failures.spec.js::a replaced version over the size limit is not kept and the save still succeeds | - |
 | AC-014 | E-003, E-007 | E2E | drawio | yes | drawio:tests/integration/save-failures.spec.js::a browser-storage file that refuses the history is stored again without it | - |
 | AC-015 | E-004 | E2E | drawio | yes | - | - |
 | AC-016 | E-001, E-002, E-003 | E2E | drawio | yes | - | - |
@@ -203,7 +203,7 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 | FR-006 | E-002, E-003 | E2E | drawio | yes | - | - |
 | FR-007 | E-002, E-003 | E2E | drawio | yes | - | the retry after a conflict has no test (implementation.md Differences) |
 | FR-008 | E-004 | E2E | drawio | yes | - | - |
-| FR-009 | E-001, E-002, E-003 | E2E | drawio | yes | - | - |
+| FR-009 | E-001, E-002, E-003 | E2E | drawio | yes | drawio:tests/integration/save-failures.spec.js::a replaced version over the size limit is not kept and the save still succeeds | - |
 | FR-010 | E-003 | E2E | drawio | yes | drawio:tests/integration/save-failures.spec.js::a browser-storage file that refuses the history is stored again without it | - |
 | FR-011 | E-001 | E2E | drawio | yes | - | - |
 | FR-012 | E-001 | E2E | drawio | yes | - | - |
