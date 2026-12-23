@@ -508,10 +508,6 @@ StorageFile.prototype.writeFile = function(title, success, error)
 };
 
 /**
- * Renames the file by saving it with the given title and deleting the file
- * with the old title.
- */
-/**
  * Revision history of a browser-storage file is kept in the stored entry.
  */
 StorageFile.prototype.isRevisionHistorySupported = function()
@@ -546,6 +542,10 @@ StorageFile.prototype.getRevisions = function(success, error)
 	success(revs, mxUtils.bind(this, this.restoreRevisionData));
 };
 
+/**
+ * Renames the file by saving it with the given title and deleting the file
+ * with the old title.
+ */
 StorageFile.prototype.rename = function(title, success, error)
 {
 	var oldTitle = this.getTitle();
