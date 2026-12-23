@@ -49,3 +49,69 @@ test('an export of a file with history carries no revision and the stored file k
 	expect(result.exported).toContain('<mxfile');
 	expect(result.exported).not.toContain('<revision');
 });
+
+test('a file with two revisions exports without revision elements while its stored data keeps them', async ({ page }) => {
+	const requests = [];
+	page.on('request', (request) => requests.push(request.url() + ' ' + (request.postData() || '')));
+	const result = await page.evaluate(async () => {
+		const ui = window.__ui;
+		const graph = ui.editor.graph;
+		const writes = [];
+		const handle = {
+			createWritable: async () => ({
+				write: async (data) => { writes.push(data); },
+				close: async () => {},
+				abort: async () => {}
+			}),
+			getFile: async () => ({ lastModified: 1, name: 'export-two.drawio' })
+		};
+		const diagram = (label) => '<mxfile><diagram id="d1" name="Page-1"><mxGraphModel><root>' +
+			'<mxCell id="0"/><mxCell id="1" parent="0"/>' +
+			'<mxCell id="2" value="' + label + '" vertex="1" parent="1"><mxGeometry x="0" y="0" width="80" height="30" as="geometry"/></mxCell>' +
+			'</root></mxGraphModel></diagram></mxfile>';
+		const waitFor = async (cond) => {
+			for (let i = 0; i < 300 && !cond(); i++) await new Promise((r) => setTimeout(r, 50));
+		};
+		ui.setFileData(diagram('first'));
+		const file = new LocalFile(ui, ui.getFileData(), 'export-two.drawio', false, handle, { lastModified: 1 }, true);
+		ui.fileLoaded(file);
+		for (const label of ['second', 'third']) {
+			ui.setFileData(diagram(label));
+			const before = writes.length;
+			ui.actions.get('save').funct();
+			await waitFor(() => writes.length > before);
+		}
+
+		const captured = {};
+		const formats = ['xml', 'html', 'svg'];
+		ui.saveData = (filename, format, data) => { captured[format] = data; };
+		for (const format of formats) {
+			ui.downloadFile(format, true);
+		}
+		await waitFor(() => formats.every((f) => captured[f] != null));
+
+		const copied = [];
+		navigator.clipboard.writeText = async (text) => { copied.push(String(text)); };
+		graph.selectAll();
+		ui.actions.get('copy').funct();
+		await waitFor(() => copied.length > 0);
+
+		const stored = writes[writes.length - 1];
+		return {
+			storedRevisions: (stored.match(/<revision\b/g) || []).length,
+			exported: Object.fromEntries(formats.map((f) => [f, captured[f] == null ? null : String(captured[f]).slice(0, 200000)])),
+			copied: copied.length ? copied[0] : null
+		};
+	});
+
+	expect(result.storedRevisions).toBe(2);
+	for (const request of requests) {
+		expect.soft(request, 'request sent during the export steps').not.toContain('<revision');
+	}
+	for (const format of ['xml', 'html', 'svg']) {
+		expect.soft(result.exported[format], format).not.toBeNull();
+		expect.soft(result.exported[format] || '', format).not.toContain('<revision');
+	}
+	expect.soft(result.copied, 'copy').not.toBeNull();
+	expect.soft(result.copied || '', 'copy').not.toContain('<revision');
+});
