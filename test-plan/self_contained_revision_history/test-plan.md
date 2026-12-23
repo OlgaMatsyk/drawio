@@ -1,8 +1,8 @@
-Status: approved
+Status: draft
 Story: self_contained_revision_history
 Spec format: spec-kit
 Spec at: 0a88ef49338c56acb28f6580354941802658f95b
-Test cases pass: 3
+Test cases pass: 5
 Implementation status: ready (implementation/self_contained_revision_history/status.md, Step: Self-review, Pass: 2)
 ## Story
 - Issue: https://github.com/OlgaMatsyk/drawio/issues/2; story merge request: https://github.com/OlgaMatsyk/drawio/pull/3; feature file: features/Feature Self-Contained Revision History.md; specification: specs/001-self_contained_revision_history/spec.md
@@ -62,7 +62,7 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 ## Automation scope
 | Level | Automation | Tool | Repository | Tooling | P1 | P2 | P3 | Not runnable now | Reuse | Update | New |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| E2E | E2E/UI | Playwright Test (browser) | drawio | established (added by the story) | 10 | 10 | 1 | 0 | 1 | 10 | 10 |
+| E2E | E2E/UI | Playwright Test (browser) | drawio | established (added by the story) | 10 | 10 | 1 | 0 | 1 | 0 | 20 |
 | UI | E2E/UI | Playwright Test (browser) | drawio | established (added by the story) | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 - Tool source: E2E: tests/playwright.config.js, tests/integration/*.spec.js; UI: tests/integration/revision-list.spec.js (no DOM-rendering tool exists in the repository); API: none, drawio has the web user interface only (role front)
 ## Tooling to set up
@@ -120,21 +120,21 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 ## Test cases
 - [Shared setups](test-cases/setups.md)
 ### E2E
-- [TC-001](test-cases/TC-001.md) a device file saved twice keeps the replaced versions as two revision elements after the pages (P1, positive, update: drawio:tests/integration/device-save.spec.js::saving a device file keeps the replaced version as a snapshot)
-- [TC-002](test-cases/TC-002.md) a browser-storage file saved twice keeps two snapshots of the replaced versions in its stored entry (P1, positive, update: drawio:tests/integration/storage-save.spec.js::saving a browser-storage file keeps the replaced version in the stored entry)
-- [TC-003](test-cases/TC-003.md) the Revision History dialog of a device file lists Current first, then the snapshots newest first (P1, positive, update: drawio:tests/integration/revision-list.spec.js::a device file lists its snapshot and then the current content)
-- [TC-005](test-cases/TC-005.md) a restore of a device file with a pending autosave loads the version without writing the file (P1, positive, update: drawio:tests/integration/restore.spec.js::a restore of a device file loads the snapshot without writing the file)
+- [TC-001](test-cases/TC-001.md) a device file saved twice keeps the replaced versions as two revision elements after the pages (P1, positive, new)
+- [TC-002](test-cases/TC-002.md) a browser-storage file saved twice keeps two snapshots of the replaced versions in its stored entry (P1, positive, new)
+- [TC-003](test-cases/TC-003.md) the Revision History dialog of a device file lists Current first, then the snapshots newest first (P1, positive, new)
+- [TC-005](test-cases/TC-005.md) a restore of a device file with a pending autosave loads the version without writing the file (P1, positive, new)
 - [TC-006](test-cases/TC-006.md) twelve saves keep ten snapshots and drop the two oldest (P1, edge, new)
-- [TC-007](test-cases/TC-007.md) Remove Revision History in the File menu asks for confirmation and the next save writes no history (P1, positive, update: drawio:tests/integration/remove-history.spec.js::removing the revision history of a device file takes effect on the next save)
+- [TC-007](test-cases/TC-007.md) Remove Revision History in the File menu asks for confirmation and the next save writes no history (P1, positive, new)
 - [TC-009](test-cases/TC-009.md) a file without snapshots opens unchanged and its dialog lists no rows (P2, edge, new)
-- [TC-010](test-cases/TC-010.md) the status bar link and the dialog title show the number of kept snapshots after each change (P1, positive, update: drawio:tests/integration/revision-count.spec.js::a device file shows its snapshot count in the status bar and the dialog title)
+- [TC-010](test-cases/TC-010.md) the status bar link and the dialog title show the number of kept snapshots after each change (P1, positive, new)
 - [TC-011](test-cases/TC-011.md) the status text between All changes saved and the history link has a visible gap, and the link is hidden in other states (P2, edge, new)
-- [TC-012](test-cases/TC-012.md) the first save of a new diagram keeps no snapshot and the second save keeps one (P2, edge, update: drawio:tests/integration/load-stored.spec.js::a new file that was never loaded keeps no snapshot on its first save)
-- [TC-013](test-cases/TC-013.md) a replaced version over the limit is not kept, the oldest snapshots are dropped to keep the history under the limit, and the user is told (P2, edge, update: drawio:tests/integration/save-failures.spec.js::a replaced version over the size limit is not kept and the save still succeeds)
+- [TC-012](test-cases/TC-012.md) the first save of a new diagram keeps no snapshot and the second save keeps one (P2, edge, new)
+- [TC-013](test-cases/TC-013.md) a replaced version over the limit is not kept, the oldest snapshots are dropped to keep the history under the limit, and the user is told (P2, edge, new)
 - [TC-014](test-cases/TC-014.md) a browser-storage write that the storage refuses stores the diagram again without history and shows the message (P1, negative, reuse: drawio:tests/integration/save-failures.spec.js::a browser-storage file that refuses the history is stored again without it)
-- [TC-015](test-cases/TC-015.md) PNG, SVG, HTML, XML, Copy and Publish carry no revision element while the stored file keeps it (P1, regression, update: drawio:tests/integration/export-no-history.spec.js::an export of a file with history carries no revision and the stored file keeps it)
+- [TC-015](test-cases/TC-015.md) PNG, SVG, HTML, XML, Copy and Publish carry no revision element while the stored file keeps it (P1, regression, new)
 - [TC-016](test-cases/TC-016.md) a file with one unreadable snapshot of three opens with its diagram and lists the two readable snapshots (P2, negative, new)
-- [TC-017](test-cases/TC-017.md) a restore followed by a save keeps the file as stored before the restore in one new snapshot (P1, positive, update: drawio:tests/integration/restore.spec.js::a restore of a device file loads the snapshot without writing the file)
+- [TC-017](test-cases/TC-017.md) a restore followed by a save keeps the file as stored before the restore in one new snapshot (P1, positive, new)
 - [TC-018](test-cases/TC-018.md) a save retried after a conflict adds no second snapshot (P2, edge, new)
 - [TC-019](test-cases/TC-019.md) a Google Drive file keeps its Revision History title and its status text (P3, regression, new)
 - [TC-020](test-cases/TC-020.md) a file that fails to load still opens when its snapshots are read (P2, negative, new)
@@ -156,14 +156,3 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 | Regression targets | 2 | 2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Risks | 5 | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 
-## Final status
-- Status: approved
-- Reason: every blocking check passes: analysis.md is "Status: analyzed", 22 TC files exist, coverage-report.md and traceability-matrix.md exist, review.md is "Status: done", the coverage checks are all 0 or matches, and the specification did not change after the plan (Spec at 0a88ef4, no diff).
-- Open questions for review: 1
-- Disputed P1 cases: none
-
-## Questions for review
-- Q-01: the specification says a save with history is "not noticeably slower" and gives no number; the case assumes more than 1 second longer is noticeable → the plan follows 1 second; cases: TC-022 (open)
-
-## Open findings
-- Reanalyze (review.md): AC-004 "the stored file is not written" is a storage round trip, so it is E2E; TC-004 is Level UI, its expected result checks the stored file.

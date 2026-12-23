@@ -36,3 +36,16 @@
 - Changed: none
 - Withdrawn: none
 - Reanalyze (analysis.md, not a case fix): AC-004 stored-file check is a round trip, so the item is E2E (review.md)
+
+## Pass 5
+- Added: none
+- Changed: TC-001 (step 1 removed, so the file is saved twice only once by SU-03), TC-002, TC-003, TC-005, TC-007, TC-010, TC-012, TC-013, TC-015, TC-017 (Test action update → new, Existing test "-", "## Test check" removed)
+- Withdrawn: none
+- Not covered: RISK-003 (the shared DrawioFile.js and EditorUi.js edits reach the desktop app, which has no test; checked by review of the diff, REG-002 Manual)
+- Not covered: RISK-004 (FR-029 limits the change to the web app while tests/ sits at the repository root; checked by review of the diff, AC-008 and FR-029 Manual)
+- Not covered: RISK-005 (the BA task names drawio-clean/src/main/webapp, the repository has src/main/webapp; decided in the specification as Q1, no test can show the path)
+- Not covered: REG-002 (Level Manual: no test runs the desktop app; checked by review of the diff)
+- R1 → rework comment: every update case set to Test action new with Existing test "-" (10 cases); TC-001 step 1 (the extra save) removed. Analysis Existing test change was already in analysis.md (commit 1d8e741); the Reanalyze line in review.md is ignored as asked
+- R3 → the composed visible titles quoted by template with both code places in Sources (TC-003, TC-006, TC-009, TC-010, TC-011, TC-016)
+- R9 → none
+- Question: Q-01: the specification says a save with history is "not noticeably slower" and gives no number; the case assumes more than 1 second longer is noticeable → the plan follows 1 second; cases: TC-022

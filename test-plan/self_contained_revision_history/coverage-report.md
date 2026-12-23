@@ -2,7 +2,7 @@
 
 Story: self_contained_revision_history
 Spec at: 0a88ef49338c56acb28f6580354941802658f95b
-Test cases pass: 4
+Test cases pass: 5
 
 ## Coverage
 
@@ -21,7 +21,7 @@ Test cases pass: 4
 
 | Level | P1 | P2 | P3 | Total | Not runnable now | Reuse | Update | New |
 |---|---|---|---|---|---|---|---|---|
-| E2E | 10 | 10 | 1 | 21 | 0 | 1 | 10 | 10 |
+| E2E | 10 | 10 | 1 | 21 | 0 | 1 | 0 | 20 |
 | UI | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
 
 ## Checks

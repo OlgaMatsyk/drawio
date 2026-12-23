@@ -2,7 +2,7 @@
 
 Story: self_contained_revision_history (issue: https://github.com/OlgaMatsyk/drawio/issues/2, merge request: https://github.com/OlgaMatsyk/drawio/pull/3, specification: specs/001-self_contained_revision_history/spec.md)
 Spec at: 0a88ef49338c56acb28f6580354941802658f95b
-Test cases pass: 4
+Test cases pass: 5
 
 ## Matrix
 
@@ -12,14 +12,14 @@ Test cases pass: 4
 | AC-001 | FR-003 | [TC-001](test-cases/TC-001.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/device-save.spec.js::saving a device file keeps the replaced version as a snapshot |
 | AC-001 | FR-004 | [TC-001](test-cases/TC-001.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/device-save.spec.js::saving a device file keeps the replaced version as a snapshot |
 | AC-001 | FR-006 | [TC-001](test-cases/TC-001.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/device-save.spec.js::saving a device file keeps the replaced version as a snapshot |
-| - | TR-001 | [TC-001](test-cases/TC-001.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/device-save.spec.js::saving a device file keeps the replaced version as a snapshot |
+| - | TR-001 | [TC-001](test-cases/TC-001.md) | E2E/UI | Playwright Test (browser) | drawio |  |
 | AC-002 | - | [TC-002](test-cases/TC-002.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/storage-save.spec.js::saving a browser-storage file keeps the replaced version in the stored entry |
 | AC-003 | FR-013 | [TC-003](test-cases/TC-003.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/revision-list.spec.js::a device file lists its snapshot and then the current content |
 | AC-003 | FR-014 | [TC-003](test-cases/TC-003.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/revision-list.spec.js::a device file lists its snapshot and then the current content |
 | AC-004 | FR-015 | [TC-004](test-cases/TC-004.md) | E2E/UI | Playwright Test (browser) | drawio |  |
 | AC-005 | FR-016 | [TC-005](test-cases/TC-005.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/restore.spec.js::a restore of a device file loads the snapshot without writing the file |
-| - | NFR-003 | [TC-005](test-cases/TC-005.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/restore.spec.js::a restore of a device file loads the snapshot without writing the file |
-| - | RISK-002 | [TC-005](test-cases/TC-005.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/restore.spec.js::a restore of a device file loads the snapshot without writing the file |
+| - | NFR-003 | [TC-005](test-cases/TC-005.md) | E2E/UI | Playwright Test (browser) | drawio |  |
+| - | RISK-002 | [TC-005](test-cases/TC-005.md) | E2E/UI | Playwright Test (browser) | drawio |  |
 | AC-006 | FR-002 | [TC-006](test-cases/TC-006.md) | E2E/UI | Playwright Test (browser) | drawio |  |
 | AC-007 | FR-018 | [TC-007](test-cases/TC-007.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/remove-history.spec.js::removing the revision history of a device file takes effect on the next save |
 | AC-007 | FR-019 | [TC-007](test-cases/TC-007.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/remove-history.spec.js::removing the revision history of a device file takes effect on the next save |
@@ -33,10 +33,10 @@ Test cases pass: 4
 | AC-013 | FR-002 | [TC-013](test-cases/TC-013.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/save-failures.spec.js::a replaced version over the size limit is not kept and the save still succeeds |
 | AC-013 | FR-005 | [TC-013](test-cases/TC-013.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/save-failures.spec.js::a replaced version over the size limit is not kept and the save still succeeds |
 | AC-013 | FR-009 | [TC-013](test-cases/TC-013.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/save-failures.spec.js::a replaced version over the size limit is not kept and the save still succeeds |
-| - | FR-025 | [TC-013](test-cases/TC-013.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/save-failures.spec.js::a replaced version over the size limit is not kept and the save still succeeds |
+| - | FR-025 | [TC-013](test-cases/TC-013.md) | E2E/UI | Playwright Test (browser) | drawio |  |
 | AC-014 | FR-010 | [TC-014](test-cases/TC-014.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/save-failures.spec.js::a browser-storage file that refuses the history is stored again without it |
 | AC-015 | FR-027 | [TC-015](test-cases/TC-015.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/export-no-history.spec.js::an export of a file with history carries no revision and the stored file keeps it |
-| - | FR-030 | [TC-015](test-cases/TC-015.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/export-no-history.spec.js::an export of a file with history carries no revision and the stored file keeps it |
+| - | FR-030 | [TC-015](test-cases/TC-015.md) | E2E/UI | Playwright Test (browser) | drawio |  |
 | AC-016 | FR-011 | [TC-016](test-cases/TC-016.md) | E2E/UI | Playwright Test (browser) | drawio |  |
 | AC-017 | FR-017 | [TC-017](test-cases/TC-017.md) | E2E/UI | Playwright Test (browser) | drawio | drawio:tests/integration/restore.spec.js::a restore of a device file loads the snapshot without writing the file |
 | - | FR-007 | [TC-018](test-cases/TC-018.md) | E2E/UI | Playwright Test (browser) | drawio |  |
