@@ -182,3 +182,75 @@ test('a restore of a device file with a pending autosave loads the version witho
 	expect(result.autosaveScheduled).toBe(false);
 	expect(result.currentCells).toEqual(result.snapshotCells);
 });
+
+test('a restore followed by a save keeps the file as stored before the restore in one new snapshot', async ({ page }) => {
+	await page.evaluate(async () => {
+		const ui = window.__ui;
+		const diagram = (label) => '<mxfile><diagram id="d1" name="Page-1"><mxGraphModel><root>' +
+			'<mxCell id="0"/><mxCell id="1" parent="0"/>' +
+			'<mxCell id="2" value="' + label + '" vertex="1" parent="1"><mxGeometry x="0" y="0" width="80" height="30" as="geometry"/></mxCell>' +
+			'</root></mxGraphModel></diagram></mxfile>';
+		const waitUntil = (cond) => new Promise((resolve) => {
+			const poll = () => (cond() ? resolve() : setTimeout(poll, 10));
+			poll();
+		});
+		let closed = 0;
+		window.__stored = [];
+		const handle = {
+			createWritable: async () => ({
+				write: async (data) => { window.__stored.push(data); },
+				close: async () => { closed++; },
+				abort: async () => {}
+			}),
+			getFile: async () => ({ lastModified: 1, name: 'restore-then-save.drawio' })
+		};
+		ui.setFileData(diagram('first'));
+		const file = new LocalFile(ui, ui.getFileData(), 'restore-then-save.drawio', false, handle, { lastModified: 1 }, true);
+		ui.fileLoaded(file);
+		window.__restoreSaveFile = file;
+		for (const label of ['second', 'third']) {
+			ui.setFileData(diagram(label));
+			const before = closed;
+			ui.actions.get('save').funct();
+			await waitUntil(() => closed > before);
+		}
+		window.__storedBeforeRestore = window.__stored.length;
+		ui.actions.get('revisionHistory').funct();
+	});
+
+	await page.waitForSelector('h3:has-text("Revision History (2 saved)")');
+	const dialog = page.locator('div:has(> h3:has-text("Revision History (2 saved)"))');
+	await dialog.locator('tbody tr').nth(2).click();
+	await dialog.getByRole('button', { name: 'Restore', exact: true }).click();
+	await page.getByRole('button', { name: 'OK', exact: true }).click();
+
+	await page.evaluate(async () => {
+		const ui = window.__ui;
+		const before = window.__stored.length;
+		ui.actions.get('save').funct();
+		await new Promise((resolve) => {
+			const poll = () => (window.__stored.length > before ? resolve() : setTimeout(poll, 10));
+			poll();
+		});
+	});
+
+	const result = await page.evaluate(async () => {
+		const file = window.__restoreSaveFile;
+		const revs = await new Promise((resolve) => file.getRevisions((r) => resolve(r)));
+		const xmlOf = (rev) => new Promise((resolve) => rev.getXml(resolve));
+		const stored = window.__stored[window.__stored.length - 1];
+		return {
+			snapshotCount: revs.length - 1,
+			storedRevisionElements: (stored.match(/<revision\b/g) || []).length,
+			newestSnapshotHoldsThird: (await xmlOf(revs[revs.length - 2])).includes('value="third"'),
+			storedShowsFirst: stored.includes('value="first"') && !stored.includes('value="third"'),
+			writesAfterRestore: window.__stored.length - window.__storedBeforeRestore
+		};
+	});
+
+	expect(result.snapshotCount).toBe(3);
+	expect(result.storedRevisionElements).toBe(3);
+	expect(result.newestSnapshotHoldsThird).toBe(true);
+	expect(result.storedShowsFirst).toBe(true);
+	expect(result.writesAfterRestore).toBe(1);
+});
