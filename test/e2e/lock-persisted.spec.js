@@ -48,6 +48,7 @@ test('T8: a file with no locked attribute is saved without one', async ({ page }
 		expect(d.name).toBe(inp.diagrams[i].name);
 		expect(d.body).toBe(inp.diagrams[i].body);
 	});
+	await expect(page.locator('.gePageTab img[alt="Locked"]')).toHaveCount(0);
 });
 
 test('T9: unlocking a page keeps the cell-level lock of its shapes and the file lock', async ({ page }) => {
