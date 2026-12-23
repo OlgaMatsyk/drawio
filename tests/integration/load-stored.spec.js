@@ -152,3 +152,60 @@ test('a file with one unreadable snapshot of three opens with its diagram and li
 		await expect(preview.getByText(expectedRowLabels[i], { exact: true })).toHaveCount(1);
 	}
 });
+
+test('a file that fails to load still opens when its snapshots are read', async ({ page }) => {
+	const result = await page.evaluate(async () => {
+		const ui = window.__ui;
+		const diagram = (label) => '<mxfile><diagram id="d1" name="Page-1"><mxGraphModel><root>' +
+			'<mxCell id="0"/><mxCell id="1" parent="0"/>' +
+			'<mxCell id="2" value="' + label + '" vertex="1" parent="1"><mxGeometry x="0" y="0" width="80" height="30" as="geometry"/></mxCell>' +
+			'</root></mxGraphModel></diagram></mxfile>';
+		const waitUntil = (cond) => new Promise((resolve) => {
+			const poll = () => (cond() ? resolve() : setTimeout(poll, 10));
+			poll();
+		});
+		const writes = [];
+		let closed = 0;
+		const handle = {
+			createWritable: async () => ({
+				write: async (data) => { writes.push(data); },
+				close: async () => { closed++; },
+				abort: async () => {}
+			}),
+			getFile: async () => ({ lastModified: 1, name: 'damaged.drawio' })
+		};
+		ui.setFileData(diagram('first'));
+		const file = new LocalFile(ui, ui.getFileData(), 'damaged.drawio', false, handle, { lastModified: 1 }, true);
+		ui.fileLoaded(file);
+		ui.setFileData(diagram('second'));
+		const before = closed;
+		ui.actions.get('save').funct();
+		await waitUntil(() => closed > before);
+
+		let replaced = false;
+		const stored = writes[writes.length - 1].replace(/(<diagram\b[^>]*>)[\s\S]*?(<\/diagram>)/,
+			(match, open, close) => { replaced = true; return open + 'not-a-compressed-diagram' + close; });
+
+		const loaded = new LocalFile(ui, stored, 'damaged.drawio', false, handle, { lastModified: 1 }, true);
+		let loadError = null;
+		try {
+			ui.fileLoaded(loaded);
+		} catch (e) {
+			loadError = String(e && e.message ? e.message : e);
+		}
+		loaded.addAllSavedStatus();
+
+		const revs = await new Promise((resolve) => ui.getRevisions((r) => resolve(r), () => resolve([])));
+		return {
+			replaced: replaced,
+			loadError: loadError,
+			shownLabels: Object.values(ui.editor.graph.model.cells).filter((c) => c.vertex).map((c) => String(c.value)),
+			revisionCount: revs.length - 1
+		};
+	});
+
+	expect(result.replaced).toBe(true);
+	expect(result.loadError).toBeNull();
+	expect(result.shownLabels.some((label) => label === 'first' || label === 'second')).toBe(true);
+	expect(result.revisionCount).toBe(1);
+});
