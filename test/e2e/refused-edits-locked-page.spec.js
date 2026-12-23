@@ -169,3 +169,32 @@ test('On a locked page the page settings background, grid, guides, size and scal
 	expect(await settings()).toEqual(before);
 	expect(await page.evaluate(xml)).toBe(lockedXml);
 });
+
+test('A page locked while its text editor is open on one of its shapes cancels the edit and keeps the text unchanged', async ({ page }) => {
+	await openFile(page, 'three-pages.drawio');
+	await page.evaluate(() => {
+		const graph = window.__ui.editor.graph;
+		window.__ui.selectPage(window.__ui.pages[0]);
+		graph.insertVertex(graph.getDefaultParent(), null, 'Original', 300, 300, 120, 60);
+		const cell = graph.getChildVertices(graph.getDefaultParent())[0];
+		graph.setSelectionCell(cell);
+		graph.startEditingAtCell(cell);
+	});
+	expect(await page.evaluate(() => window.__ui.editor.graph.isEditing())).toBe(true);
+
+	await page.evaluate(() => window.__ui.editor.graph.cellEditor.textarea.focus());
+	await page.keyboard.type('changed');
+
+	const page1Tab = page.locator('div', { has: page.locator('span', { hasText: /^Page-1$/ }) }).last();
+	await page1Tab.click({ button: 'right' });
+	await page.getByText('Lock page', { exact: true }).click();
+
+	expect(await page.evaluate(() => window.__ui.editor.graph.isEditing())).toBe(false);
+	expect(await page.evaluate(() => window.__ui.pages[0].isPageLocked())).toBe(true);
+
+	await page.evaluate(() => window.__ui.selectPage(window.__ui.pages[0]));
+	expect(await page.evaluate(() => {
+		const graph = window.__ui.editor.graph;
+		return graph.getLabel(graph.getChildVertices(graph.getDefaultParent())[0]);
+	})).toBe('Original');
+});
