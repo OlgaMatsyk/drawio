@@ -2,6 +2,16 @@ const { test } = require(process.env.PLAYWRIGHT_PATH || '/workdir/repositories/d
 const path = require('path');
 const SHOTS = path.join(__dirname, '..', 'screenshots');
 
+
+async function dismissLoadError(page) {
+	const msg = page.getByText('Not a diagram file', { exact: true });
+	if (await msg.isVisible().catch(() => false)) {
+		await page.locator('button:visible', { hasText: /^OK$/ }).last().click();
+		await msg.waitFor({ state: 'detached', timeout: 10000 }).catch(() => {});
+		await page.waitForTimeout(300);
+	}
+}
+
 test.use({ viewport: { width: 1280, height: 800 } });
 
 test.beforeEach(async ({ page }) => {
@@ -77,6 +87,7 @@ test('S7: restore from the revision dialog', async ({ page }) => {
 	await page.waitForFunction(() => document.body.innerText.includes('Unknown error') || window.__ui.getCurrentFile().isModified(), null, { timeout: 20000 });
 	await page.waitForTimeout(800);
 	await page.evaluate(() => window.__ui.hideDialog());
+	await dismissLoadError(page);
 	await page.getByText('Revision History (2 saved)', { exact: true }).waitFor({ state: 'detached', timeout: 20000 });
 	await page.waitForTimeout(500);
 	await page.screenshot({ path: path.join(SHOTS, 'S7-02-after-restore-click.png') });
@@ -98,6 +109,13 @@ test('S8: remove revision history from the File menu', async ({ page }) => {
 		file.addAllSavedStatus();
 	});
 	await page.waitForFunction(() => window.__ui.statusContainer.textContent.includes('Revision History (1)'));
+	await page.evaluate(() => {
+		const b = [...document.querySelectorAll('.geMenubar a.geItem')].find((e) => e.textContent === 'File');
+		['mousedown', 'mouseup', 'click'].forEach((t) => b.dispatchEvent(new MouseEvent(t, { bubbles: true })));
+	});
+	await page.getByText('Remove Revision History', { exact: false }).first().waitFor({ timeout: 20000 });
+	await page.waitForTimeout(500);
+	await dismissLoadError(page);
 	await page.evaluate(() => {
 		const b = [...document.querySelectorAll('.geMenubar a.geItem')].find((e) => e.textContent === 'File');
 		['mousedown', 'mouseup', 'click'].forEach((t) => b.dispatchEvent(new MouseEvent(t, { bubbles: true })));
