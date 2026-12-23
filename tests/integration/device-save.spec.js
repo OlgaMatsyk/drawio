@@ -109,3 +109,66 @@ test('a device file saved twice keeps the replaced versions as two revision elem
 	expect(result.pagesMatch).toBe(true);
 	expect(result.revisionsAfterPages).toBe(true);
 });
+
+test('twelve saves keep ten snapshots and drop the two oldest', async ({ page }) => {
+	const statuses = await page.evaluate(async () => {
+		const ui = window.__ui;
+		const diagram = (label) => '<mxfile><diagram id="d1" name="Page-1"><mxGraphModel><root>' +
+			'<mxCell id="0"/><mxCell id="1" parent="0"/>' +
+			'<mxCell id="2" value="' + label + '" vertex="1" parent="1"><mxGeometry x="0" y="0" width="80" height="30" as="geometry"/></mxCell>' +
+			'</root></mxGraphModel></diagram></mxfile>';
+		const waitUntil = (cond) => new Promise((resolve) => {
+			const poll = () => (cond() ? resolve() : setTimeout(poll, 10));
+			poll();
+		});
+		let closed = 0;
+		const handle = {
+			createWritable: async () => ({
+				write: async () => {},
+				close: async () => { closed++; },
+				abort: async () => {}
+			}),
+			getFile: async () => ({ lastModified: 1, name: 'twelve.drawio' })
+		};
+		ui.setFileData(diagram('first'));
+		const file = new LocalFile(ui, ui.getFileData(), 'twelve.drawio', false, handle, { lastModified: 1 }, true);
+		ui.fileLoaded(file);
+		const saveThrough = async (label) => {
+			ui.setFileData(diagram(label));
+			const before = closed;
+			ui.actions.get('save').funct();
+			await waitUntil(() => closed > before);
+		};
+		const statusAfter = {};
+
+		for (let n = 1; n <= 12; n++) {
+			await saveThrough('v' + n);
+			if (n === 10 || n === 12) {
+				statusAfter[n] = ui.statusContainer.textContent;
+			}
+		}
+
+		const revs = await new Promise((resolve) => ui.getRevisions((r) => resolve(r), () => resolve([])));
+		const xmls = await Promise.all(revs.map((rev) => new Promise((resolve) => rev.getXml(resolve))));
+		const labels = xmls.map((xml) => {
+			const m = /value="([^"]*)"/.exec(xml);
+			return m != null ? m[1] : null;
+		});
+
+		ui.actions.get('revisionHistory').funct();
+
+		return {
+			statusAfter10: statusAfter[10],
+			statusAfter12: statusAfter[12],
+			labels: labels
+		};
+	});
+
+	await page.waitForSelector('h3:has-text("Revision History (10 saved)")');
+	const rows = page.locator('div:has(> h3:has-text("Revision History (10 saved)")) tbody tr');
+
+	expect(statuses.statusAfter10).toContain('Revision History (10)');
+	expect(statuses.statusAfter12).toContain('Revision History (10)');
+	await expect(rows).toHaveCount(11);
+	expect(statuses.labels).toEqual(['v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12']);
+});
