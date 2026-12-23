@@ -1,4 +1,4 @@
-Status: draft
+Status: approved
 Story: self_contained_revision_history
 Spec format: spec-kit
 Spec at: 0a88ef49338c56acb28f6580354941802658f95b
@@ -155,3 +155,15 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 | Technical requirements | 2 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Regression targets | 2 | 2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Risks | 5 | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
+
+## Final status
+- Status: approved
+- Reason: every blocking check passes: analysis.md is "Status: analyzed"; 22 test cases; traceability-matrix.md and coverage-report.md exist; review.md is "Status: done"; Existing tests not found 0; Spec ID problems 0; ID changes 0; acceptance criteria not covered (unexplained) 0; the specification is unchanged since 0a88ef4.
+- Open questions for review: 1
+- Disputed P1 cases: none
+
+## Questions for review
+- Q-01: the specification says a save with history is "not noticeably slower" and gives no number; the case assumes more than 1 second longer is noticeable → the plan follows 1 second; cases: TC-022 (open)
+
+## Open findings
+- review.md "## Open": Reanalyze: AC-004 is a storage round trip, so it is E2E, not the UI level of TC-004 (not blocking)
