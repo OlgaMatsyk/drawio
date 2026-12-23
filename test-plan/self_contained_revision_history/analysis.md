@@ -226,7 +226,7 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 | FR-029 | E-001, E-002, E-003, E-004, E-005, E-006, E-007 | Manual | drawio | yes | - | a diff check (AC-008) |
 | FR-030 | E-001, E-002, E-003 | E2E | drawio | yes | - | - |
 | NFR-001 | E-001, E-002, E-003 | E2E | drawio | yes | - | no timing assertion exists (specification status N1) |
-| NFR-002 | E-001 | Unit level | drawio | yes | - | the cached revisionCount is not asserted by any test |
+| NFR-002 | E-001 | E2E | drawio | yes | - | count shown after load and save (AC-010, drawio:tests/integration/revision-count.spec.js) but no test asserts it is not recomputed on each status redraw |
 | NFR-003 | E-002, E-003 | E2E | drawio | yes | - | - |
 | EC-3 | E-001, E-002 | E2E | drawio | yes | - | - |
 | EC-4 | E-001 | Covered elsewhere | drawio | yes | drawio:tests/unit/revisions.test.js::trimming keeps at most the newest ten snapshots | oldest removed: tests/unit/revisions.test.js:73; newest kept: tests/unit/revisions.test.js:74 |
@@ -259,4 +259,4 @@ Implementation status: ready (implementation/self_contained_revision_history/sta
 - quickstart T18 was not run by the self-check (implementation review note) (implementation/self_contained_revision_history/implementation-review.md)
 - merge request #3 is a draft; no test-plan folder existed on the story branch before this analysis (https://github.com/OlgaMatsyk/drawio/pull/3)
 ## Counts
-Acceptance criteria: 17. Requirements: 43. Items by Level: E2E 43, UI 2, API 0, Unit level 1, Manual 3, Covered elsewhere 5, Blocked 0. Items with an existing test: 34.
+Acceptance criteria: 17. Requirements: 43. Items by Level: E2E 44, UI 2, API 0, Unit level 0, Manual 3, Covered elsewhere 5, Blocked 0. Items with an existing test: 34.
