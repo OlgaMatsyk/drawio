@@ -280,3 +280,60 @@ test('a Google Drive file keeps its Revision History title and its status text',
 	const dialog = page.getByRole('dialog');
 	await expect(dialog.locator('h3')).toHaveText('Revision History');
 });
+
+test('the status bar link keeps the snapshot count of the stored file while the diagram is edited but not saved', async ({ page }) => {
+	const result = await page.evaluate(async () => {
+		const ui = window.__ui;
+		const graph = ui.editor.graph;
+		const diagram = (label) => '<mxfile><diagram id="d1" name="Page-1"><mxGraphModel><root>' +
+			'<mxCell id="0"/><mxCell id="1" parent="0"/>' +
+			'<mxCell id="2" value="' + label + '" vertex="1" parent="1"><mxGeometry x="0" y="0" width="80" height="30" as="geometry"/></mxCell>' +
+			'</root></mxGraphModel></diagram></mxfile>';
+		const waitUntil = (cond) => new Promise((resolve) => {
+			const poll = () => (cond() ? resolve() : setTimeout(poll, 10));
+			poll();
+		});
+		let closed = 0;
+		const handle = {
+			createWritable: async () => ({
+				write: async () => {},
+				close: async () => { closed++; },
+				abort: async () => {}
+			}),
+			getFile: async () => ({ lastModified: 1, name: 'unsaved-count.drawio' })
+		};
+		ui.setFileData(diagram('first'));
+		const file = new LocalFile(ui, ui.getFileData(), 'unsaved-count.drawio', false, handle, { lastModified: 1 }, true);
+		ui.fileLoaded(file);
+		const save = async (label) => {
+			ui.setFileData(diagram(label));
+			const before = closed;
+			ui.actions.get('save').funct();
+			await waitUntil(() => closed > before);
+		};
+		const link = () => {
+			const m = ui.statusContainer.textContent.match(/Revision History \((\d+)\)/);
+			return m ? m[1] : null;
+		};
+		await save('second');
+		await save('third');
+		file.addAllSavedStatus();
+		const out = { beforeChange: link() };
+
+		file.isAutosave = () => false;
+		ui.editor.autosave = false;
+		graph.model.setValue(graph.getModel().getCell('2'), 'fourth');
+		await waitUntil(() => ui.statusContainer.textContent.includes('Unsaved changes'));
+		out.afterUnsavedChange = link();
+
+		const before = closed;
+		ui.actions.get('save').funct();
+		await waitUntil(() => closed > before);
+		out.afterSave = link();
+		return out;
+	});
+
+	expect(result.beforeChange).toBe('2');
+	expect(result.afterUnsavedChange).toBe('2');
+	expect(result.afterSave).toBe('3');
+});
