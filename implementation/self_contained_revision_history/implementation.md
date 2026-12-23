@@ -1,4 +1,4 @@
-Pass: 1
+Pass: 2
 
 - S1: done - drawio - 15b9b76 (unit tests in the same commit; see Tests)
 - S2: done - drawio - 634228d (tests to follow), a2681e5
@@ -14,8 +14,10 @@ Pass: 1
 - S12: done - drawio - 5831cd7 (set-up), af68eda (remaining test: count of a file loaded with snapshots)
 
 ## Items of this pass
-Pass: 1, Task: 3877d499-25d1-41a8-98e8-a3840441cca4
-- S1 to S12: done (none open; the spec folder is unchanged since the notes commit 5a2bb14, git diff empty)
+Pass: 2, Task: 3877d499-25d1-41a8-98e8-a3840441cca4
+- S1 to S12: done (none open; the spec folder is unchanged since the notes commit 45c7469, git diff empty)
+- Review note, rename JSDoc in StorageFile.js (reviewer, round 2): done - drawio - e0307b5 (JSDoc moved onto rename; unit 15/15, integration 15/15)
+- B1 (S7-02 restore picture) and B2 (S8 picture): self-check items, no code change; S8 is evidence text per the person's comment on the parent task.
 - Reviewer comments of the Rework round 2 (B1 S7-02 restore picture, B2 S8-01 File menu picture): screenshot retakes owned by the self-check; no code change needed. Self-check, not this step, retakes them.
 - Reviewer note, not blocking, not built: the JSDoc of `rename` in StorageFile.js sits above the new methods. Left as is.
 - No reviewer comment on PR #3 asks for code; the defaults Q1 to Q11 are unchanged. PR #3 is draft and stays draft.
