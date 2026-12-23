@@ -172,3 +172,69 @@ test('twelve saves keep ten snapshots and drop the two oldest', async ({ page })
 	await expect(rows).toHaveCount(11);
 	expect(statuses.labels).toEqual(['v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12']);
 });
+
+test('the first save of a new diagram keeps no snapshot and the second save keeps one', async ({ page }) => {
+	const result = await page.evaluate(async () => {
+		const ui = window.__ui;
+		const diagram = (label) => '<mxfile><diagram id="d1" name="Page-1"><mxGraphModel><root>' +
+			'<mxCell id="0"/><mxCell id="1" parent="0"/>' +
+			'<mxCell id="2" value="' + label + '" vertex="1" parent="1"><mxGeometry x="0" y="0" width="80" height="30" as="geometry"/></mxCell>' +
+			'</root></mxGraphModel></diagram></mxfile>';
+		const waitUntil = (cond) => new Promise((resolve) => {
+			const poll = () => (cond() ? resolve() : setTimeout(poll, 10));
+			poll();
+		});
+		const dialogWith = (text) => [...document.querySelectorAll('.geDialog')].find((d) => d.innerText.includes(text));
+		const clickButton = (dlg, text) => [...dlg.querySelectorAll('button')].find((b) => b.innerText.trim() === text).click();
+		const writes = [];
+		const handle = {
+			createWritable: async () => ({
+				write: async (data) => { writes.push(data); },
+				close: async () => {},
+				abort: async () => {}
+			}),
+			getFile: async () => ({ lastModified: 1, name: 'new-diagram.drawio' })
+		};
+		window.showSaveFilePicker = async () => handle;
+
+		ui.actions.get('new').funct();
+		await waitUntil(() => dialogWith('Diagram Name:') != null);
+		clickButton(dialogWith('Diagram Name:'), 'Create');
+		await waitUntil(() => dialogWith('Diagram Name:') == null);
+
+		ui.setFileData(diagram('first'));
+		ui.actions.get('saveAs').funct();
+		await waitUntil(() => dialogWith('Save as:') != null);
+		const saveDialog = dialogWith('Save as:');
+		const where = [...saveDialog.querySelectorAll('select')].find((s) => [...s.options].some((o) => o.value === 'device'));
+		where.value = 'device';
+		where.dispatchEvent(new Event('change'));
+		clickButton(saveDialog, 'Save');
+		await waitUntil(() => writes.length > 0);
+		const file = ui.getCurrentFile();
+
+		ui.setFileData(diagram('second'));
+		ui.actions.get('save').funct();
+		await waitUntil(() => writes.length > 1);
+		ui.fileLoaded(file);
+
+		ui.actions.get('revisionHistory').funct();
+
+		const match = /<revision modified="[^"]*">([^<]*)<\/revision>/.exec(writes[1]);
+
+		return {
+			count: writes.length,
+			firstHasRevision: writes[0].indexOf('<revision') >= 0,
+			revisions: (writes[1].match(/<revision\b/g) || []).length,
+			snapshot: match != null ? Graph.decompress(match[1]) : null,
+			first: writes[0]
+		};
+	});
+
+	await page.waitForSelector('h3:has-text("Revision History (1 saved)")');
+
+	expect(result.count).toBe(2);
+	expect(result.firstHasRevision).toBe(false);
+	expect(result.revisions).toBe(1);
+	expect(result.snapshot).toBe(result.first);
+});
